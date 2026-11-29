@@ -65,3 +65,57 @@ jobs:
         env:
           SEXTANT_FOLDER: ${{ github.workspace }}/sextant/eval/corpus
         run: '"$BIN/sextant-kb" --doctor'
+
+  # The one-line installer from the README, run the way a person runs it:
+  # it installs uv itself, installs sextant with uv, downloads the models and
+  # writes the settings of the AI tools it finds. Codex and Cursor are
+  # "found" by making their folders; the check then starts the command the
+  # installer wrote into Codex's settings, and searches.
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, windows-2025, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build the wheel the installer will install
+        run: |
+          python -m pip install --quiet build mcp
+          python -m build --wheel --outdir dist
+          python -c "import glob, os; print('SEXTANT_PACKAGE=' + os.path.abspath(glob.glob('dist/*.whl')[0]))" >> "$GITHUB_ENV"
+          mkdir -p ~/.codex ~/.cursor
+
+      - name: Run the installer (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: sh install.sh --yes --folder "$GITHUB_WORKSPACE/sextant/eval/corpus"
+
+      - name: Run the installer (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./install.ps1 --yes --folder "$env:GITHUB_WORKSPACE\sextant\eval\corpus"
+
+      - name: Start what Codex was given, and search
+        run: |
+          SEXTANT_COMMAND="$(python - <<'PY'
+
+          import tomllib, pathlib, json
+          home = pathlib.Path.home()
+          codex = tomllib.loads((home / ".codex" / "config.toml").read_text())["mcp_servers"]["sextant"]
+          cursor = json.loads((home / ".cursor" / "mcp.json").read_text())["mcpServers"]["sextant"]
+          assert cursor["command"] == codex["command"], (cursor, codex)
+          print(codex["command"])
+          PY
+          )"
+          export SEXTANT_COMMAND
+          python .github/install_check.py sextant/eval/corpus

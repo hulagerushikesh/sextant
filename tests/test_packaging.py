@@ -508,7 +508,7 @@ class TestTheOneLineSetupsAgree:
 
     def _section(self) -> str:
         text = self.README.read_text()
-        start = text.index("## One line instead")
+        start = text.index("## By hand, one tool at a time")
         return text[start : text.index("\n## ", start + 1)]
 
     def _configs(self) -> list[dict]:

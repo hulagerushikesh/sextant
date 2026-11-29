@@ -537,6 +537,8 @@ def main() -> None:
     `--setup` goes further: it also downloads the search models and the
     text-recognition data, so the client's first start needs no network.
     `--doctor` checks the same things without downloading (`setup.py`).
+    `--install` runs `--setup` and then adds sextant to every AI tool it
+    finds on the computer; `--remove` takes it back out (`connect.py`).
     Anything else on the command line is ignored, as it always was, so a
     client config that passes extra arguments still starts the server.
     """
@@ -548,6 +550,14 @@ def main() -> None:
         from sextant.vector_db import setup
 
         raise SystemExit(setup.run(args[0]))
+    if args[:1] == ["--install"]:
+        from sextant.vector_db import connect
+
+        raise SystemExit(connect.install(args[1:]))
+    if args == ["--remove"]:
+        from sextant.vector_db import connect
+
+        raise SystemExit(connect.remove())
     mcp.run(transport="stdio")
 
 

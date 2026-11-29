@@ -2199,6 +2199,8 @@ class TestTheGatesEnvironmentIsChosenHere:
             named = set(re.findall(r"runs-on:\s*(\S+)", text))
             if "${{" in named:  # a matrix: the images are its `os:` entries
                 named = (named - {"${{"}) | set(re.findall(r"\bos:\s*([\w.-]+)", text))
+                for listed in re.findall(r"\bos:\s*\[([^\]]*)\]", text):
+                    named |= {name.strip() for name in listed.split(",")}
             images[path.name] = named
         assert images.get("eval.yml"), "nothing says what the gate runs on"
         assert images == self.PASSED_ON, (

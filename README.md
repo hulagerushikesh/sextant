@@ -16,7 +16,45 @@ and the page.
 *A real answer from the project's own web interface (2026-11-12). Each
 numbered marker opens the passage it came from.*
 
-## Quickstart
+## Install
+
+**Mac or Linux:** open Terminal, paste this line and press Enter.
+
+```bash
+curl -LsSf https://github.com/hulagerushikesh/sextant/releases/latest/download/install.sh | sh
+```
+
+**Windows:** open PowerShell, paste this line and press Enter.
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://github.com/hulagerushikesh/sextant/releases/latest/download/install.ps1 | iex"
+```
+
+It asks one question, which folder to search, and then:
+
+- installs sextant together with the Python it needs, so there is nothing to
+  install first;
+- downloads the search models, once (about 350 MB in all the first time);
+- adds sextant to every AI tool it finds on the computer: **Claude Code,
+  Claude Desktop, Codex** (the ChatGPT app or the terminal program),
+  **VS Code** and **Cursor**. Each settings file is backed up first.
+
+Then quit and reopen your AI tool and ask: *"search my documents for …"*.
+In the ChatGPT app, sextant works inside **Codex tasks**, not plain chat.
+
+Installed a new AI tool later, or want a different folder? Run the same line
+again. `sextant-kb --doctor` checks everything and names the fix;
+`sextant-kb --remove` takes sextant out of every tool.
+
+**No terminal?** For the Claude desktop app only, download the `.mcpb` file
+from the [releases page](https://github.com/hulagerushikesh/sextant/releases)
+and double-click it (*Claude Desktop: one file*, below).
+
+The installer has been run end to end on clean Windows, Linux and Mac test
+machines; tell us in an [issue](https://github.com/hulagerushikesh/sextant/issues)
+if it does not work on yours.
+
+## Install by hand with pip
 
 Four steps. Most of the time is two downloads — about 170 MB of libraries,
 then about 180 MB of search models. No account and no key. It needs
@@ -119,9 +157,10 @@ works with no internet connection. Reading scans in a language other than
 English downloads a few MB once. The other file downloads the search models
 (about 180 MB) on its first start.
 
-## One line instead: Claude Code and Codex
+## By hand, one tool at a time
 
-With [uv](https://docs.astral.sh/uv/) installed, one pasted line replaces the
+The installer above does this for you. To do it yourself: with
+[uv](https://docs.astral.sh/uv/) installed, one pasted line replaces the
 four steps: it installs sextant, gets it ready, tells the assistant about it,
 and points it at a folder. Change `~/Documents` to the folder you want
 searched. Each line runs `--setup` first, which installs sextant and downloads

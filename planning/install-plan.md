@@ -119,3 +119,32 @@ plain route works there.
 CI machines are clean machines. A real laptop has corporate proxies, antivirus
 and old Pythons that CI never sees, so item 4 shows the install can work on
 each system, not that it will work on every laptop.
+
+## 0.14.0: one installer for every tool (owner, 2026-11-29)
+
+The owner, after setting Codex up by hand: the install was "a very hard way",
+the release page offered nothing for Claude Code, Codex or VS Code, and a
+person who has heard of sextant has no obvious place to start. Built the same
+day:
+
+- **One line per system**, at the top of the README and on every release
+  page: `install.sh` (Mac, Linux) and `install.ps1` (Windows), fetched from
+  the latest release. It installs uv if missing, installs sextant with
+  Python 3.12 as a command of its own, then runs `sextant-kb --install`.
+- **`sextant-kb --install`** asks for the folder (warns above 2,000
+  documents: the owner's `~/Documents` holds about 56,800), runs `--setup`,
+  and writes sextant into every tool it finds: Claude Code, Claude Desktop
+  (skipped when the `.mcpb` is installed), Codex, VS Code, Cursor. Full path
+  to the command, so an app started from the Dock finds it; one backup per
+  file; a file it cannot read safely is left alone with the lines printed.
+  `--remove` undoes it.
+- **CI runs the installer itself** on Windows, Linux and both Macs, then
+  starts the command it wrote into Codex's settings and searches.
+
+Where people find sextant: the GitHub page, the PyPI page and the MCP
+Registry all show the README, and its first section is now the install.
+Not done: a page of its own outside GitHub.
+
+Does not prove: that it works on a laptop with a proxy or antivirus, or in
+Claude Code's own `~/.claude.json` while Claude Code is running and writing
+the same file -- the advice is to quit the tools first.

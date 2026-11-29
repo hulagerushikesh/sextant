@@ -145,6 +145,14 @@ _NOT_FORWARDED = {
         "ocr.py's cache folder on Windows only. The app's subprocess runs on "
         "Linux in a container, where XDG_CACHE_HOME (forwarded) decides it."
     ),
+    "APPDATA": (
+        "connect.py, for `sextant-kb --install`: where Windows keeps AI tools' "
+        "settings. Read in a person's terminal, never by a serving subprocess."
+    ),
+    "XDG_CONFIG_HOME": (
+        "connect.py, for `sextant-kb --install`: where Linux keeps AI tools' "
+        "settings. Read in a person's terminal, never by a serving subprocess."
+    ),
 }
 
 _FORWARDED_ENV = (

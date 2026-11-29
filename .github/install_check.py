@@ -28,6 +28,11 @@ INDEX_WAIT_SECONDS = 300
 
 
 def _server_command() -> str:
+    given = os.environ.get("SEXTANT_COMMAND")  # the installer's: read from a tool's config
+    if given:
+        if not Path(given).is_file():
+            raise SystemExit(f"the configured command is missing: {given}")
+        return given
     scripts = Path(sys.executable).parent
     name = "sextant-kb.exe" if os.name == "nt" else "sextant-kb"
     command = scripts / name
