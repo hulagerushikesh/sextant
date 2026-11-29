@@ -43,8 +43,9 @@ if [ ! -x "$sextant" ]; then
 fi
 
 # Piped from curl, this script's input is the script itself: questions are
-# read from the terminal instead, when there is one.
-if [ -r /dev/tty ] && { : </dev/tty; } 2>/dev/null; then
+# read from the terminal instead, when there is one. Tried in a subshell:
+# with no terminal (a CI job), a failed redirection on `:` ends dash itself.
+if (exec </dev/tty) 2>/dev/null; then
     exec "$sextant" --install "$@" </dev/tty
 fi
 exec "$sextant" --install "$@"
