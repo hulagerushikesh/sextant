@@ -1,7 +1,8 @@
 # Proposal: one clean install for every AI tool
 
 > **Status: approved by the owner 2026-11-28; items 1–4 built the same day
-> as 0.13.0 (unpublished until the owner uploads it).** It comes before the
+> as 0.13.0, published 2026-11-29 (PyPI, MCP Registry, GitHub release with
+> both `.mcpb` files).** It comes before the
 > 90-second recording, because the recording should show the install people
 > will actually use.
 
@@ -38,13 +39,13 @@ slow network looks like "sextant is broken".
 
 | Tool | How it installs | Tried by a real person |
 | --- | --- | --- |
-| Claude desktop app (Mac, Apple silicon) | `.mcpb` file, double-click | Yes — three testers and a friend's laptop |
+| Claude desktop app (Mac, Apple silicon) | `.mcpb` file, double-click | Yes — three testers and a friend's laptop; 0.13.0 installed and worked for the owner (2026-11-29) |
 | Claude desktop app (other computers) | `.mcpb` file; downloads Python and libraries | Partly — two of three got stuck on the Python download |
 | Claude Code (terminal) | One pasted line | Yes — the owner |
 | VS Code | One pasted line | **No** |
 | Cursor | Config snippet | **No** |
-| Codex | Not written down yet | **No** |
-| Windows, Linux, Intel Mac | — | **No** — no one has run it there |
+| Codex | One pasted line, or `~/.codex/config.toml` | Yes — the owner, in a Codex task (2026-11-28); not in ChatGPT's plain chat |
+| Windows, Linux, Intel Mac | Python package | Clean CI machines only (install, setup, one search pass, 2026-11-28); no person yet |
 
 ### What the `.mcpb` file is for
 
