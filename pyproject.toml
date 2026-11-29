@@ -46,7 +46,7 @@ dependencies = [
     # PyMuPDF publishes no wheel for Intel Macs, and 2.2's source package does
     # not build (its metadata names itself pymupdf-lite), so an Intel Mac
     # stays on 1.x, which has one (found by the installer check, 2026-11-29).
-    "pymupdf>=1.26; not (sys_platform == 'darwin' and platform_machine == 'x86_64')",
+    "pymupdf>=1.26; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "pymupdf>=1.26,<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "pypdf>=5.0",     # fallback extractor when the MuPDF wheel is unavailable
     "certifi>=2024.2",  # https certificates; python.org's macOS Python ships none
