@@ -3,17 +3,17 @@
 > Not published. Milestone 30 is done, so it is ready for the owner to edit and
 > publish. Every figure is copied from [`docs/RESULTS.md`](../docs/RESULTS.md);
 > `tests/test_launch_writeup.py` fails if any of them stops appearing there.
-> The install lines below name release 0.12.9 (checked 2026-11-26); if a newer
-> release is current on the day, change them.
+> The install lines below always fetch the latest release (checked 2026-12-15,
+> when that was 0.14.0).
 
 ---
 
 ## Nine ideas I measured and rejected while building a local document search, and what the public numbers said
 
 sextant is a document search that runs on your own machine and plugs into
-Claude Desktop, Claude Code, Cursor or VS Code as an MCP server. You point it
-at a folder of PDFs, Markdown and text files, and your assistant gets back
-passages with the page or section they came from. Searching runs on your
+Claude Desktop, Claude Code, Codex, VS Code or Cursor as an MCP server. You
+point it at a folder of PDFs, Markdown and text files, and your assistant gets
+back passages with the page or section they came from. Searching runs on your
 machine, over the folder you choose, and needs no key. Your assistant reads
 only the passages that answer the question, and sextant hides card numbers,
 passwords, keys and identity numbers in them first. It is free and
@@ -104,12 +104,12 @@ scored 0.65 and passed; the other scored 0.58 and failed. So it ships labelled
 **a rough guide**: good for comparing your library with itself, not with
 someone else's.
 
-### What the first people to install it stopped at
+### Where the first people to try it got stuck
 
-Three people outside the project installed it before this post. What stopped
-them was rarely the search: it was installing Python, a network that timed
-out fetching it, two files with the same name, scanned PDFs with no text, and
-one book too long for a single batch. Each became a fix. On a Mac with Apple
+Three people outside the project were given it before this post, and two got it
+working. What stopped them was rarely the search: it was installing Python, a
+network that timed out fetching it, two files with the same name, scanned PDFs
+with no text, and one book too long for a single batch. Each became a fix. On a Mac with Apple
 silicon, the Claude Desktop file now carries its own Python and the search
 models, so installing it and its first start download nothing, and it keeps
 the chosen folder in sync while the assistant is open.
@@ -122,16 +122,29 @@ library, which is why the self-test exists, and why it is labelled rough.
 
 ### Try it, or check it
 
-In Claude Desktop on a Mac with Apple silicon: download
-`sextant-0.12.9-macos-arm64.mcpb` from the
-[releases page](https://github.com/hulagerushikesh/sextant/releases),
-double-click it, and pick the folder to search. Other computers take
-`sextant-0.12.9.mcpb` from the same page, which installs Python and the
-libraries on the first run.
+Mac or Linux, in Terminal:
 
-Claude Code, VS Code and Cursor take one pasted line each, given in the
-[README](https://github.com/hulagerushikesh/sextant#readme); it installs
-`sextant-kb` from PyPI.
+```bash
+curl -LsSf https://github.com/hulagerushikesh/sextant/releases/latest/download/install.sh | sh
+```
+
+Windows, in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://github.com/hulagerushikesh/sextant/releases/latest/download/install.ps1 | iex"
+```
+
+It asks which folder to search, downloads the search models once, and adds
+sextant to the AI tools it finds: Claude Code, Claude Desktop, Codex, VS Code
+and Cursor. People have used it in Claude Desktop, Claude Code and Codex. On
+Windows and Linux the installer has passed on clean test machines, but I have
+not yet heard from a person using it there. If that is you, please tell me how
+it went.
+
+No terminal? For the Claude desktop app, download the `.mcpb` file from the
+[releases page](https://github.com/hulagerushikesh/sextant/releases) and
+double-click it. The one ending in `macos-arm64` is for Macs with Apple
+silicon and carries everything it needs.
 
 Reproduce one public set yourself, no key, nothing spent:
 

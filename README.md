@@ -128,8 +128,8 @@ To see what is indexed, or take a document back out:
 Any other MCP client works the same way: its server command is the full path
 to `sextant-kb`. On Windows the config file is
 `%APPDATA%\Claude\claude_desktop_config.json` and a virtual environment keeps
-its commands in `Scripts\` rather than `bin/`; this project has not been
-tested on Windows.
+its commands in `Scripts\` rather than `bin/`; these by-hand steps have not
+been tried on Windows, so use the installer above there.
 
 ## Claude Desktop: one file
 
@@ -305,7 +305,7 @@ HTTP routes are in [`docs/running.md`](https://github.com/hulagerushikesh/sextan
 
 ## Honest status
 
-Last checked 2026-11-12.
+Last checked 2026-12-15.
 
 | What | State |
 | --- | --- |
@@ -315,7 +315,7 @@ Last checked 2026-11-12.
 | Agent, web interface, citations, cost per question, daily spend cap | Working |
 | Each person's uploads kept apart on a shared deployment | Working — proven on a hosted box 2026-11-04 |
 | Hosted demo | None. The hosted box was removed 2026-11-13; [`deploy/`](https://github.com/hulagerushikesh/sextant/blob/main/deploy/README.md) is the recipe to build one |
-| Used by anyone outside the project | Not yet — see [`planning/PLAN.md`](https://github.com/hulagerushikesh/sextant/blob/main/planning/PLAN.md) |
+| Used by anyone outside the project | Barely — three people were given it in November 2026 and two got it working; see [`planning/PLAN.md`](https://github.com/hulagerushikesh/sextant/blob/main/planning/PLAN.md) |
 
 Known limits, stated plainly, are in [`docs/known-issues.md`](https://github.com/hulagerushikesh/sextant/blob/main/docs/known-issues.md).
 The two that matter most to a new user: a scanned PDF is read by text

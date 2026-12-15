@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-15 — the launch write-up brought up to 0.14.0 (₹0)
+
+- Milestone 31 item 1: the write-up uses the one-line installer, names Codex, and says three people were given sextant and two got it working. Every figure still matches the results page. Publishing it is the owner's.
+- The README's status table no longer says nobody outside has used it, and its Windows line now covers only the by-hand steps.
+- Does not prove: that the installer works for a person on Windows or Linux; only clean test machines have run it there.
+
 ## 2026-11-26 — secrets are hidden before an assistant reads them (₹0)
 
 - Owner's request: card numbers, CVVs, passwords, keys and identity numbers must never reach the assistant, even when asked for. Added as milestone 30 item 5.
