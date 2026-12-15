@@ -10,6 +10,7 @@ story is the root README.
 - Milestone 31 item 1: the write-up uses the one-line installer, names Codex, and says three people were given sextant and two got it working. Every figure still matches the results page. Publishing it is the owner's.
 - The README's status table no longer says nobody outside has used it, and its Windows line now covers only the by-hand steps.
 - Later, owner's yes: the write-up is published as [`docs/nine-ideas.md`](../docs/nine-ideas.md), with a line saying it was written with AI help, and linked from the README. Milestone 31 item 1 done; plan 31 of 39 (79%).
+- Later: Glama lists sextant. Its build passed on Python 3.12 (its default, 3.15, has no onnxruntime wheel), the owner released 0.14.0 there, and a Glama search for "sextant" shows it first. Owner's yes: the awesome-mcp-servers entry is open as [request 23211](https://github.com/punkpeye/awesome-mcp-servers/pull/23211); its automatic check passed, and merging is its maintainer's.
 - Does not prove: that the installer works for a person on Windows or Linux, or that anyone reads the article.
 
 ## 2026-11-26 — secrets are hidden before an assistant reads them (₹0)

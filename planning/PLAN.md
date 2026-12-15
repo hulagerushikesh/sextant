@@ -308,5 +308,5 @@ finishes an item. It is the only place progress is counted.
 2. Confirm the rules for milestones 23 and 25 are met.
 3. Milestone 27's rule: from an empty machine, a cited answer in Claude Desktop in 3 minutes with no terminal — the owner's try decides it.
 4. Milestone 29's rule: whether a stranger gets the self-test's score within 5 minutes — milestone 26's first person shows it.
-5. Milestone 31 item 3: post it. Glama approved sextant on 2026-12-15 and the README links to its page; it shows in Glama's search only after a build there passes (the owner's admin page). The awesome-mcp-servers entry waits for the owner's yes.
+5. Milestone 31 item 3: post it. Glama listed sextant on 2026-12-15 (build passed, 0.14.0 released there, found by its search). The awesome-mcp-servers entry is open as [request 23211](https://github.com/punkpeye/awesome-mcp-servers/pull/23211) and waits for its maintainer. The r/mcp post is the owner's to write.
 6. Milestone 31 item 2: record the 90 seconds from [`recording-script.md`](recording-script.md) and send the file; I make the README version.
