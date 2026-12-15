@@ -50,6 +50,10 @@ again. `sextant-kb --doctor` checks everything and names the fix;
 from the [releases page](https://github.com/hulagerushikesh/sextant/releases)
 and double-click it (*Claude Desktop: one file*, below).
 
+sextant is also listed on
+[Glama](https://glama.ai/mcp/servers/hulagerushikesh/sextant), a directory of
+MCP servers, where you can see its details and rating before installing.
+
 The installer has been run end to end on clean Windows, Linux and Mac test
 machines; tell us in an [issue](https://github.com/hulagerushikesh/sextant/issues)
 if it does not work on yours.
