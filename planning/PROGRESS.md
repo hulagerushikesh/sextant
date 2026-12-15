@@ -9,7 +9,8 @@ story is the root README.
 
 - Milestone 31 item 1: the write-up uses the one-line installer, names Codex, and says three people were given sextant and two got it working. Every figure still matches the results page. Publishing it is the owner's.
 - The README's status table no longer says nobody outside has used it, and its Windows line now covers only the by-hand steps.
-- Does not prove: that the installer works for a person on Windows or Linux; only clean test machines have run it there.
+- Later, owner's yes: the write-up is published as [`docs/nine-ideas.md`](../docs/nine-ideas.md), with a line saying it was written with AI help, and linked from the README. Milestone 31 item 1 done; plan 31 of 39 (79%).
+- Does not prove: that the installer works for a person on Windows or Linux, or that anyone reads the article.
 
 ## 2026-11-26 — secrets are hidden before an assistant reads them (₹0)
 
@@ -128,7 +129,7 @@ story is the root README.
 
 ## 2026-11-19 — launch write-up drafted early (₹0)
 
-- With the owner's yes, milestone 31 item 1 is drafted ahead of its turn: nine ideas measured and rejected, and the public numbers with the losses first ([the draft](launch-writeup.md)). Not published; the owner edits it and publishes after milestone 30.
+- With the owner's yes, milestone 31 item 1 is drafted ahead of its turn: nine ideas measured and rejected, and the public numbers with the losses first ([now published](../docs/nine-ideas.md)). Not published; the owner edits it and publishes after milestone 30.
 - Its 40 figures are typed by hand, so a test fails when any stops appearing on the generated results page; a planted stale figure was caught.
 - Does not prove: that anyone outside wants to read it, or that the draft's tone suits the places it will be posted.
 

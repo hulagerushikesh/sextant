@@ -1,14 +1,14 @@
 """The launch write-up types its figures by hand, so pin each one to the results page.
 
-RESULTS.md is generated from the measurement files; a figure in the draft that
-no longer appears there has gone stale and must be re-read before publishing.
+RESULTS.md is generated from the measurement files; a figure in it that
+no longer appears there has gone stale and must be corrected.
 """
 
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DRAFT = ROOT / "planning" / "launch-writeup.md"
+ARTICLE = ROOT / "docs" / "nine-ideas.md"
 RESULTS = ROOT / "docs" / "RESULTS.md"
 
 FIGURE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d+%)(?![\w.]*\d)")
@@ -18,9 +18,9 @@ def figures(text: str) -> set[str]:
     return set(FIGURE.findall(text))
 
 
-def test_every_figure_in_the_draft_is_on_the_results_page() -> None:
+def test_every_figure_in_the_article_is_on_the_results_page() -> None:
     results = RESULTS.read_text()
-    stale = sorted(f for f in figures(DRAFT.read_text()) if f not in results)
+    stale = sorted(f for f in figures(ARTICLE.read_text()) if f not in results)
     assert not stale, f"figures not on docs/RESULTS.md: {stale}"
 
 

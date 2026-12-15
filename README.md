@@ -328,6 +328,7 @@ documents, so the numbers grade the search pipeline, not your library.
 | Page | What is in it |
 | --- | --- |
 | [`docs/RESULTS.md`](https://github.com/hulagerushikesh/sextant/blob/main/docs/RESULTS.md) | The numbers, and what was rejected |
+| [`docs/nine-ideas.md`](https://github.com/hulagerushikesh/sextant/blob/main/docs/nine-ideas.md) | The article: nine ideas measured and rejected, and where the search loses |
 | [`docs/how-it-works.md`](https://github.com/hulagerushikesh/sextant/blob/main/docs/how-it-works.md) | The agent loop, the search stages and why each exists, the model port |
 | [`docs/running.md`](https://github.com/hulagerushikesh/sextant/blob/main/docs/running.md) | Setup, settings, routes, repository layout |
 | [`docs/interface.md`](https://github.com/hulagerushikesh/sextant/blob/main/docs/interface.md) | What the web interface does and why |

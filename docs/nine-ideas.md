@@ -1,14 +1,8 @@
-# DRAFT: launch write-up (milestone 31, item 1)
+# Nine ideas I measured and rejected while building a local document search, and what the public numbers said
 
-> Not published. Milestone 30 is done, so it is ready for the owner to edit and
-> publish. Every figure is copied from [`docs/RESULTS.md`](../docs/RESULTS.md);
-> `tests/test_launch_writeup.py` fails if any of them stops appearing there.
-> The install lines below always fetch the latest release (checked 2026-12-15,
-> when that was 0.14.0).
-
----
-
-## Nine ideas I measured and rejected while building a local document search, and what the public numbers said
+*Published 2026-12-15. Written with help from an AI assistant (Claude). Every
+figure is copied from the [results page](RESULTS.md), which is generated from
+the measurement files, and the last section shows how to check one yourself.*
 
 sextant is a document search that runs on your own machine and plugs into
 Claude Desktop, Claude Code, Codex, VS Code or Cursor as an MCP server. You
@@ -22,7 +16,7 @@ MIT-licensed.
 This post is not about the features. It is about how each part of the search
 got in, or didn't.
 
-### The rule
+## The rule
 
 Every idea got a pass rule written down **before** it ran: which test set,
 which number, how much it had to move. Then one change, both test sets, and a
@@ -35,7 +29,7 @@ weakness, and the reason for the public sets further down.
 On the first set, the shipped search puts the right passage first **93%** of
 the time; plain meaning search alone manages 87%.
 
-### What was rejected
+## What was rejected
 
 1. **A tree of summaries (RAPTOR).** The questions a tree would serve already
    scored 1.000 hit@5 without one. Nothing left to win.
@@ -65,7 +59,7 @@ Most of these are ideas that papers and blog posts recommend. On this kind of
 library they did not pay. That does not mean they never pay; it means each
 needs a measurement on the library in front of you.
 
-### What the public numbers said
+## What the public numbers said
 
 Home-made test sets flatter whoever made them, so the four search stages were
 scored on three public BEIR sets (NFCorpus, SciFact, FiQA), with the field's
@@ -89,7 +83,7 @@ from the measurement files, so a re-run that changes a number changes the page.
 Speed, on a MacBook Air with 8 GB: at 85,362 passages a full search takes about
 582 ms (650 ms for the slowest 1 in 20), peaking at 1.0 GB of memory.
 
-### A self-test for your own library
+## A self-test for your own library
 
 Public sets still aren't your library. So sextant has a self-test: your
 assistant writes a question for each of a sample of your passages, and sextant
@@ -104,7 +98,7 @@ scored 0.65 and passed; the other scored 0.58 and failed. So it ships labelled
 **a rough guide**: good for comparing your library with itself, not with
 someone else's.
 
-### Where the first people to try it got stuck
+## Where the first people to try it got stuck
 
 Three people outside the project were given it before this post, and two got it
 working. What stopped them was rarely the search: it was installing Python, a
@@ -114,13 +108,13 @@ silicon, the Claude Desktop file now carries its own Python and the search
 models, so installing it and its first start download nothing, and it keeps
 the chosen folder in sync while the assistant is open.
 
-### What this does not show
+## What this does not show
 
 The home test sets were written alongside the code, and the public sets are
 three particular collections. Neither says how the search will do on your
 library, which is why the self-test exists, and why it is labelled rough.
 
-### Try it, or check it
+## Try it, or check it
 
 Mac or Linux, in Terminal:
 
@@ -155,4 +149,4 @@ python -m sextant.eval.public_sets --set nfcorpus --check
 It downloads NFCorpus, checks BEIR's published checksum, scores all four
 stages, and fails if any lands more than 0.005 from the published table.
 
-Results page: https://github.com/hulagerushikesh/sextant/blob/main/docs/RESULTS.md
+The full results, losses first, are on the [results page](RESULTS.md).
