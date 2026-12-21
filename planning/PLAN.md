@@ -310,3 +310,5 @@ finishes an item. It is the only place progress is counted.
 4. Milestone 29's rule: whether a stranger gets the self-test's score within 5 minutes — milestone 26's first person shows it.
 5. Milestone 31 item 3: post it. Glama listed sextant on 2026-12-15 (build passed, 0.14.0 released there, found by its search). The awesome-mcp-servers entry is open as [request 23211](https://github.com/punkpeye/awesome-mcp-servers/pull/23211) and waits for its maintainer. The r/mcp post is the owner's to write.
 6. Milestone 31 item 2: record the 90 seconds from [`recording-script.md`](recording-script.md) and send the file; I make the README version.
+7. **Release 0.14.1 soon** (2026-12-21): since tokenizers 1.0.0 came out on 2026-12-15, a fresh install of 0.14.0 fails at its first search; 0.14.1 keeps tokenizers below 1.0. It also brings the Windows file that carries its own Python, tool titles and the check prompt. PyPI and the registry are the owner's upload; the two large files come from the `bundles` workflow.
+8. Turn on GitHub Pages (main branch, `/docs` folder) so the install page goes live at `hulagerushikesh.github.io/sextant`.

@@ -5,6 +5,15 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-21 — one file for Windows too, an install page, and a broken dependency caught (₹0)
+
+- Owner's request, for the January posts: installing must be one click on both systems, with a page that shows how. `bundle/build_standalone.py` now also builds `sextant-<version>-windows-x64.mcpb` (327 MB), carrying its own Python, libraries, search models and Microsoft's C++ runtime. A new `bundles` workflow builds the Windows and Mac files on GitHub's machines, unpacks each into a folder named like Claude's, starts it exactly as its manifest says with the model cache empty and the hub offline, and searches: both found the right file first. No one has installed the Windows file through Claude Desktop on a real Windows computer yet.
+- Found by that check: **tokenizers 1.0.0 (published 2026-12-15) removed two calls search makes, so every fresh install since then failed at its first search** (the installer, the one-line setups and the ordinary bundle; the Mac file carries an older copy and was unaffected). Fixed by keeping tokenizers below 1.0, pinned by a test. Also found: on Windows, pywin32 needs its .pth file run; the bundle entry now adds its libraries as a site folder.
+- Every tool now has a title and read/write hints that agree with the web host's read/write split (pinned by a test), and a "Check sextant is working" prompt gives a person something to pick after installing.
+- `docs/index.html` is an install page for GitHub Pages: one download button that picks the file for the visitor's computer from the latest release, a 40-second illustrated video of the four steps for Mac and for Windows, how to tell it is working, and the fixes people have needed. Phone visitors are told to open it on a computer. Live once the owner turns on GitHub Pages.
+- Version 0.14.1, built and checked here and on GitHub; not released. PyPI, the GitHub release and the registry are the owner's.
+- Does not prove: that Claude Desktop on Windows accepts the file, or that a person without help gets through the page in three minutes.
+
 ## 2026-12-15 — the launch write-up brought up to 0.14.0 (₹0)
 
 - Milestone 31 item 1: the write-up uses the one-line installer, names Codex, and says three people were given sextant and two got it working. Every figure still matches the results page. Publishing it is the owner's.

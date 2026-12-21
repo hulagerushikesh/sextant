@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install sextant</title>
+<meta name="description" content="Let Claude search your own PDFs and notes. Free, runs on your computer. One file to download, one double-click to install.">
+<meta property="og:title" content="Install sextant">
+<meta property="og:description" content="Let Claude search your own PDFs and notes, and answer with the file and page. Free and open source; the search runs on your computer.">
+<meta property="og:image" content="https://raw.githubusercontent.com/hulagerushikesh/sextant/main/docs/answer.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28 L16 4 L28 28' fill='none' stroke='%23a8741a' stroke-width='3'/%3E%3Cpath d='M8 22 A14 14 0 0 1 24 22' fill='none' stroke='%2315233a' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ground: #eef1f3;
+    --paper: #fbfcfc;
+    --ink: #15233a;
+    --muted: #55657a;
+    --line: #d4dce2;
+    --brass: #8a5d12;
+    --brass-soft: #f3e6cc;
+    --on-brass: #ffffff;
+    --ok: #2c7a4b;
+    --code: #e4e9ed;
+    --shadow: 0 1px 2px rgba(21, 35, 58, .06), 0 8px 24px rgba(21, 35, 58, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0d1520;
+      --paper: #142030;
+      --ink: #e6ecf2;
+      --muted: #9aabbd;
+      --line: #26364a;
+      --brass: #e0a845;
+      --brass-soft: #3a2e17;
+      --on-brass: #1a1206;
+      --ok: #6fcf97;
+      --code: #0b121b;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0d1520;
+    --paper: #142030;
+    --ink: #e6ecf2;
+    --muted: #9aabbd;
+    --line: #26364a;
+    --brass: #e0a845;
+    --brass-soft: #3a2e17;
+    --on-brass: #1a1206;
+    --ok: #6fcf97;
+    --code: #0b121b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -.01em; text-decoration: none; }
+  .mark svg { width: 26px; height: 26px; }
+  .top nav { display: flex; gap: 20px; font-size: 15px; color: var(--muted); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 40px 0 56px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; text-wrap: balance; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+  .facts li { display: flex; align-items: center; gap: 7px; }
+  .facts li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+  .get { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: var(--shadow); }
+  .get h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  .phone { margin: 0 0 16px; padding: 12px 14px; border-radius: 8px; background: var(--brass-soft); color: var(--ink); font-size: 15px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tabs button {
+    font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .download {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    padding: 16px 20px; border-radius: 10px; text-decoration: none; font-weight: 650; font-size: 18px;
+    background: var(--brass); color: var(--on-brass); transition: transform .12s ease-out, filter .15s ease;
+  }
+  .download:hover { filter: brightness(1.06); }
+  .download:active { transform: scale(.98); }
+  .download svg { width: 20px; height: 20px; }
+  .file { margin: 10px 0 0; font-size: 14px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+  .needs { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .needs strong { color: var(--ink); }
+  .cmd { position: relative; margin-top: 12px; }
+  .cmd pre { margin: 0; padding: 14px 16px; padding-right: 76px; background: var(--code); border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  .copy {
+    position: absolute; top: 8px; right: 8px; font: inherit; font-size: 13px; padding: 4px 10px;
+    border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+  }
+  .copy:active { transform: scale(.97); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section h2.head { font-size: 28px; letter-spacing: -.015em; margin: 0 0 8px; text-wrap: balance; }
+  p.sub { color: var(--muted); margin: 0 0 32px; max-width: 40em; }
+
+  .how { display: grid; gap: 32px; }
+  ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  ol.steps li { counter-increment: step; display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+  ol.steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--brass-soft); color: var(--brass); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums;
+  }
+  ol.steps h3 { margin: 3px 0 4px; font-size: 18px; }
+  ol.steps p { margin: 0; color: var(--muted); font-size: 16px; }
+  .video video { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); background: #0d1520; box-shadow: var(--shadow); aspect-ratio: 16 / 9; }
+  .video p { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+
+  .worked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; display: flex; gap: 8px; align-items: center; }
+  .card h3 .tick { color: var(--ok); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .ask { margin-top: 10px; padding: 10px 12px; background: var(--code); border-radius: 8px; font-size: 15px; color: var(--ink); font-style: italic; }
+
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details .body { padding: 0 20px 18px; color: var(--muted); font-size: 16px; }
+  details .body p { margin: 0 0 10px; }
+  details .body ol, details .body ul { margin: 0 0 10px; padding-left: 22px; }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    ol.steps { grid-template-columns: 1fr 1fr; }
+    .worked { grid-template-columns: 1fr; }
+    .top nav a.hide-sm { display: none; }
+  }
+  @media (max-width: 520px) {
+    ol.steps { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="https://github.com/hulagerushikesh/sextant" aria-label="sextant on GitHub">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L16 4 L28 28" fill="none" stroke="var(--brass)" stroke-width="3"/><path d="M8 22 A14 14 0 0 1 24 22" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      sextant
+    </a>
+    <nav>
+      <a class="hide-sm" href="https://github.com/hulagerushikesh/sextant/blob/main/docs/RESULTS.md">How well it searches</a>
+      <a href="https://github.com/hulagerushikesh/sextant">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Let Claude search your own documents.</h1>
+      <p class="lede">Choose a folder of PDFs and notes. Claude answers from them and names the file and page each answer came from. Install it with one file and a double-click.</p>
+      <ul class="facts">
+        <li>Free and open source</li>
+        <li>Search runs on your computer</li>
+        <li>No account, no key</li>
+      </ul>
+    </div>
+
+    <div class="get" id="get">
+      <h2>Download for your computer</h2>
+      <p class="phone" id="phone" hidden>You are on a phone. sextant installs on a Mac or Windows computer, so open this page there. The address is <strong>hulagerushikesh.github.io/sextant</strong>.</p>
+      <div class="tabs" role="tablist" aria-label="Your computer">
+        <button role="tab" data-os="mac" aria-selected="false">Mac (Apple chip)</button>
+        <button role="tab" data-os="win" aria-selected="false">Windows</button>
+        <button role="tab" data-os="intel" aria-selected="false">Mac (Intel)</button>
+        <button role="tab" data-os="linux" aria-selected="false">Linux</button>
+      </div>
+      <a class="download" id="dl" href="https://github.com/hulagerushikesh/sextant/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="dl-label">Download sextant</span>
+      </a>
+      <p class="file" id="dl-file">From the latest release on GitHub</p>
+      <p class="needs" id="needs"><strong>You need the Claude desktop app</strong> (free) — <a href="https://claude.ai/download">get it here</a>. Then double-click the file you downloaded.</p>
+      <div class="cmd" id="cmd" hidden>
+        <pre><code id="cmd-text"></code></pre>
+        <button class="copy" type="button" data-copy="cmd-text">Copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="head">Four steps, start to finish</h2>
+    <p class="sub">The same four steps on a Mac and on Windows. The video shows them for the computer you picked above, in 40 seconds.</p>
+    <div class="how">
+      <div class="video">
+        <video id="video" controls playsinline muted preload="metadata" poster="media/install-mac.jpg">
+          <source id="video-src" src="media/install-mac.mp4" type="video/mp4">
+        </video>
+        <p>An illustration of the steps. The Claude app's own screens may look a little different.</p>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Download the file</h3><p>One file for your computer, from the button above. For a Mac with an Apple chip or for Windows, it holds everything sextant needs, so nothing more is downloaded.</p></div></li>
+        <li><div><h3>Double-click it</h3><p>The Claude app opens and shows sextant. Click <strong>Install</strong>.</p></div></li>
+        <li><div><h3>Choose the folder to search</h3><p>Pick a folder of PDF, Markdown or text files and save. sextant reads it in the background; a large folder takes a few minutes.</p></div></li>
+        <li><div><h3>Ask</h3><p>In a new chat, ask about your documents. Each answer names the file and page it came from.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="head">How you know it is working</h2>
+    <p class="sub">sextant has no window of its own. It lives inside Claude, so that is where you check.</p>
+    <div class="worked">
+      <div class="card">
+        <h3><span class="tick" aria-hidden="true">✓</span> It is in Claude's settings</h3>
+        <p>Settings → Extensions lists <strong>sextant</strong>, switched on.</p>
+      </div>
+      <div class="card">
+        <h3><span class="tick" aria-hidden="true">✓</span> It answers a check</h3>
+        <p>Start a new chat and ask:</p>
+        <div class="ask">Is sextant working? How many of my documents can it search?</div>
+        <p style="margin-top:10px">Claude replies with your folder, how many documents it holds and whether it is still reading them.</p>
+      </div>
+      <div class="card">
+        <h3><span class="tick" aria-hidden="true">✓</span> Answers name their source</h3>
+        <p>Ask something your documents answer:</p>
+        <div class="ask">What do my notes say about the onboarding plan?</div>
+        <p style="margin-top:10px">Each part of the answer points to a file and a page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="head">If you get stuck</h2>
+    <p class="sub">The problems people have actually hit, and what fixed them.</p>
+
+    <details>
+      <summary>Double-clicking the file does not open Claude</summary>
+      <div class="body">
+        <ol>
+          <li>Open the Claude app yourself.</li>
+          <li>Go to Settings → Extensions.</li>
+          <li>Drag the downloaded file onto that window, or use its install button and choose the file.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>Claude says it found nothing in my documents</summary>
+      <div class="body">
+        <p>A large folder takes a few minutes to read the first time. Ask <em>"Is sextant still indexing?"</em> and Claude will say how far it has got and list any files it could not read.</p>
+        <p>Scanned PDFs (photos of pages) are read with text recognition, which is slower. Files must be PDF, Markdown or text.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>I want a different folder</summary>
+      <div class="body">
+        <p>Settings → Extensions → sextant → configure, choose the new folder and save. Files you add, change or delete in the folder show up in search within about a minute while Claude is open.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>"Operation timed out" while installing</summary>
+      <div class="body">
+        <p>The smaller file (for a Mac with an Intel chip, or Linux) fetches Python from github.com while it installs, and some networks block or slow that site. Switch networks (a phone hotspot works), or install Python 3.12 from <a href="https://www.python.org/downloads/">python.org</a>, quit Claude fully and install the file again. The command shown above for those computers avoids it.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>I use Claude Code, Codex, Cursor or VS Code instead</summary>
+      <div class="body">
+        <p>One command adds sextant to every one of those it finds on your computer, after asking which folder to search.</p>
+        <p><strong>Mac or Linux</strong>, in Terminal:</p>
+        <div class="cmd"><pre><code id="cmd-unix">curl -LsSf https://github.com/hulagerushikesh/sextant/releases/latest/download/install.sh | sh</code></pre><button class="copy" type="button" data-copy="cmd-unix">Copy</button></div>
+        <p style="margin-top:14px"><strong>Windows</strong>, in PowerShell:</p>
+        <div class="cmd"><pre><code id="cmd-win">powershell -ExecutionPolicy ByPass -c "irm https://github.com/hulagerushikesh/sextant/releases/latest/download/install.ps1 | iex"</code></pre><button class="copy" type="button" data-copy="cmd-win">Copy</button></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>What leaves my computer?</summary>
+      <div class="body">
+        <p>sextant uploads nothing. It reads and searches the folder on your computer. When you ask a question, the passages that answer it go to Claude, as they would if you opened those files yourself. Card numbers, passwords, keys and ID numbers in them are hidden first.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Something else went wrong</summary>
+      <div class="body">
+        <p><a href="https://github.com/hulagerushikesh/sextant/issues/new">Open an issue on GitHub</a> and say which computer you are on and what you saw.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>sextant is free and open source (MIT).</span>
+    <span><a href="https://github.com/hulagerushikesh/sextant/blob/main/docs/RESULTS.md">Search results, including where it loses</a> · <a href="https://github.com/hulagerushikesh/sextant">Source</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const REPO = "hulagerushikesh/sextant";
+  const RELEASES = `https://github.com/${REPO}/releases/latest`;
+  const UNIX = document.getElementById("cmd-unix").textContent;
+
+  // Which file each computer gets, by the end of its name on the release.
+  const EDITIONS = {
+    mac:   { label: "Download for Mac", match: /-macos-arm64\.mcpb$/, video: "mac",
+             note: "For Macs with an Apple chip (M1 or newer). Apple menu → About This Mac says which chip you have." },
+    win:   { label: "Download for Windows", match: /-windows-x64\.mcpb$/, fallback: /^sextant-[\d.]+\.mcpb$/, video: "win",
+             note: "For 64-bit Windows.",
+             fallbackNote: "This file installs Python while it installs; see \"Operation timed out\" below if that stalls." },
+    intel: { label: "Download for Mac (Intel)", match: /^sextant-[\d.]+\.mcpb$/, video: "mac", command: UNIX,
+             note: "This file installs Python while it installs. Or paste the command below in Terminal instead." },
+    linux: { label: "Download for Linux", match: /^sextant-[\d.]+\.mcpb$/, video: "mac", command: UNIX,
+             note: "For the Claude desktop app on Linux, or paste the command below in a terminal." },
+  };
+
+  let assets = null;
+  const els = {
+    dl: document.getElementById("dl"), label: document.getElementById("dl-label"),
+    file: document.getElementById("dl-file"), cmd: document.getElementById("cmd"),
+    cmdText: document.getElementById("cmd-text"), video: document.getElementById("video"),
+    src: document.getElementById("video-src"),
+  };
+
+  const mb = (bytes) => bytes > 1e6 ? `${Math.round(bytes / 1048576)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
+  function choose(os) {
+    const edition = EDITIONS[os];
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.os === os)));
+    els.label.textContent = edition.label;
+    let asset = assets && assets.find((a) => edition.match.test(a.name));
+    let note = edition.note;
+    if (!asset && assets && edition.fallback) {
+      asset = assets.find((a) => edition.fallback.test(a.name));
+      note = edition.fallbackNote;
+    }
+    if (asset) {
+      els.dl.href = asset.browser_download_url;
+      els.file.textContent = `${asset.name} · ${mb(asset.size)}. ${note}`;
+    } else {
+      els.dl.href = RELEASES;
+      els.file.textContent = `Opens the latest release on GitHub. ${edition.note}`;
+    }
+    els.cmd.hidden = !edition.command;
+    if (edition.command) els.cmdText.textContent = edition.command;
+    const want = `media/install-${edition.video}.mp4`;
+    if (!els.src.getAttribute("src").endsWith(want)) {
+      els.src.setAttribute("src", want);
+      els.video.poster = `media/install-${edition.video}.jpg`;
+      els.video.load();
+    }
+  }
+
+  async function guess() {
+    const ua = navigator.userAgent;
+    const phone = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile);
+    document.getElementById("phone").hidden = !phone;
+    if (phone) return "mac";
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/Win/i.test(platform) || /Windows/i.test(ua)) return "win";
+    if (/Linux/i.test(platform) && !/Android/i.test(ua)) return "linux";
+    if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) {
+      // Chrome and Edge can say which chip; Safari cannot, and most Macs sold since 2020 have an Apple chip.
+      try {
+        const hints = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
+        if (hints.architecture === "x86") return "intel";
+      } catch (e) { /* not available: keep the Apple chip */ }
+      return "mac";
+    }
+    return "mac";
+  }
+
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => choose(b.dataset.os)));
+  document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
+    const text = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch (e) { b.textContent = "Select and copy"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 1800);
+  }));
+
+  (async () => {
+    const os = await guess();
+    choose(os);
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+      if (res.ok) { assets = (await res.json()).assets || []; choose(document.querySelector('.tabs button[aria-selected="true"]').dataset.os); }
+    } catch (e) { /* offline or rate-limited: the button opens the releases page */ }
+  })();
+})();
+</script>
+</body>
+</html>

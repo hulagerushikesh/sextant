@@ -18,6 +18,11 @@ numbered marker opens the passage it came from.*
 
 ## Install
 
+**The easy way:** the [install page](https://hulagerushikesh.github.io/sextant/)
+gives you the right file for your computer and a 40-second video of the four
+steps. On a Mac with an Apple chip or on Windows, that is one file and a
+double-click in the Claude desktop app, with nothing else to install.
+
 **Mac or Linux:** open Terminal, paste this line and press Enter.
 
 ```bash
@@ -154,10 +159,15 @@ is where two of the first three people to try it got stuck:
   from 0.11.2 or later, which asks for a supported one.
 
 On a Mac with Apple silicon there is a second file,
-`sextant-<version>-macos-arm64.mcpb` (about 330 MB), which carries its own
+`sextant-<version>-macos-arm64.mcpb` (about 340 MB), which carries its own
 Python, libraries and search models: from 0.12.6 it downloads nothing, at
 install or on its first start, so neither error above can happen and it
-works with no internet connection. Reading scans in a language other than
+works with no internet connection. From 0.14.1 Windows has the same kind of
+file, `sextant-<version>-windows-x64.mcpb` (about 330 MB). It is built and
+checked on GitHub's Windows machines (unpacked, started the way Claude
+Desktop starts it, and searched with no model download); no one on the
+project has installed it through Claude Desktop on a real Windows computer
+yet. Reading scans in a language other than
 English downloads a few MB once. The other file downloads the search models
 (about 180 MB) on its first start.
 
