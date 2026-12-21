@@ -63,9 +63,13 @@ jobs:
           python -c "import glob, os; f = glob.glob('out/*.mcpb')[0]; print('BUNDLE=' + os.path.abspath(f))" >> "$GITHUB_ENV"
           python -c "import zipfile, sys; n = max(zipfile.ZipFile(sys.argv[1]).namelist(), key=len); print(len(n), n)" "$(ls out/*.mcpb)"
           ls -l out
-          # Which Microsoft C++ runtime files travel inside, and which the
-          # libraries expect the computer to have (GitHub's machine has them all).
+          # Which Microsoft C++ runtime files travel inside (GitHub's machine
+          # has them all, so a missing one would not fail the check below).
           python -c "import zipfile, sys; print([n for n in zipfile.ZipFile(sys.argv[1]).namelist() if n.lower().endswith('.dll') and ('msvcp' in n.lower() or 'vcruntime' in n.lower())])" "$(ls out/*.mcpb)" || true
+
+      - name: The C++ runtime travels with the Windows bundle
+        if: matrix.platform == 'windows-x64'
+        run: python -c "import zipfile, sys; names = set(zipfile.ZipFile(sys.argv[1]).namelist()); missing = [n for n in ('python/msvcp140.dll', 'python/vcruntime140.dll', 'python/vcruntime140_1.dll') if n not in names]; sys.exit(f'missing: {missing}' if missing else 0)" "$BUNDLE"
 
       - name: Start it as Claude Desktop does, offline, and search
         run: python .github/bundle_check.py "$BUNDLE" sextant/eval/corpus

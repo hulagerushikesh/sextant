@@ -76,6 +76,14 @@ WINDOWS_SKIPPED_FILES = {"_tkinter.pyd", "tcl86t.dll", "tk86t.dll", "tcl90t.dll"
 # were switched on. So no file inside may be longer than this.
 WINDOWS_LONGEST = 130
 
+# The search engine (onnxruntime) needs Microsoft's C++ runtime, which its
+# wheel does not carry and a clean Windows may not have; GitHub's machine has
+# it, so the bundle check cannot show the gap. The files sit beside
+# python.exe, where Windows looks first. Microsoft allows shipping them with a
+# program (they are the Visual C++ redistributable's own files).
+WINDOWS_RUNTIME = ("msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll")
+SYSTEM32 = Path("C:/Windows/System32")
+
 # The two default search models, each at a fixed revision so every build
 # ships the same bytes, and only the files the ONNX loaders read
 # (`onnx_models.py`); the torch weights beside them are left out. Both are
@@ -333,6 +341,10 @@ def build_bundle(python_dir: Path, out_dir: Path = ROOT / "dist", offline: bool 
                 bundle.write(path, "src/" + path.relative_to(ROOT).as_posix())
             if windows:
                 _add_tree(bundle, python_dir, "python", WINDOWS_SKIPPED, WINDOWS_SKIPPED_FILES)
+                for name in WINDOWS_RUNTIME:
+                    shipped = python_dir / name
+                    if not shipped.exists() and (SYSTEM32 / name).is_file():
+                        bundle.write(SYSTEM32 / name, f"python/{name}")
             else:
                 _add_tree(bundle, python_dir, "python", PYTHON_SKIPPED)
             # `bin` (`Scripts` on Windows) holds the libraries' command-line
