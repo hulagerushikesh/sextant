@@ -23,7 +23,9 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
 }
 
 Write-Host "Installing sextant..."
-uv tool install --upgrade --python 3.12 $package
+# tokenizers 1.0 (2026-12-15) removed calls that search makes; 0.14.0 on PyPI
+# does not cap it, and a fresh install of it fails at the first search.
+uv tool install --upgrade --python 3.12 --with "tokenizers<1" $package
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $bin = (uv tool dir --bin).Trim()

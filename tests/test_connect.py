@@ -256,6 +256,11 @@ class TestTheInstallScripts:
             assert (0, 14, 0) <= wanted <= current, f"{name} asks for {floor}"
             assert "--install" in text and "uv tool install" in text
 
+    def test_both_scripts_keep_tokenizers_below_the_release_that_broke_search(self):
+        for name in ("install.sh", "install.ps1"):
+            text = (self.ROOT / name).read_text()
+            assert '--with "tokenizers<1"' in text, f"{name} would install tokenizers 1.0"
+
     def test_the_readme_lines_fetch_the_scripts_from_the_latest_release(self):
         readme = (self.ROOT / "README.md").read_text()
         base = "https://github.com/hulagerushikesh/sextant/releases/latest/download/"
