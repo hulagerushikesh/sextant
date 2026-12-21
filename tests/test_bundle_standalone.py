@@ -14,6 +14,7 @@ import importlib.util
 import os
 import stat
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -226,3 +227,63 @@ class TestTheModels:
     def test_it_will_not_ship_the_models_without_their_licence(self, tmp_path):
         with pytest.raises(SystemExit, match="Apache"):
             standalone._apache_text(tmp_path)
+
+
+class TestTheWindowsEdition:
+    """Built and driven over MCP on GitHub's Windows machine (`bundles.yml`);
+    these pin what the host reads and what would make it download again."""
+
+    def test_the_host_starts_the_shipped_python_directly(self):
+        server = standalone.manifest(standalone.WINDOWS)["server"]
+        assert server["type"] == "binary"
+        config = server["mcp_config"]
+        assert config["command"] == "${__dirname}/python/python.exe"
+        assert config["args"] == ["-E", "-s", "${__dirname}/src/server.py"]
+        assert server["entry_point"] == "src/server.py"
+
+    def test_it_passes_the_same_settings_and_claims_only_windows(self):
+        manifest = standalone.manifest(standalone.WINDOWS)
+        ordinary = standalone.build.manifest()["server"]["mcp_config"]["env"]
+        assert manifest["server"]["mcp_config"]["env"] == ordinary
+        assert manifest["compatibility"] == {"platforms": ["win32"]}
+        text = manifest["long_description"]
+        assert "Windows" in text and "downloads nothing" in text and "Apple" not in text
+
+    def test_the_entry_finds_the_shipped_models_itself(self, tmp_path):
+        """No launcher sets the models folder on Windows, so the entry does."""
+        (tmp_path / "src").mkdir()
+        (tmp_path / "models").mkdir()
+        entry = tmp_path / "src" / "server.py"
+        entry.write_text(standalone.ENTRY.replace(
+            "from sextant.vector_db.server import main  # noqa: E402\n\nmain()",
+            "print(os.environ['SEXTANT_MODEL_DIR'])",
+        ))
+        env = {k: v for k, v in os.environ.items() if k != standalone.MODEL_DIR_ENV}
+        result = subprocess.run([sys.executable, "-E", "-s", str(entry)],
+                                capture_output=True, text=True, env=env)
+        assert result.returncode == 0, result.stderr
+        assert Path(result.stdout.strip()) == (tmp_path / "models").resolve()
+
+    def test_the_toolkit_and_compiler_files_stay_out(self, tmp_path):
+        tree = tmp_path / "python"
+        for folder in ("Lib/tkinter", "tcl/tk8.6", "include", "libs", "DLLs"):
+            (tree / folder).mkdir(parents=True)
+        for name in ("python.exe", "Lib/os.py", "Lib/tkinter/x.py", "tcl/tk8.6/y.tcl",
+                     "include/Python.h", "libs/python312.lib", "DLLs/_tkinter.pyd",
+                     "DLLs/_ssl.pyd"):
+            (tree / name).write_text("x")
+        out = tmp_path / "b.zip"
+        with zipfile.ZipFile(out, "w") as bundle:
+            standalone._add_tree(bundle, tree, "python", standalone.WINDOWS_SKIPPED,
+                                 standalone.WINDOWS_SKIPPED_FILES)
+        assert sorted(zipfile.ZipFile(out).namelist()) == [
+            "python/DLLs/_ssl.pyd", "python/Lib/os.py", "python/python.exe"
+        ]
+
+    def test_it_refuses_a_folder_without_python_exe(self, tmp_path):
+        with pytest.raises(SystemExit, match="python.exe"):
+            standalone.build_bundle(tmp_path, tmp_path / "out", platform=standalone.WINDOWS)
+
+    def test_it_refuses_a_platform_it_does_not_know(self, tmp_path):
+        with pytest.raises(SystemExit, match="unknown platform"):
+            standalone.build_bundle(tmp_path, tmp_path / "out", platform="linux-arm64")

@@ -45,6 +45,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Any, Literal
 
 from mcp.server import MCPServer
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from sextant import __version__, settings
@@ -204,7 +205,21 @@ def _with_folder(result: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+# What each tool does to the user's library, said to the client: Claude
+# Desktop and the MCP directories show a tool that only reads differently
+# from one that writes, and can skip asking before a read. Nothing here
+# reaches outside the machine, so no tool is "open world".
+_READS = ToolAnnotations(read_only_hint=True, open_world_hint=False)
+# Adding re-uses a document id to replace that document, and removing
+# deletes one: both can overwrite, and doing either twice changes nothing more.
+_WRITES = ToolAnnotations(
+    read_only_hint=False, destructive_hint=True, idempotent_hint=True, open_world_hint=False
+)
+
+
 @mcp.tool(
+    title="Search documents",
+    annotations=_READS,
     description=(
         "Search the user's private document collection for passages relevant to "
         "a question. Runs meaning-based and keyword-based retrieval together, so "
@@ -272,6 +287,8 @@ async def kb_search(
 
 
 @mcp.tool(
+    title="Add documents",
+    annotations=_WRITES,
     description=(
         "Add documents to the knowledge base so they become searchable. Each "
         "document needs 'content'; 'title', 'source', 'page' and 'category' are "
@@ -302,6 +319,8 @@ async def kb_ingest(
 
 
 @mcp.tool(
+    title="Library status",
+    annotations=_READS,
     description=(
         "Report the state of the knowledge base: how many documents and chunks "
         "it holds, which embedding and reranking models back it, and where it is "
@@ -327,6 +346,8 @@ async def kb_stats() -> dict[str, Any]:
 
 
 @mcp.tool(
+    title="List documents",
+    annotations=_READS,
     description=(
         "List every document in the knowledge base with its title, category, "
         "size and what it is about: a model-written overview where one exists, "
@@ -346,6 +367,8 @@ async def kb_list() -> dict[str, Any]:
 
 
 @mcp.tool(
+    title="Benchmark search indexes",
+    annotations=_READS,
     description=(
         "Benchmark approximate-nearest-neighbour indexes over the current "
         "corpus. Builds hand-written HNSW and IVF-PQ indexes across a parameter "
@@ -376,6 +399,8 @@ async def kb_ann_benchmark(
 
 
 @mcp.tool(
+    title="Compare search indexes on one question",
+    annotations=_READS,
     description=(
         "Run one query through exact, HNSW and IVF-PQ search side by side and "
         "return each index's hits with its latency and which exact neighbours it "
@@ -406,6 +431,8 @@ async def kb_ann_compare(
 
 
 @mcp.tool(
+    title="Self-test, step 1: sample passages",
+    annotations=_READS,
     description=(
         "Step 1 of the library self-test, for when the user asks how well search "
         "works on their own documents. Returns a sample of passages spread across "
@@ -434,6 +461,8 @@ async def kb_selftest_sample(
 
 
 @mcp.tool(
+    title="Self-test, step 2: grade the questions",
+    annotations=_READS,
     description=(
         "Step 2 of the library self-test. Takes the questions written for "
         "kb_selftest_sample's passages, each with its passage_id, searches every "
@@ -509,6 +538,8 @@ def _register_removal() -> None:
         return
 
     mcp.tool(
+        title="Remove a document",
+        annotations=_WRITES,
         description=(
             "Delete one document and every chunk of it, overview included. The "
             "caller states the document id; re-ingesting the same id replaces "
@@ -521,6 +552,30 @@ def _register_removal() -> None:
 
 
 _register_removal()
+
+
+# A first step a person can see. A server has no window of its own, so after
+# an install the only sign it is there is in the assistant: Claude Desktop
+# lists a server's prompts in its "+" menu, and picking this one asks the
+# assistant to check the library and say what it found.
+CHECK_PROMPT = (
+    "Is sextant working? Call kb_stats and tell me in plain words whether it is "
+    "connected, which folder it searches, how many documents it holds, whether "
+    "it is still indexing, and any files it could not read. Then call kb_list "
+    "and suggest two questions I could ask about my documents."
+)
+
+
+@mcp.prompt(
+    name="check-sextant",
+    title="Check sextant is working",
+    description=(
+        "Confirm sextant is connected, which folder it searches and how far indexing has got."
+    ),
+)
+def check_sextant() -> str:
+    """The message the assistant receives when the prompt is picked."""
+    return CHECK_PROMPT
 
 
 def main() -> None:

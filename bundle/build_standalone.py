@@ -1,9 +1,9 @@
-"""Build a Claude Desktop bundle that carries its own Python: macOS, Apple silicon.
+"""Build a Claude Desktop bundle that carries its own Python: Mac (Apple silicon) or Windows.
 
-    ./.venv/bin/python bundle/build_standalone.py PYTHON_DIR [--offline]
+    ./.venv/bin/python bundle/build_standalone.py PYTHON_DIR [--offline] [--platform windows-x64]
 
 PYTHON_DIR is an unpacked python-build-standalone "install_only" build for
-macOS arm64 at the minor version this builds for (uv keeps one per version
+the platform (macOS arm64 by default) at the minor version this builds for (uv keeps one per version
 under `~/.local/share/uv/python/`). The result is
 `dist/sextant-<version>-macos-arm64.mcpb`.
 
@@ -46,6 +46,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PYTHON_MINOR = "3.12"
 PLATFORM = "macos-arm64"
+# Since 0.14.1 the same bundle is built for Windows too (owner's request,
+# 2026-12-21): there the ordinary bundle's Python download from github.com is
+# the same stopping point. Windows has no `/bin/sh` and no execute bits to
+# lose, so the host starts the shipped `python.exe` directly. It is built and
+# driven over MCP on GitHub's Windows machine (`.github/workflows/bundles.yml`),
+# since no one on the project has a Windows computer.
+WINDOWS = "windows-x64"
+PLATFORMS = (PLATFORM, WINDOWS)
 
 _spec = importlib.util.spec_from_file_location("bundle_build", Path(__file__).with_name("build.py"))
 assert _spec and _spec.loader
@@ -56,6 +64,16 @@ _spec.loader.exec_module(build)
 # GUI toolkit and IDLE, which a search server never imports.
 PYTHON_SKIPPED = {"test", "idlelib", "tkinter", "turtledemo", "__pycache__", "ensurepip"}
 PYTHON_SKIPPED_FILES = {"libtcl9.0.dylib", "libtk9.0.dylib"}
+# The Windows build keeps the GUI toolkit in folders and files of its own, and
+# headers and import libraries only a compiler reads.
+WINDOWS_SKIPPED = PYTHON_SKIPPED | {"tcl", "include", "libs"}
+WINDOWS_SKIPPED_FILES = {"_tkinter.pyd", "tcl86t.dll", "tk86t.dll", "tcl90t.dll", "tk90t.dll"}
+
+# Claude Desktop on Windows unpacks into a folder about 120 characters deep
+# (`C:\Users\<name>\AppData\Roaming\Claude\Claude Extensions\<id>\`), and a
+# Windows path longer than 260 characters cannot be opened unless long paths
+# were switched on. So no file inside may be longer than this.
+WINDOWS_LONGEST = 130
 
 # The two default search models, each at a fixed revision so every build
 # ships the same bytes, and only the files the ONNX loaders read
@@ -97,28 +115,53 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 sys.path[:0] = [str(here), str(here.parent / "lib")]
 
+# The shipped search models. The Mac launcher already says where they are;
+# on Windows the host starts this file directly, so it says it here.
+models = here.parent / "models"
+if models.is_dir():
+    import os
+
+    os.environ.setdefault("SEXTANT_MODEL_DIR", str(models))
+
 from sextant.vector_db.server import main  # noqa: E402
 
 main()
 '''
 
 
-def manifest() -> dict:
+def manifest(platform: str = PLATFORM) -> dict:
     data = build.manifest()
-    data["server"] = {
-        "type": "binary",
-        "entry_point": "launch.sh",
-        "mcp_config": {
-            "command": "/bin/sh",
-            "args": ["${__dirname}/launch.sh"],
-            "env": data["server"]["mcp_config"]["env"],
-        },
-    }
-    data["compatibility"] = {"platforms": ["darwin"]}
+    env = data["server"]["mcp_config"]["env"]
+    if platform == WINDOWS:
+        data["server"] = {
+            "type": "binary",
+            "entry_point": "src/server.py",
+            "mcp_config": {
+                "command": "${__dirname}/python/python.exe",
+                # -E: no PYTHON* variable from the user's setup; -s: no user
+                # site-packages. The entry finds the libraries and models itself.
+                "args": ["-E", "-s", "${__dirname}/src/server.py"],
+                "env": env,
+            },
+        }
+        data["compatibility"] = {"platforms": ["win32"]}
+        edition = "This edition is for Windows (64-bit)"
+    else:
+        data["server"] = {
+            "type": "binary",
+            "entry_point": "launch.sh",
+            "mcp_config": {
+                "command": "/bin/sh",
+                "args": ["${__dirname}/launch.sh"],
+                "env": env,
+            },
+        }
+        data["compatibility"] = {"platforms": ["darwin"]}
+        edition = "This edition is for Macs with Apple silicon"
     long = data["long_description"]
     cut = long.index(" Installing needs Python")
     data["long_description"] = long[:cut] + (
-        " This edition is for Macs with Apple silicon and carries its own "
+        f" {edition} and carries its own "
         "Python, libraries and search models, so it downloads nothing, at "
         "install or on its first start. Reading scans in a language other "
         "than English downloads a few MB once."
@@ -180,10 +223,11 @@ def stage_models(target: Path, libraries: Path, offline: bool) -> None:
     (target / "LICENSE-Apache-2.0.txt").write_text(_apache_text(libraries))
 
 
-def _add_tree(bundle: zipfile.ZipFile, source: Path, prefix: str, skipped: set[str]) -> None:
+def _add_tree(bundle: zipfile.ZipFile, source: Path, prefix: str, skipped: set[str],
+              skipped_files: set[str] = PYTHON_SKIPPED_FILES) -> None:
     for path in sorted(source.rglob("*")):
         rel = path.relative_to(source)
-        if skipped & set(rel.parts) or path.name in PYTHON_SKIPPED_FILES:
+        if skipped & set(rel.parts) or path.name in skipped_files:
             continue
         # A link would be stored as a second copy of its target; the launcher
         # names the interpreter by its real file, so links are left out.
@@ -197,7 +241,7 @@ def _add_tree(bundle: zipfile.ZipFile, source: Path, prefix: str, skipped: set[s
 _STANDALONE_PREFIX = "/install"
 
 
-def detach_from_builder(python_dir: Path, staged: Path) -> None:
+def detach_from_builder(python_dir: Path, staged: Path, platform: str = PLATFORM) -> None:
     """Copy the interpreter to `staged`, minus every trace of where it was.
 
     uv stamps its install folder into two places: the build settings module
@@ -207,6 +251,8 @@ def detach_from_builder(python_dir: Path, staged: Path) -> None:
     again ad hoc as Apple silicon requires.
     """
     shutil.copytree(python_dir, staged, symlinks=True)
+    if platform == WINDOWS:
+        return  # no build settings module and no library name to reset there
     for config in staged.glob(f"lib/python{PYTHON_MINOR}/_sysconfigdata_*.py"):
         config.write_text(config.read_text().replace(str(python_dir), _STANDALONE_PREFIX))
     library = staged / "lib" / f"libpython{PYTHON_MINOR}.dylib"
@@ -225,38 +271,61 @@ def traces_of(marker: str, bundle_path: Path) -> list[str]:
         return [name for name in bundle.namelist() if needle in bundle.read(name)]
 
 
-def build_bundle(python_dir: Path, out_dir: Path = ROOT / "dist", offline: bool = False) -> Path:
-    interpreter = python_dir / "bin" / f"python{PYTHON_MINOR}"
+def interpreter_of(python_dir: Path, platform: str = PLATFORM) -> Path:
+    if platform == WINDOWS:
+        return python_dir / "python.exe"
+    return python_dir / "bin" / f"python{PYTHON_MINOR}"
+
+
+def longest_name(bundle_path: Path) -> str:
+    with zipfile.ZipFile(bundle_path) as bundle:
+        return max(bundle.namelist(), key=len)
+
+
+def build_bundle(python_dir: Path, out_dir: Path = ROOT / "dist", offline: bool = False,
+                 platform: str = PLATFORM) -> Path:
+    if platform not in PLATFORMS:
+        raise SystemExit(f"unknown platform {platform!r}; one of {', '.join(PLATFORMS)}")
+    windows = platform == WINDOWS
+    interpreter = interpreter_of(python_dir, platform)
     if not interpreter.is_file() or interpreter.is_symlink():
         raise SystemExit(f"{interpreter} is not a python{PYTHON_MINOR} interpreter file")
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / f"sextant-{build.__version__}-{PLATFORM}.mcpb"
+    target = out_dir / f"sextant-{build.__version__}-{platform}.mcpb"
     with tempfile.TemporaryDirectory() as tmp:
         libraries = Path(tmp) / "lib"
         install_libraries(interpreter, libraries, offline)
         models = Path(tmp) / "models"
         stage_models(models, libraries, offline)
         staged = Path(tmp) / "python"
-        detach_from_builder(python_dir.resolve(), staged)
+        detach_from_builder(python_dir.resolve(), staged, platform)
         python_dir = staged
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as bundle:
-            bundle.writestr("manifest.json", json.dumps(manifest(), indent=2) + "\n")
-            bundle.writestr("launch.sh", LAUNCH)
+            bundle.writestr("manifest.json", json.dumps(manifest(platform), indent=2) + "\n")
+            if not windows:
+                bundle.writestr("launch.sh", LAUNCH)
             bundle.writestr("src/server.py", ENTRY)
             bundle.write(ROOT / "LICENSE", "LICENSE")
             bundle.writestr("src/sextant/_bundle_version.py", f'VERSION = "{build.__version__}"\n')
             for path in build.package_files():
-                bundle.write(path, "src/" + str(path.relative_to(ROOT)))
-            _add_tree(bundle, python_dir, "python", PYTHON_SKIPPED)
-            # `bin` holds the libraries' command-line scripts, unused here,
-            # each starting with the builder's own interpreter path.
-            _add_tree(bundle, libraries, "lib", {"__pycache__", "bin"})
+                bundle.write(path, "src/" + path.relative_to(ROOT).as_posix())
+            if windows:
+                _add_tree(bundle, python_dir, "python", WINDOWS_SKIPPED, WINDOWS_SKIPPED_FILES)
+            else:
+                _add_tree(bundle, python_dir, "python", PYTHON_SKIPPED)
+            # `bin` (`Scripts` on Windows) holds the libraries' command-line
+            # scripts, unused here, each naming the builder's own interpreter.
+            _add_tree(bundle, libraries, "lib", {"__pycache__", "bin", "Scripts"})
             _add_tree(bundle, models, "models", set())
     # The bundle is published: it must not carry the builder's home folder.
     leaked = traces_of(str(Path.home()), target)
     if leaked:
         target.unlink()
         raise SystemExit(f"the builder's home folder is inside {len(leaked)} files: {leaked[:5]}")
+    longest = longest_name(target)
+    if windows and len(longest) > WINDOWS_LONGEST:
+        target.unlink()
+        raise SystemExit(f"{longest} is {len(longest)} characters, over {WINDOWS_LONGEST}")
     return target
 
 
@@ -265,7 +334,8 @@ if __name__ == "__main__":
     parser.add_argument("python_dir", type=Path)
     parser.add_argument("--offline", action="store_true", help="use only uv's cache")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
+    parser.add_argument("--platform", choices=PLATFORMS, default=PLATFORM)
     args = parser.parse_args()
-    built = build_bundle(args.python_dir, args.out, args.offline)
+    built = build_bundle(args.python_dir, args.out, args.offline, args.platform)
     print(f"{built} ({built.stat().st_size // (1024 * 1024)} MB)")
     sys.exit(0)

@@ -41,10 +41,25 @@ def _server_command() -> str:
     return str(command)
 
 
-async def _check(folder: Path, store: Path, wanted: int) -> None:
+async def _check(
+    folder: Path,
+    store: Path,
+    wanted: int,
+    command: str | None = None,
+    args: list[str] | None = None,
+    env: dict[str, str] | None = None,
+) -> None:
+    """Start the server, wait for the folder, search. `bundle_check.py` passes
+    the command, arguments and settings a bundle's manifest gives the host."""
     params = StdioServerParameters(
-        command=_server_command(),
-        env={**os.environ, "SEXTANT_FOLDER": str(folder), "SEXTANT_CHROMA_DIR": str(store)},
+        command=command or _server_command(),
+        args=args or [],
+        env={
+            **os.environ,
+            "SEXTANT_FOLDER": str(folder),
+            **(env or {}),
+            "SEXTANT_CHROMA_DIR": str(store),
+        },
     )
     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
         await session.initialize()

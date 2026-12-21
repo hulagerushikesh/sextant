@@ -2164,6 +2164,8 @@ class TestTheGatesEnvironmentIsChosenHere:
     PASSED_ON = {
         "eval.yml": {"ubuntu-26.04"},
         "install.yml": {"ubuntu-26.04", "windows-2025", "macos-15", "macos-15-intel"},
+        # Labels install.yml already passes on, for the bundles built there.
+        "bundles.yml": {"windows-2025", "macos-15"},
     }
 
     def _workflows(self):

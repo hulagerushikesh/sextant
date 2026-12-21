@@ -181,13 +181,13 @@ libraries support.
 `.mcpb` bundle instead):
 
 ```bash
-uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.13.0' sextant-kb --setup && claude mcp add sextant --scope user --env SEXTANT_FOLDER=~/Documents -- uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.13.0' sextant-kb
+uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb --setup && claude mcp add sextant --scope user --env SEXTANT_FOLDER=~/Documents -- uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb
 ```
 
 **Codex** (the `codex` terminal program):
 
 ```bash
-uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.13.0' sextant-kb --setup && codex mcp add sextant --env SEXTANT_FOLDER=~/Documents -- uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.13.0' sextant-kb
+uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb --setup && codex mcp add sextant --env SEXTANT_FOLDER=~/Documents -- uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb
 ```
 
 In the ChatGPT app, sextant works in **Codex tasks**, not in ChatGPT's plain
@@ -199,7 +199,7 @@ start, replace `uvx` with the full path that `which uvx` prints.
 ```toml
 [mcp_servers.sextant]
 command = "uvx"
-args = ["--python", ">=3.11,<3.15", "--from", "sextant-kb>=0.13.0", "sextant-kb"]
+args = ["--python", ">=3.11,<3.15", "--from", "sextant-kb>=0.14.0", "sextant-kb"]
 env = { SEXTANT_FOLDER = "~/Documents" }
 ```
 
@@ -208,13 +208,13 @@ sextant yet. VS Code (needs the `code` command: in VS Code run *Shell Command:
 Install 'code' command in PATH* once):
 
 ```bash
-uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.13.0' sextant-kb --setup && code --add-mcp '{"name":"sextant","command":"uvx","args":["--python",">=3.11,<3.15","--from","sextant-kb>=0.13.0","sextant-kb"],"env":{"SEXTANT_FOLDER":"~/Documents"}}'
+uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb --setup && code --add-mcp '{"name":"sextant","command":"uvx","args":["--python",">=3.11,<3.15","--from","sextant-kb>=0.14.0","sextant-kb"],"env":{"SEXTANT_FOLDER":"~/Documents"}}'
 ```
 
 Cursor: add this to `~/.cursor/mcp.json`.
 
 ```json
-{"mcpServers": {"sextant": {"command": "uvx", "args": ["--python", ">=3.11,<3.15", "--from", "sextant-kb>=0.13.0", "sextant-kb"], "env": {"SEXTANT_FOLDER": "~/Documents"}}}}
+{"mcpServers": {"sextant": {"command": "uvx", "args": ["--python", ">=3.11,<3.15", "--from", "sextant-kb>=0.14.0", "sextant-kb"], "env": {"SEXTANT_FOLDER": "~/Documents"}}}}
 ```
 
 **One library for every assistant.** Claude, Codex and the rest share one
@@ -225,7 +225,7 @@ for one can answer a question asked in another.
 names the fix:
 
 ```bash
-uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.13.0' sextant-kb --doctor
+uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb --doctor
 ```
 
 ## What your assistant gets
