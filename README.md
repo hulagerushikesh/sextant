@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/hulagerushikesh/sextant/main/docs/media/logo.svg" width="72" height="72" alt="sextant logo">
+
 # sextant
 
 <!-- mcp-name: io.github.hulagerushikesh/sextant -->

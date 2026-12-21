@@ -336,6 +336,7 @@ def build_bundle(python_dir: Path, out_dir: Path = ROOT / "dist", offline: bool 
                 bundle.writestr("launch.sh", LAUNCH)
             bundle.writestr("src/server.py", ENTRY)
             bundle.write(ROOT / "LICENSE", "LICENSE")
+            bundle.write(build.ICON, build.ICON.name)
             bundle.writestr("src/sextant/_bundle_version.py", f'VERSION = "{build.__version__}"\n')
             for path in build.package_files():
                 bundle.write(path, "src/" + path.relative_to(ROOT).as_posix())

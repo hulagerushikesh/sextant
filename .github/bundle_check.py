@@ -9,7 +9,8 @@ Claude Desktop's `Claude Extensions`, and on a Mac with every file at mode
 `manifest.json` with `${__dirname}` and `${user_config.*}` filled in. The
 model cache points at an empty folder and the hub is told to stay offline, so
 the check fails if the bundle needs to download a model on its first start.
-It also checks the tools carry titles and the check prompt is offered.
+It also checks the tools carry titles, the check prompt is offered, and the
+icon the manifest names is a PNG inside the bundle.
 """
 
 from __future__ import annotations
@@ -64,6 +65,10 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         here = unpack(bundle, Path(tmp))
         manifest = json.loads((here / "manifest.json").read_text())
+        icon = here / manifest["icon"]
+        if not icon.is_file() or icon.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+            raise SystemExit(f"the manifest names {manifest['icon']!r}, and no PNG is there")
+        print(f"icon {manifest['icon']} is there")
         user = {"folder": str(folder), "ocr_languages": "eng"}
         config = manifest["server"]["mcp_config"]
         command = _fill(config["command"], here, user)

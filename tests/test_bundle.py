@@ -15,6 +15,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import struct
 import subprocess
 import sys
 import tomllib
@@ -60,6 +61,14 @@ class TestTheManifest:
         server = manifest["server"]
         assert server["type"] == "uv" and manifest["manifest_version"] == "0.4"
         assert server["entry_point"] in bundle.namelist()
+
+    def test_the_icon_it_names_is_a_square_png_inside(self, bundle):
+        name = _manifest(bundle)["icon"]
+        data = bundle.read(name)
+        assert data[:8] == b"\x89PNG\r\n\x1a\n", "the icon is not a PNG"
+        width, height = struct.unpack(">II", data[16:24])
+        # Claude Desktop scales it down; 512 keeps it sharp on a high-density screen.
+        assert width == height >= 256, (width, height)
 
     def test_the_chosen_folder_reaches_the_server_under_the_name_it_reads(self, bundle):
         manifest = _manifest(bundle)

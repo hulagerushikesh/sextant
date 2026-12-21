@@ -34,6 +34,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Drawn from docs/media/logo.svg at 512 pixels.
+ICON = ROOT / "bundle" / "icon.png"
 sys.path.insert(0, str(ROOT))
 
 from sextant import __version__  # noqa: E402
@@ -91,6 +93,8 @@ def manifest() -> dict:
         "name": "sextant",
         "display_name": "sextant",
         "version": __version__,
+        # The picture Claude Desktop shows beside the extension's name.
+        "icon": ICON.name,
         "description": "Search your own documents from Claude, with the source of every passage.",
         "long_description": (
             "Choose a folder of PDF, Markdown or text files. sextant indexes it on "
@@ -195,6 +199,7 @@ def build(out_dir: Path = ROOT / "dist") -> Path:
         bundle.writestr("pyproject.toml", pyproject())
         bundle.writestr("src/server.py", ENTRY)
         bundle.write(ROOT / "LICENSE", "LICENSE")
+        bundle.write(ICON, ICON.name)
         bundle.writestr("src/sextant/_bundle_version.py", f'VERSION = "{__version__}"\n')
         for path in package_files():
             bundle.write(path, "src/" + str(path.relative_to(ROOT)))
