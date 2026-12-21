@@ -287,3 +287,15 @@ class TestTheWindowsEdition:
     def test_it_refuses_a_platform_it_does_not_know(self, tmp_path):
         with pytest.raises(SystemExit, match="unknown platform"):
             standalone.build_bundle(tmp_path, tmp_path / "out", platform="linux-arm64")
+
+
+class TestWhatMustNotShip:
+    def test_a_persons_home_folder_is_checked(self, tmp_path, monkeypatch):
+        monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+        markers = standalone.builder_markers(tmp_path)
+        assert str(tmp_path.resolve()) in markers and str(Path.home()) in markers
+
+    def test_on_githubs_machine_only_the_interpreter_folder_is(self, tmp_path, monkeypatch):
+        """GitHub's home folder is in libraries built there; it names no one."""
+        monkeypatch.setenv("GITHUB_ACTIONS", "true")
+        assert standalone.builder_markers(tmp_path) == [str(tmp_path.resolve())]

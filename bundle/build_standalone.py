@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -277,6 +278,22 @@ def interpreter_of(python_dir: Path, platform: str = PLATFORM) -> Path:
     return python_dir / "bin" / f"python{PYTHON_MINOR}"
 
 
+def builder_markers(python_dir: Path) -> list[str]:
+    """What must not appear in the bundle: the interpreter's folder, and the
+    builder's home folder, which on a person's computer carries their name.
+
+    Not the home folder on GitHub's machines: it is `/Users/runner` or
+    `C:\\Users\\runneradmin`, the same as on the machines that built many of
+    the libraries' wheels, so their compiled files carry it already (the first
+    run found it in 28 of them). It names no one. The interpreter's folder,
+    which holds the Python version and the home folder, is checked everywhere.
+    """
+    markers = [str(python_dir.resolve())]
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        markers.append(str(Path.home()))
+    return markers
+
+
 def longest_name(bundle_path: Path) -> str:
     with zipfile.ZipFile(bundle_path) as bundle:
         return max(bundle.namelist(), key=len)
@@ -292,6 +309,7 @@ def build_bundle(python_dir: Path, out_dir: Path = ROOT / "dist", offline: bool 
         raise SystemExit(f"{interpreter} is not a python{PYTHON_MINOR} interpreter file")
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / f"sextant-{build.__version__}-{platform}.mcpb"
+    markers = builder_markers(python_dir)
     with tempfile.TemporaryDirectory() as tmp:
         libraries = Path(tmp) / "lib"
         install_libraries(interpreter, libraries, offline)
@@ -317,11 +335,12 @@ def build_bundle(python_dir: Path, out_dir: Path = ROOT / "dist", offline: bool 
             # scripts, unused here, each naming the builder's own interpreter.
             _add_tree(bundle, libraries, "lib", {"__pycache__", "bin", "Scripts"})
             _add_tree(bundle, models, "models", set())
-    # The bundle is published: it must not carry the builder's home folder.
-    leaked = traces_of(str(Path.home()), target)
-    if leaked:
-        target.unlink()
-        raise SystemExit(f"the builder's home folder is inside {len(leaked)} files: {leaked[:5]}")
+    # The bundle is published: it must not carry where it was built.
+    for marker in markers:
+        leaked = traces_of(marker, target)
+        if leaked:
+            target.unlink()
+            raise SystemExit(f"{marker} is inside {len(leaked)} files: {leaked[:5]}")
     longest = longest_name(target)
     if windows and len(longest) > WINDOWS_LONGEST:
         target.unlink()
