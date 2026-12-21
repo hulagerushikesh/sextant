@@ -135,6 +135,14 @@ class TestTheBaseInstallIsAKnowledgeBase:
             assert name not in base, f"{name} is a base dependency"
             assert name in " ".join(extras["app"]), f"{name} is in no extra"
 
+    def test_tokenizers_stays_below_the_release_that_removed_what_search_calls(self):
+        """tokenizers 1.0.0 (2026-12-15) has no `enable_truncation`; a fresh
+        install with it failed at the first search."""
+        (wanted,) = [d for d in PYPROJECT["project"]["dependencies"] if d.startswith("tokenizers")]
+        assert "<1" in wanted.replace(" ", ""), wanted
+        source = (ROOT / "sextant" / "vector_db" / "onnx_models.py").read_text()
+        assert "enable_truncation" in source, "the pin's reason is gone; recheck it"
+
     def test_the_model_client_is_an_extra(self):
         base = " ".join(PYPROJECT["project"]["dependencies"])
         extras = PYPROJECT["project"]["optional-dependencies"]

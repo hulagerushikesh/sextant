@@ -110,11 +110,15 @@ exec "$py" -E -s "$here/src/server.py" "$@"
 
 ENTRY = '''"""Bundle entry point: the sextant knowledge-base server over stdio."""
 
+import site
 import sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-sys.path[:0] = [str(here), str(here.parent / "lib")]
+sys.path.insert(0, str(here))
+# As a site folder, not a plain path entry, so the libraries' .pth files run:
+# on Windows pywin32 (which `mcp` imports there) finds its DLLs through one.
+site.addsitedir(str(here.parent / "lib"))
 
 # The shipped search models. The Mac launcher already says where they are;
 # on Windows the host starts this file directly, so it says it here.

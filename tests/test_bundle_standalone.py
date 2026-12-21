@@ -87,6 +87,22 @@ class TestTheLauncher:
     def test_the_entry_puts_the_libraries_on_the_path(self):
         assert 'here.parent / "lib"' in standalone.ENTRY
 
+    def test_the_libraries_pth_files_run(self, tmp_path):
+        """pywin32 finds its DLLs through a .pth file; a plain path entry skips it.
+        The first Windows bundle stopped on `No module named 'pywintypes'`."""
+        (tmp_path / "src").mkdir()
+        (tmp_path / "lib").mkdir()
+        (tmp_path / "lib" / "planted.pth").write_text("import os; os.environ['PTH_RAN'] = 'yes'\n")
+        entry = tmp_path / "src" / "server.py"
+        entry.write_text(standalone.ENTRY.replace(
+            "from sextant.vector_db.server import main  # noqa: E402\n\nmain()",
+            "import os\nprint(os.environ.get('PTH_RAN'))",
+        ))
+        result = subprocess.run([sys.executable, "-E", "-s", str(entry)],
+                                capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.strip() == "yes"
+
 
 class TestTheCopy:
     def test_links_and_skipped_folders_stay_out(self, tmp_path):

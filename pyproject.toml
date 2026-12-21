@@ -57,7 +57,10 @@ dependencies = [
     # chromadb already pulls the first two in; they are named because this
     # package imports them, not because they add to the install.
     "onnxruntime>=1.18",
-    "tokenizers>=0.19",
+    # Below 1.0: tokenizers 1.0.0 (2026-12-15) removed `enable_truncation`
+    # and `enable_padding`, which onnx_models.py calls, so a fresh install
+    # failed at the first search. Found by the bundle check on GitHub.
+    "tokenizers>=0.19,<1",
     "huggingface-hub>=0.24",
     "numpy>=1.26",
     # One process opens the library; the others ask it (`sharing.py`).
