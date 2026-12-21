@@ -69,7 +69,8 @@ jobs:
 
       - name: The C++ runtime travels with the Windows bundle
         if: matrix.platform == 'windows-x64'
-        run: python -c "import zipfile, sys; names = set(zipfile.ZipFile(sys.argv[1]).namelist()); missing = [n for n in ('python/msvcp140.dll', 'python/vcruntime140.dll', 'python/vcruntime140_1.dll') if n not in names]; sys.exit(f'missing: {missing}' if missing else 0)" "$BUNDLE"
+        run: |
+          python -c "import zipfile, sys; names = set(zipfile.ZipFile(sys.argv[1]).namelist()); missing = [n for n in ('python/msvcp140.dll', 'python/vcruntime140.dll', 'python/vcruntime140_1.dll') if n not in names]; sys.exit('missing ' + str(missing) if missing else 0)" "$BUNDLE"
 
       - name: Start it as Claude Desktop does, offline, and search
         run: python .github/bundle_check.py "$BUNDLE" sextant/eval/corpus
