@@ -68,4 +68,27 @@ runner-up does not get a second try on them.
 
 ## Results
 
+### Choosing (2026-12-22)
+
+The stemmer reproduced all 77 of the paper's examples first. Keyword stage
+alone, nDCG@10, on the three tuning splits:
+
+| Candidate | NFCorpus dev | SciFact train | FiQA dev | Average | vs `base` |
+| --- | --- | --- | --- | --- | --- |
+| `base` | 0.2619 | 0.6483 | 0.2204 | 0.3769 | — |
+| `k12` | 0.2608 | 0.6442 | 0.2257 | 0.3769 | +0.000 |
+| `k09b4` | 0.2605 | 0.6478 | 0.2303 | 0.3795 | +0.003 |
+| `plural` | 0.2836 | 0.6653 | 0.2292 | 0.3927 | +0.016 |
+| `porter` | 0.2848 | 0.6805 | 0.2489 | 0.4047 | +0.028 |
+| `porter_k12` | 0.2821 | 0.6829 | 0.2500 | 0.4050 | +0.028 |
+| **`porter_k09b4`** | 0.2835 | 0.6831 | 0.2577 | **0.4081** | **+0.031** |
+
+**`porter_k09b4` goes forward.** It clears the 0.005 bar six times over.
+Stemming does almost all the work. The scoring constants alone move the
+average by 0.003 at most, and only add to stemming on FiQA. Before any of
+these runs, the harness reproduced the committed NFCorpus test figure for
+`base` exactly (0.2993).
+
+### Adopting
+
 *Not run yet.*
