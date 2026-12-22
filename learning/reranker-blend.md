@@ -1,0 +1,65 @@
+# Should the reranker listen to fusion? (2026-12-22)
+
+*Opened 2026-12-22 by the owner, from the parked row the keyword-stage
+work left in `planning/PLAN.md` §6. Cost: ₹0 (local models only).*
+
+## Why
+
+Since the keyword stage stems words ([`keyword-stage.md`](keyword-stage.md)),
+the reranker lowers SciFact's test split: fused 0.718, reranked 0.699. Before
+the stemmer it raised it, 0.688 → 0.700.
+
+The reranked figure barely moved (0.700 → 0.699) while fusion climbed. That
+fits how the stage works: the cross-encoder re-sorts the top 25 fused chunks
+from scratch, so a better fused *order* buys it nothing. Only which chunks
+reach the 25 matters. Once fusion is good, a cross-encoder trained on web
+search questions (MS MARCO) can only overrule it, and on scientific claims it
+overrules it wrongly more often than not.
+
+One check before writing this down, on 200 SciFact *train* questions (not a
+split any published figure uses): there the reranker still helps, fused
+0.739 → reranked 0.756. So the test-split drop may be partly that split.
+The rule below allows "change nothing" as an outcome.
+
+## Candidates (fixed before any run)
+
+Every candidate reranks the same fused list; only the ordering key changes.
+`ce` is the cross-encoder's 0–1 score; `fus` is the chunk's fusion score
+divided by the best fusion score in its list (so the top fused chunk is 1).
+
+| name | depth | ordering key |
+| --- | --- | --- |
+| base | 25 | `ce`, as today |
+| depth40 | 40 | `ce`, with 15 more fused chunks scored |
+| rank_mix | 25 | `1/(60 + ce rank) + 1/(60 + fused rank)` |
+| blend25 | 25 | `0.25·ce + 0.75·fus` |
+| blend50 | 25 | `0.5·ce + 0.5·fus` |
+| blend75 | 25 | `0.75·ce + 0.25·fus` |
+
+What a hit reports, and what the product's 0.01 floor tests, stays the
+cross-encoder's score in every candidate: the floor is the "nothing here"
+signal and is not part of this question.
+
+## Choosing rule
+
+On the non-test splits (NFCorpus dev, SciFact train, FiQA dev), the
+candidate with the highest average nDCG@10, provided it beats base by at
+least 0.005 on average and falls below base on no set by more than 0.005.
+If none does, nothing changes and this note says why.
+
+The harness first has to reproduce today's reranked list exactly (base
+against the pipeline's own search, question by question) before any
+candidate's figure counts.
+
+## Adopting rule
+
+One run on the test splits. Adopt only if all hold:
+
+1. Reranked nDCG@10 rises on at least 2 of 3 sets and falls on none by more
+   than 0.005.
+2. On SciFact the reranked list is no longer below the fused one by more
+   than 0.005 — the question this note exists to answer.
+3. `sextant-eval --check` passes on the project's own questions, and the
+   large set does not fall.
+4. depth40 only: time per question rises by no more than half.
+5. The whole gate passes.
