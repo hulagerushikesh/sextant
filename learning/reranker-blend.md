@@ -63,3 +63,25 @@ One run on the test splits. Adopt only if all hold:
    large set does not fall.
 4. depth40 only: time per question rises by no more than half.
 5. The whole gate passes.
+
+## Choosing (2026-12-22): rank_mix
+
+The harness reproduced the pipeline's own reranked and fused lists exactly on
+the first 25 questions of every set (0 mismatches of 150). nDCG@10 on the
+non-test splits:
+
+| candidate | NFCorpus dev | SciFact train | FiQA dev | average | vs base |
+| --- | --- | --- | --- | --- | --- |
+| fused only | 0.3184 | 0.7176 | 0.3794 | 0.4718 | −0.0127 |
+| base | 0.3336 | 0.7400 | 0.3798 | 0.4845 | — |
+| depth40 | 0.3360 | 0.7364 | 0.3720 | 0.4815 | −0.0030 |
+| **rank_mix** | 0.3314 | 0.7446 | 0.3933 | **0.4898** | **+0.0053** |
+| blend25 | 0.3282 | 0.7384 | 0.3791 | 0.4819 | −0.0026 |
+| blend50 | 0.3347 | 0.7396 | 0.3819 | 0.4854 | +0.0009 |
+| blend75 | 0.3371 | 0.7430 | 0.3826 | 0.4876 | +0.0031 |
+
+rank_mix clears the bar by 0.0003, and its largest fall is NFCorpus, −0.0022.
+A pass that narrow is a pass, not a finding; the test run decides. Two things
+the table already says: on these splits the reranker earns its place on every
+set (fused only is lowest everywhere), and scoring more chunks (depth40) does
+not help.
