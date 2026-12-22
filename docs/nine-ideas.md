@@ -65,16 +65,23 @@ Home-made test sets flatter whoever made them, so the four search stages were
 scored on three public BEIR sets (NFCorpus, SciFact, FiQA), with the field's
 standard measure (nDCG@10), beside the published figures. The losses first:
 
+*Updated 2026-12-22: the keyword stage now matches English words by their
+stem, so "filters" finds "filter". The figures below are the current ones;
+[the measurement note](../learning/keyword-stage.md) has the before and
+after. On the day this was published, the keyword stage lost on all three
+sets.*
+
 - **Meaning search loses to the published score of the same model** on
-  NFCorpus: 0.312 against 0.316.
-- **The keyword stage loses to the BEIR paper's plain BM25 on all three
-  sets:** 0.299 against 0.325, 0.635 against 0.665, 0.216 against 0.236.
+  NFCorpus: 0.314 against 0.316.
+- **The keyword stage loses to the BEIR paper's plain BM25 on two of the
+  three sets:** 0.320 against 0.325 on NFCorpus and 0.232 against 0.236 on
+  FiQA. On SciFact it now wins, 0.668 against 0.665.
 - **On FiQA, fusing keyword with meaning search makes things worse** than
-  meaning search alone: 0.341 against 0.372.
+  meaning search alone: 0.358 against 0.373.
 
 And the result that matters to a user: **the full search, as shipped, beats the
-paper's BM25 + reranker baseline on all three sets**: 0.364 against 0.350,
-0.700 against 0.688, 0.375 against 0.347.
+paper's BM25 + reranker baseline on all three sets**: 0.368 against 0.350,
+0.699 against 0.688, 0.376 against 0.347.
 
 So the shipped pipeline holds up, and two of its stages are weaker than they
 should be. The results page says so in its first screen, and it is generated

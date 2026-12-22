@@ -41,26 +41,27 @@
       "max_per_document": 2,
       "modes": {
         "dense": {
-          "ndcg@10": 0.3116,
-          "recall@10": 0.1503,
-          "ms_per_question": 6.2
+          "ndcg@10": 0.3139,
+          "recall@10": 0.1518,
+          "ms_per_question": 47.9
         },
         "lexical": {
-          "ndcg@10": 0.2993,
-          "recall@10": 0.1437,
-          "ms_per_question": 3.8
+          "ndcg@10": 0.3196,
+          "recall@10": 0.1482,
+          "ms_per_question": 25.5
         },
         "rrf": {
-          "ndcg@10": 0.3377,
-          "recall@10": 0.1674,
-          "ms_per_question": 7.9
+          "ndcg@10": 0.3474,
+          "recall@10": 0.1699,
+          "ms_per_question": 25.7
         },
         "rerank": {
-          "ndcg@10": 0.3635,
-          "recall@10": 0.1727,
-          "ms_per_question": 635.7
+          "ndcg@10": 0.3684,
+          "recall@10": 0.1756,
+          "ms_per_question": 1302.8
         }
-      }
+      },
+      "chunk_tokens": 200
     },
     "scifact": {
       "set": "scifact",
@@ -80,26 +81,27 @@
       "max_per_document": 2,
       "modes": {
         "dense": {
-          "ndcg@10": 0.6713,
-          "recall@10": 0.8156,
-          "ms_per_question": 16.6
+          "ndcg@10": 0.6747,
+          "recall@10": 0.8189,
+          "ms_per_question": 63.6
         },
         "lexical": {
-          "ndcg@10": 0.6348,
-          "recall@10": 0.7711,
-          "ms_per_question": 21.5
+          "ndcg@10": 0.6675,
+          "recall@10": 0.7937,
+          "ms_per_question": 44.9
         },
         "rrf": {
-          "ndcg@10": 0.6877,
-          "recall@10": 0.8299,
-          "ms_per_question": 29.4
+          "ndcg@10": 0.7183,
+          "recall@10": 0.8507,
+          "ms_per_question": 43.1
         },
         "rerank": {
-          "ndcg@10": 0.7004,
-          "recall@10": 0.8373,
-          "ms_per_question": 940.6
+          "ndcg@10": 0.699,
+          "recall@10": 0.829,
+          "ms_per_question": 905.0
         }
-      }
+      },
+      "chunk_tokens": 200
     },
     "fiqa": {
       "set": "fiqa",
@@ -119,26 +121,27 @@
       "max_per_document": 2,
       "modes": {
         "dense": {
-          "ndcg@10": 0.3722,
-          "recall@10": 0.4405,
-          "ms_per_question": 22.9
+          "ndcg@10": 0.3734,
+          "recall@10": 0.4428,
+          "ms_per_question": 256.6
         },
         "lexical": {
-          "ndcg@10": 0.2157,
-          "recall@10": 0.2744,
-          "ms_per_question": 71.7
+          "ndcg@10": 0.2319,
+          "recall@10": 0.2843,
+          "ms_per_question": 312.0
         },
         "rrf": {
-          "ndcg@10": 0.3414,
-          "recall@10": 0.4244,
-          "ms_per_question": 78.7
+          "ndcg@10": 0.3582,
+          "recall@10": 0.4387,
+          "ms_per_question": 146.7
         },
         "rerank": {
-          "ndcg@10": 0.3752,
-          "recall@10": 0.4403,
-          "ms_per_question": 743.0
+          "ndcg@10": 0.3764,
+          "recall@10": 0.4445,
+          "ms_per_question": 1615.9
         }
-      }
+      },
+      "chunk_tokens": 200
     }
   }
 }

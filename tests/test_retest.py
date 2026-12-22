@@ -42,7 +42,7 @@ class TestTheRule:
 
 class TestTheCommittedRuns:
     def test_each_candidate_changed_one_thing(self):
-        control = retest.load("public-sets.json")["sets"]
+        control = retest.load(retest.CONTROL)["sets"]
         candidates = retest.load("retest.json")["candidates"]
         for name, run in candidates["chunk_150"]["runs"].items():
             assert run["chunk_tokens"] == 150

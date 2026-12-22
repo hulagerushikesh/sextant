@@ -29,14 +29,19 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
+from sextant.vector_db.stemming import stem
+
 logger = logging.getLogger(__name__)
 
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
-# Okapi BM25's usual defaults. k1 controls how fast term frequency saturates,
-# b how hard document length is penalised.
-BM25_K1 = 1.5
-BM25_B = 0.75
+# k1 controls how fast term frequency saturates, b how hard length is
+# penalised. 0.9 and 0.4 are what the Anserini toolkit runs BEIR with; chosen
+# over the textbook 1.5 / 0.75 on splits the published figures do not use
+# (`learning/keyword-stage.md`). A low b suits passages: they are already cut
+# to about one size, so length says little about relevance.
+BM25_K1 = 0.9
+BM25_B = 0.4
 
 # Standard RRF constant. Large enough that the top few ranks are not wildly
 # more valuable than the ones just below them.
@@ -71,12 +76,21 @@ def _ascii_digits(term: str) -> str:
     return "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in term)
 
 
+def _term(word: str) -> str:
+    """One index term: English words cut to their stem, other scripts and numbers kept."""
+    if word.isascii() and word.isalpha():
+        return stem(word)
+    return _ascii_digits(word)
+
+
 def tokenize(text: str) -> list[str]:
-    """Lowercase terms in any script, minus the most common function words."""
+    """Lowercase terms in any script, minus the most common function words.
+
+    English words are stemmed, so "filters" matches "filter"
+    (`learning/keyword-stage.md`).
+    """
     terms = _TOKEN.findall(unicodedata.normalize("NFC", text).lower())
-    return [
-        _ascii_digits(t) for t in terms if t not in _STOPWORDS and len(t) > 1
-    ]
+    return [_term(t) for t in terms if t not in _STOPWORDS and len(t) > 1]
 
 
 def mostly_latin(text: str) -> bool:

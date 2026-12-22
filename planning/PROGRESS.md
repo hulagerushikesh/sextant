@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-22 — the keyword stage learns word stems (₹0)
+
+- The owner chose this research item. English words are now cut to their Porter stem before keyword matching, and the scoring constants moved to k1 0.9, b 0.4. The rule was pushed before any run, and the candidate was picked on splits the published figures do not use ([`keyword-stage.md`](../learning/keyword-stage.md)). Keyword search alone on the public test sets: NFCorpus 0.299 → 0.320, SciFact 0.635 → 0.668, FiQA 0.216 → 0.232. The full pipeline moved by at most 0.005, and no project question set fell. Not released yet.
+- Found along the way: on SciFact the reranker now lowers the fused list (0.718 → 0.699). Parked as one line.
+- The README's first lines now link the install page.
+
 ## 2026-12-21 — one file for Windows too, an install page, and a broken dependency caught (₹0)
 
 - Owner's request, for the January posts: installing must be one click on both systems, with a page that shows how. `bundle/build_standalone.py` now also builds `sextant-<version>-windows-x64.mcpb` (327 MB), carrying its own Python, libraries, search models and Microsoft's C++ runtime. A new `bundles` workflow builds the Windows and Mac files on GitHub's machines, unpacks each into a folder named like Claude's, starts it exactly as its manifest says with the model cache empty and the hub offline, and searches: both found the right file first. No one has installed the Windows file through Claude Desktop on a real Windows computer yet.

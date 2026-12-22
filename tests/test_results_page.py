@@ -144,10 +144,12 @@ class TestTheFirstScreenSaysWhereItLoses:
 
     def test_the_two_known_losses_are_said(self):
         losses = "\n".join(results_page.public_losses())
-        assert "**Its keyword search loses to plain BM25 (the BEIR paper's)** on all three" in (
-            losses
-        )
-        assert "below meaning search alone**: FiQA 0.341 against 0.372" in losses
+        # Since the stemmer (2026-12-22) it loses on two sets, not three.
+        assert (
+            "**Its keyword search loses to plain BM25 (the BEIR paper's)**: "
+            "NFCorpus 0.320 against 0.325; FiQA 0.232 against 0.236"
+        ) in losses
+        assert "below meaning search alone**: FiQA 0.358 against 0.373" in losses
 
     def test_a_new_loss_in_the_measurement_appears(self, monkeypatch):
         real = results_page._measurement

@@ -60,6 +60,16 @@ class TestOtherScripts:
     def test_accented_latin_stays_whole(self):
         assert tokenize("café") == ["café"]
 
+    def test_english_words_meet_at_their_stem(self):
+        assert tokenize("filters") == tokenize("filter") == tokenize("filtering")
+
+    def test_codes_and_mixed_terms_are_not_stemmed(self):
+        assert tokenize("covid19 v2ing") == ["covid19", "v2ing"]
+
+    def test_a_query_finds_another_form_of_its_word(self):
+        index = BM25Index(["a", "b"], ["Investing in index funds", "Weather in Pune"])
+        assert index.search("invested", 2)[0][0] == "a"
+
     def test_a_marathi_question_finds_the_marksheet_by_its_words(self):
         index = BM25Index(
             ["sheet", "notice"],

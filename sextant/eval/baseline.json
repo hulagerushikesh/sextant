@@ -12,19 +12,19 @@
       "scored_by": "cosine"
     },
     "lexical": {
-      "hit@1": 0.7818,
-      "recall@3": 0.8758,
-      "recall@5": 0.9212,
-      "mrr": 0.8639,
-      "ndcg@5": 0.8506,
+      "hit@1": 0.8727,
+      "recall@3": 0.8879,
+      "recall@5": 0.9364,
+      "mrr": 0.9242,
+      "ndcg@5": 0.9006,
       "scored_by": "bm25"
     },
     "rrf": {
-      "hit@1": 0.9091,
-      "recall@3": 0.9212,
+      "hit@1": 0.9455,
+      "recall@3": 0.9485,
       "recall@5": 0.9727,
-      "mrr": 0.95,
-      "ndcg@5": 0.9315,
+      "mrr": 0.9697,
+      "ndcg@5": 0.9483,
       "scored_by": "rrf"
     },
     "rerank": {
@@ -44,16 +44,16 @@
       "unanswerable_mean": 0.3563
     },
     "lexical": {
-      "answerable_min": 4.7121,
-      "answerable_mean": 10.5776,
-      "unanswerable_max": 9.8409,
-      "unanswerable_mean": 5.8488
+      "answerable_min": 4.4501,
+      "answerable_mean": 10.4885,
+      "unanswerable_max": 10.265,
+      "unanswerable_mean": 6.5386
     },
     "rrf": {
-      "answerable_min": 0.0303,
+      "answerable_min": 0.0311,
       "answerable_mean": 0.0325,
       "unanswerable_max": 0.0328,
-      "unanswerable_mean": 0.0321
+      "unanswerable_mean": 0.032
     },
     "rerank": {
       "answerable_min": 0.0,

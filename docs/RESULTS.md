@@ -11,9 +11,9 @@ How good the search is, how that is known, and what was tried and rejected.
 On three public test sets (NFCorpus, SciFact and FiQA from BEIR, scored with
 the field's standard measure, nDCG@10, beside published figures):
 
-- **Its meaning search loses to the published score of the same meaning model**: NFCorpus 0.312 against 0.316.
-- **Its keyword search loses to plain BM25 (the BEIR paper's)** on all three sets: NFCorpus 0.299 against 0.325; SciFact 0.635 against 0.665; FiQA 0.216 against 0.236.
-- **Fusing keyword with meaning search lowers the score below meaning search alone**: FiQA 0.341 against 0.372.
+- **Its meaning search loses to the published score of the same meaning model**: NFCorpus 0.314 against 0.316.
+- **Its keyword search loses to plain BM25 (the BEIR paper's)**: NFCorpus 0.320 against 0.325; FiQA 0.232 against 0.236.
+- **Fusing keyword with meaning search lowers the score below meaning search alone**: FiQA 0.358 against 0.373.
 
 The full search, as shipped, beats the paper's BM25 + re-reading baseline on all three sets, so the losses above are in stages the product does not stop at. The tables are [below](#on-public-test-sets).
 
@@ -24,8 +24,8 @@ On 65 test questions over 21 documents, the shipped pipeline puts the right pass
 | Stage | right passage first | recall@3 | recall@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- | --- | --- |
 | Meaning search only | 0.873 | 0.885 | 0.973 | 0.915 | 0.904 |
-| Keyword search only | 0.782 | 0.876 | 0.921 | 0.864 | 0.851 |
-| Both, fused | 0.909 | 0.921 | 0.973 | 0.950 | 0.931 |
+| Keyword search only | 0.873 | 0.888 | 0.936 | 0.924 | 0.901 |
+| Both, fused | 0.946 | 0.949 | 0.973 | 0.970 | 0.948 |
 | Both, fused, then re-read (the shipped pipeline) | 0.927 | 0.967 | 0.982 | 0.961 | 0.952 |
 
 Scored on the 55 questions that have an answer. The same four stages on a harder set — 39 questions over one long research paper, 34 with an answer, graded by page:
@@ -33,9 +33,9 @@ Scored on the 55 questions that have an answer. The same four stages on a harder
 | Stage | right passage first | recall@3 | recall@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- | --- | --- |
 | Meaning search only | 0.735 | 0.912 | 0.912 | 0.842 | 0.839 |
-| Keyword search only | 0.824 | 0.971 | 0.971 | 0.892 | 0.910 |
-| Both, fused | 0.882 | 0.956 | 0.985 | 0.934 | 0.937 |
-| Both, fused, then re-read (the shipped pipeline) | 0.912 | 0.956 | 0.985 | 0.947 | 0.953 |
+| Keyword search only | 0.824 | 0.985 | 0.985 | 0.902 | 0.921 |
+| Both, fused | 0.912 | 0.985 | 0.985 | 0.956 | 0.958 |
+| Both, fused, then re-read (the shipped pipeline) | 0.912 | 0.956 | 0.985 | 0.949 | 0.954 |
 
 ## On public test sets
 
@@ -43,9 +43,9 @@ Fixed documents and questions, judged by people who never saw this code. Scores 
 
 | Set | documents | questions | meaning | keyword | fused | full search |
 | --- | --- | --- | --- | --- | --- | --- |
-| NFCorpus | 3,633 | 323 | 0.312 | 0.299 | 0.338 | 0.364 |
-| SciFact | 5,183 | 300 | 0.671 | 0.635 | 0.688 | 0.700 |
-| FiQA | 57,600 | 648 | 0.372 | 0.216 | 0.341 | 0.375 |
+| NFCorpus | 3,633 | 323 | 0.314 | 0.320 | 0.347 | 0.368 |
+| SciFact | 5,183 | 300 | 0.675 | 0.668 | 0.718 | 0.699 |
+| FiQA | 57,600 | 648 | 0.373 | 0.232 | 0.358 | 0.376 |
 
 Published, same measure and split:
 
@@ -63,7 +63,7 @@ Reproduce one set:
 python -m sextant.eval.public_sets --set nfcorpus --check
 ```
 
-That downloads NFCorpus (2.4 MB) from the BEIR host, refuses it unless its checksum is the one BEIR publishes, scores all four stages and fails if any lands more than 0.005 from the table above. About 8 minutes on a MacBook Air; no key, nothing spent.
+That downloads NFCorpus (2.4 MB) from the BEIR host, refuses it unless its checksum is the one BEIR publishes, scores all four stages and fails if any lands more than 0.005 from the table above. About 12 minutes on a MacBook Air; no key, nothing spent.
 
 ## Knowing when not to answer
 

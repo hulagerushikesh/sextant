@@ -27,6 +27,10 @@ Published, same measure and split:
 
 ## What it says
 
+*These are the 2026-11-16 figures. Since 2026-12-22 the keyword stage stems
+words, and the current figures are in [`keyword-stage.md`](keyword-stage.md)
+and on the results page.*
+
 - **The full pipeline beats the paper's BM25 + cross-encoder on all three
   sets** (+0.014, +0.012, +0.028), with a 25-candidate rerank against the
   paper's 100.

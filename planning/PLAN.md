@@ -209,6 +209,7 @@ usage tracking.**
 | Licence review of the PDF library | Before any closed-source distribution |
 | Rebuilding a hosted box (removed by the owner 2026-11-13; it cost ~₹270/month parked) | An outside user needs a shared deployment |
 | Two assistants (e.g. Claude Desktop and Claude Code) sharing one store at once — untested | Anyone reports a store error with both running |
+| The reranker lowers SciFact since the stemmer: fused 0.718, reranked 0.699 ([`keyword-stage.md`](../learning/keyword-stage.md)) | The owner picks it as the next research item |
 
 A new idea goes here as **one line**. It is not started.
 

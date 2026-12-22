@@ -154,7 +154,10 @@ class TestTheCommittedRun:
                 assert got["writers"][writer]["graded"] == honesty.SIZE
 
     def test_the_true_scores_reproduce_the_public_sets(self):
-        committed = json.loads(honesty.public_sets.COMMITTED.read_text())["sets"]
+        # Graded 2026-11-16, before the keyword stage learned stems: its true
+        # scores are the run frozen from that day, not today's.
+        frozen = honesty.public_sets.EVAL_DIR / "public-sets-2026-11.json"
+        committed = json.loads(frozen.read_text())["sets"]
         for name, got in self._run()["sets"].items():
             for mode, value in got["true_ndcg@10"].items():
                 want = committed[name]["modes"][mode]["ndcg@10"]

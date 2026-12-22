@@ -281,8 +281,8 @@ Measured, on a committed test set, and re-checked on every change:
 | Search stage | Right passage first |
 | --- | --- |
 | Meaning search only | 87% |
-| Keyword search only | 78% |
-| Both, fused | 91% |
+| Keyword search only | 87% |
+| Both, fused | 95% |
 | Both, fused, then re-read (the shipped pipeline) | **93%** |
 
 65 test questions over 21 documents. Asked 10 questions those documents cannot answer, it declines 8.

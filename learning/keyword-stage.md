@@ -89,6 +89,46 @@ average by 0.003 at most, and only add to stemming on FiQA. Before any of
 these runs, the harness reproduced the committed NFCorpus test figure for
 `base` exactly (0.2993).
 
-### Adopting
+### Adopting (2026-12-22): adopted
 
-*Not run yet.*
+One run on the test splits with the committed command, over the kept
+indexes. Before is the committed run from milestone 28.
+
+| Set | Keyword alone | Fused | Full pipeline | Published BM25 |
+| --- | --- | --- | --- | --- |
+| NFCorpus | 0.2993 → **0.3196** (+0.020) | 0.3377 → 0.3474 | 0.3635 → 0.3684 (+0.005) | 0.325 |
+| SciFact | 0.6348 → **0.6675** (+0.033) | 0.6877 → 0.7183 | 0.7004 → 0.6990 (−0.001) | 0.665 |
+| FiQA | 0.2157 → **0.2319** (+0.016) | 0.3414 → 0.3582 | 0.3752 → 0.3764 (+0.001) | 0.236 |
+
+1. Keyword alone rose on all three. **Pass.**
+2. The full pipeline's worst move is −0.0014 on SciFact, inside 0.005.
+   **Pass.**
+3. `sextant-eval --check`: no regressions. On the project's own
+   question set, keyword search's first-result hit rate went from 0.782 to
+   0.873, fused from 0.909 to 0.945. On the 38-question set over a 144-page
+   PDF, nothing fell, and fused rose from 0.882 to 0.912. **Pass.**
+4. Building the keyword index over FiQA's 85,362 passages took 4.8 s
+   against 6.3 s before. That is three runs each, taken in turn, best of
+   three. Stems leave fewer distinct words to count. **Pass.**
+5. Whole gate green. **Pass.**
+
+**What it does not fix.** The gap to the published BM25 is down from
+0.020–0.030 to 0.004–0.005 on NFCorpus and FiQA, and on SciFact sextant
+now wins. On FiQA, fusing still costs something: 0.358 against meaning
+search's 0.373, where it cost 0.031 before.
+
+**What it uncovered.** On SciFact the fused list is now better than the
+reranked one, 0.718 against 0.699. Before the stemmer, the reranker added
+0.013. The reranker reads only the top 25. On SciFact it now pulls down a
+list that keyword search had made good. This is a new question, recorded
+as one line in the plan's parked list. It is not fixed here.
+
+**Records kept true.** Two older experiments were measured against the
+committed run from November: the re-test of rejected ideas and the
+self-test's honesty check. That run is frozen as
+`sextant/eval/public-sets-2026-11.json`, and their checks read it. The
+launch article's figures were updated, with a dated note saying so.
+
+The timings on the results page come from this run. Another heavy job was
+running on the laptop at the same time, so they read slow. Search quality
+does not depend on timing.
