@@ -85,3 +85,29 @@ A pass that narrow is a pass, not a finding; the test run decides. Two things
 the table already says: on these splits the reranker earns its place on every
 set (fused only is lowest everywhere), and scoring more chunks (depth40) does
 not help.
+
+## Adopting (2026-12-22): not adopted
+
+One run on the test splits, same harness (0 mismatches against the pipeline
+on the first 25 questions of each set). nDCG@10:
+
+| candidate | NFCorpus | SciFact | FiQA |
+| --- | --- | --- | --- |
+| fused only | 0.3474 | 0.7183 | 0.3582 |
+| base (today) | 0.3684 | 0.6990 | 0.3764 |
+| **rank_mix** | 0.3626 | 0.7222 | 0.3811 |
+| depth40 | 0.3674 | 0.6959 | 0.3758 |
+| blend25 | 0.3582 | 0.7289 | 0.3706 |
+| blend50 | 0.3598 | 0.7217 | 0.3768 |
+| blend75 | 0.3628 | 0.7182 | 0.3760 |
+
+rank_mix rises on SciFact (+0.023) and FiQA (+0.005) and closes the SciFact
+gap (0.722 against fused 0.718), but falls on NFCorpus by 0.0058, past the
+0.005 limit. Rule 1 fails, so nothing ships; the other rows are shown, not
+chosen.
+
+What it says: every way of letting fusion speak trades NFCorpus for SciFact.
+On NFCorpus the cross-encoder is right to overrule fusion; on SciFact it is
+wrong. One fixed mix cannot serve both, and the published reranked figures
+stay as they are. A reranker trained on more than web search questions is the
+next thing worth trying.
