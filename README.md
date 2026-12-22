@@ -7,6 +7,10 @@
 Search your own documents from any AI assistant — and see the numbers that
 say how well the search works.
 
+**[Install sextant →](https://hulagerushikesh.github.io/sextant/)** One file
+for Mac or Windows, a double-click in the Claude desktop app, and a
+40-second video of the steps.
+
 sextant is a knowledge base that runs on your own machine as a standard
 [Model Context Protocol](https://modelcontextprotocol.io) server. Point it at
 a folder of PDF, Markdown or text files, plug it into Claude Desktop or any
