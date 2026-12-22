@@ -5,6 +5,11 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-22 — letting the fused order into the reranker: not adopted (₹0)
+
+- The owner chose this research item. Six ways of mixing the fused order back into the reranker's order were compared under a rule pushed before any run, chosen on splits the published figures do not use ([`reranker-blend.md`](../learning/reranker-blend.md)). The pick, an even mix of the two rank orders, raised SciFact 0.699 → 0.722 and FiQA 0.376 → 0.381 on the test sets, but lowered NFCorpus 0.368 → 0.363, past the 0.005 limit. Every mix traded NFCorpus for SciFact. Search is unchanged.
+- Does not prove: that the SciFact drop cannot be fixed; a reranker trained beyond web-search questions is the next idea, parked.
+
 ## 2026-12-22 — the keyword stage learns word stems (₹0)
 
 - The owner chose this research item. English words are now cut to their Porter stem before keyword matching, and the scoring constants moved to k1 0.9, b 0.4. The rule was pushed before any run, and the candidate was picked on splits the published figures do not use ([`keyword-stage.md`](../learning/keyword-stage.md)). Keyword search alone on the public test sets: NFCorpus 0.299 → 0.320, SciFact 0.635 → 0.668, FiQA 0.216 → 0.232. The full pipeline moved by at most 0.005, and no project question set fell. Not released yet.
