@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import math
@@ -136,6 +137,37 @@ class TestOneCommandFetchesASet:
         assert set(committed) == set(public_sets.ARCHIVES)
 
 
+class _FakeSearch:
+    """Answers from a table; an unknown question fails rather than scoring 0."""
+
+    ANSWERS = {"first": ["a", "a", "b"], "second": ["x", "a"]}
+
+    async def search(self, text, limit, mode, min_score):
+        assert (limit, min_score) == (public_sets.CHUNK_LIMIT, 0.0)
+        return {"results": [{"document_id": d} for d in self.ANSWERS[text]]}
+
+
+class TestEveryQuestionsScoreIsKept:
+    QUERIES = {"q1": "first", "q2": "second"}
+    QRELS = {"q1": {"a": 1.0}, "q2": {"a": 1.0, "c": 1.0}}
+
+    def test_the_kept_scores_are_the_ones_averaged(self):
+        kept: dict = {}
+        got = asyncio.run(
+            public_sets.grade_mode(_FakeSearch(), self.QUERIES, self.QRELS, "dense", kept)
+        )
+        second = (1 / math.log2(3)) / (1 + 1 / math.log2(3))
+        assert kept["dense"]["ndcg@10"] == pytest.approx({"q1": 1.0, "q2": second}, abs=1e-6)
+        assert kept["dense"]["recall@10"] == {"q1": 1.0, "q2": 0.5}
+        assert got["ndcg@10"] == pytest.approx((1 + second) / 2, abs=1e-4)
+
+    def test_nothing_is_kept_unless_asked(self):
+        got = asyncio.run(
+            public_sets.grade_mode(_FakeSearch(), self.QUERIES, self.QRELS, "dense")
+        )
+        assert set(got) == {"ndcg@10", "recall@10", "ms_per_question"}
+
+
 def _run(**ndcg: float) -> dict:
     return {
         "questions": 10,
@@ -165,6 +197,11 @@ class TestTheCheckAgainstTheCommittedRun:
         other = {**_run(dense=0.3), "embedding_model": "another"}
         got = public_sets.compare(other, _run(dense=0.3))
         assert len(got) == 1 and "embedding_model" in got[0]
+
+    def test_a_practice_split_is_not_compared_with_the_published_one(self):
+        practice = {**_run(dense=0.3), "split": "dev"}
+        got = public_sets.compare(practice, {**_run(dense=0.3), "split": "test"})
+        assert got == ["split is 'dev', the committed run used 'test'"]
 
     def test_a_committed_run_that_predates_the_passage_size_means_200(self):
         old = _run(dense=0.3)

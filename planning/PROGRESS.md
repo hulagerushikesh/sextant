@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-23 — January plan approved; day 1: the reading, the rules, the paired test (₹0)
+
+- The owner approved [`january-plan.md`](january-plan.md). Six papers read ([`january-reading.md`](../learning/january-reading.md)): none answers our question, and the one nearest our self-test lost 5 points of 100 when used to choose a search.
+- The rules for the three studies were pushed before any run: [error ranges](../learning/error-bars.md), [choosing settings](../learning/selftest-settings.md), [knowing when the answer is absent](../learning/not-in-your-documents.md). New experiments use a paired test instead of the fixed 0.005 limit.
+- The public-set scorer can now keep every question's score and grade a practice split, and `sextant.eval.paired` says how sure a difference is. Checked on simulated searches with known answers, and against separate arithmetic on kept results.
+- Does not prove: anything about past decisions yet. That is day 2.
+
 ## 2026-12-23 — release 0.14.2: the stemmed keyword stage ships (₹0)
 
 - Owner's yes ("do it now"). Version 0.14.2 carries the keyword stage that matches English words by their stem; nothing else in the product changed since 0.14.1. The gate passed (1,437 tests); the wheel installed in a fresh environment answered over MCP with the right file first; the Mac file, unpacked the way Claude Desktop does with an empty home folder, indexed 21 of 21 test documents offline and searched; the Windows and Mac files passed the same check on GitHub's machines (the Mac one on the release branch; on main GitHub supplied no Apple-chip machine, the same shortage as before).

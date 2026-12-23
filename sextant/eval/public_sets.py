@@ -214,6 +214,8 @@ def compare(run: dict[str, Any], committed: dict[str, Any]) -> list[str]:
     ]
     if problems:
         return problems
+    if run.get("split", "test") != committed.get("split", "test"):
+        return [f"split is {run['split']!r}, the committed run used {committed['split']!r}"]
     if run["questions"] != committed["questions"]:
         return [f"{run['questions']} questions, the committed run had {committed['questions']}"]
     for mode, scores in committed["modes"].items():
@@ -262,8 +264,14 @@ async def ingest(kb: Any, corpus: Path) -> dict[str, int]:
 
 
 async def grade_mode(
-    kb: Any, queries: dict[str, str], qrels: dict[str, dict[str, float]], mode: str
+    kb: Any,
+    queries: dict[str, str],
+    qrels: dict[str, dict[str, float]],
+    mode: str,
+    kept: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    """The averages of one stage. `kept`, when given, also receives every
+    question's own scores, which is what a paired comparison needs."""
     ndcg: list[float] = []
     recall: list[float] = []
     started = time.time()
@@ -273,6 +281,11 @@ async def grade_mode(
         ndcg.append(graded_ndcg_at_k(docs, qrels[qid]))
         recall.append(recall_at(docs, qrels[qid]))
     seconds = time.time() - started
+    if kept is not None:
+        kept[mode] = {
+            f"ndcg@{K}": {q: round(v, 6) for q, v in zip(queries, ndcg, strict=True)},
+            f"recall@{K}": {q: round(v, 6) for q, v in zip(queries, recall, strict=True)},
+        }
     return {
         f"ndcg@{K}": round(sum(ndcg) / len(ndcg), 4),
         f"recall@{K}": round(sum(recall) / len(recall), 4),
@@ -280,18 +293,24 @@ async def grade_mode(
     }
 
 
-async def run(data: Path, modes: Sequence[str], reuse: bool = False) -> dict[str, Any]:
+async def run(
+    data: Path,
+    modes: Sequence[str],
+    reuse: bool = False,
+    split: str = "test",
+    kept: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     from sextant.vector_db import vector_search
     from sextant.vector_db.chunking import configured_chunk_sizes
     from sextant.vector_db.vector_search import KnowledgeBase
 
     qrels = {
         q: g
-        for q, g in load_qrels(data / "qrels" / "test.tsv").items()
+        for q, g in load_qrels(data / "qrels" / f"{split}.tsv").items()
         if any(v > 0 for v in g.values())
     }
     queries = load_queries(data / "queries.jsonl", set(qrels))
-    print(f"{data.name}: {len(queries)} test questions", file=sys.stderr)
+    print(f"{data.name}: {len(queries)} {split} questions", file=sys.stderr)
 
     kb = KnowledgeBase()
     started = time.time()
@@ -306,12 +325,12 @@ async def run(data: Path, modes: Sequence[str], reuse: bool = False) -> dict[str
 
     results: dict[str, Any] = {}
     for mode in modes:
-        results[mode] = await grade_mode(kb, queries, qrels, mode)
+        results[mode] = await grade_mode(kb, queries, qrels, mode, kept)
         print(f"  {mode:<8} {results[mode]}", file=sys.stderr)
 
     return {
         "set": data.name,
-        "split": "test",
+        "split": split,
         "questions": len(queries),
         "measure": f"nDCG@{K}, graded, linear gain",
         "stored": stored,
@@ -349,12 +368,25 @@ def main() -> None:
     )
     parser.add_argument("--out", type=Path, help="write results JSON here")
     parser.add_argument(
+        "--split",
+        default="test",
+        help="the qrels file to grade: test (what is published), or dev or train to "
+        "choose between ideas without touching test",
+    )
+    parser.add_argument(
+        "--per-question",
+        type=Path,
+        help="write every question's scores here, for `python -m sextant.eval.paired`",
+    )
+    parser.add_argument(
         "--store",
         type=Path,
         help="keep the index here and reuse it on the next run (default: a throwaway "
         "directory, deleted afterwards)",
     )
     args = parser.parse_args()
+    if args.check and args.split != "test":
+        parser.error("--check compares with the committed run, which is the test split")
     data = fetch(args.set, args.cache) if args.set else args.data
     committed = None
     if args.check:
@@ -366,14 +398,20 @@ def main() -> None:
 
     store = args.store or Path(tempfile.mkdtemp(prefix="sextant-beir-"))
     settings.setenv("CHROMA_DIR", str(store))
+    kept: dict[str, Any] | None = {} if args.per_question else None
     try:
-        payload = asyncio.run(run(data, args.modes, reuse=args.store is not None))
+        payload = asyncio.run(
+            run(data, args.modes, reuse=args.store is not None, split=args.split, kept=kept)
+        )
     finally:
         if args.store is None:
             shutil.rmtree(store, ignore_errors=True)
     text = json.dumps(payload, indent=2) + "\n"
     if args.out:
         args.out.write_text(text)
+    if args.per_question:
+        header = {k: payload[k] for k in ("set", "split", "questions", *SETTINGS_COMPARED)}
+        args.per_question.write_text(json.dumps({**header, "modes": kept}) + "\n")
     print(text)
     if committed is not None:
         problems = compare(payload, committed)
