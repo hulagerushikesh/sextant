@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-23 — release 0.14.2: the stemmed keyword stage ships (₹0)
+
+- Owner's yes ("do it now"). Version 0.14.2 carries the keyword stage that matches English words by their stem; nothing else in the product changed since 0.14.1. The gate passed (1,437 tests); the wheel installed in a fresh environment answered over MCP with the right file first; the Mac file, unpacked the way Claude Desktop does with an empty home folder, indexed 21 of 21 test documents offline and searched; the Windows and Mac files passed the same check on GitHub's machines (the Mac one on the release branch; on main GitHub supplied no Apple-chip machine, the same shortage as before).
+- Published as GitHub release v0.14.2 with both one-file installs, the ordinary bundle and both installers; the install page's button now picks the 0.14.2 files. PyPI and the MCP registry are the owner's upload.
+- Does not prove: that anyone's results improved on their own documents; the gain is measured on public sets.
+
 ## 2026-12-23 — three broader-trained rerankers: none beats today's (₹0)
 
 - The owner chose this research item and approved the downloads. Three small open rerankers trained on more than web-search questions (Jina tiny and turbo, Mixedbread xsmall) were compared with today's under a rule pushed before any run ([`reranker-model.md`](../learning/reranker-model.md)). On the tuning splits none beat today's model on average (best −0.0045), today's was best on SciFact itself, and all were as slow or slower. Nothing went to the test splits; search is unchanged. The large ceiling model was not run: about six hours at the laptop's speed, past the approved two.
