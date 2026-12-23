@@ -50,6 +50,12 @@ depends on a number in an earlier one.
 | [`ivf-hnsw-1m.md`](ivf-hnsw-1m.md) | §9 item 6 — at 1M vectors and 65k cells, does an HNSW coarse quantizer pay? | Half: same cells at a quarter of the coarse cost, 1.6–1.8× on the whole query (not 2×); `nlist` past `4√n` costs recall |
 | [`multi-corpus.md`](multi-corpus.md) | M20 item 2 — can several people's documents share one collection with a metadata filter, or does each need its own? | One collection, filtered: a 3.1% tenant loses 0.009 recall@5 and *gains* 0.018 hit@1, because filtering only promotes the owner's own documents. The rule could not have failed — their answer sits at global rank 1. The work is scoping `kb_list`/`kb_stats`, which leak every tenant's titles into the prompt |
 
+**January 2027 studies** (rules first, results to follow; what others found is in
+[`january-reading.md`](january-reading.md)): [`error-bars.md`](error-bars.md), how
+sure past decisions are · [`selftest-settings.md`](selftest-settings.md), whether the
+self-test can choose settings · [`not-in-your-documents.md`](not-in-your-documents.md),
+whether search knows when the answer is absent.
+
 ---
 
 ## Level 0 — Foundations

@@ -1,0 +1,93 @@
+# Study 2: does the self-test pick the right settings?
+
+*The rule, written 2026-12-23 before any question was generated. Results go
+underneath; this section will not be edited. Reading behind it:
+[`january-reading.md`](january-reading.md). Approved cost: about ₹45, hard stop
+₹80; 146 MB of downloads.*
+
+## The question
+
+A person has a library and no marked questions. Their assistant writes 50. Can
+sextant use those to choose its own search settings for that library, and does
+it know when 50 are not enough?
+
+## Design
+
+**Libraries (5).** NFCorpus, SciFact, FiQA, ArguAna, SciDocs. True quality is
+nDCG@10 on people's own questions and judgements: every test question for the
+first three, 500 drawn with seed 29 for the last two.
+
+**Settings (12).**
+
+| Index | Settings |
+| --- | --- |
+| today's (200-token passages, MiniLM) | keyword · meaning · fused · **full (the default)** · full with 10 reranked · `rank_mix` |
+| 150-token passages | meaning · fused · full |
+| bge-small meaning model | meaning · fused · full |
+
+**Made-up questions.** 200 passages per library, one per document, drawn with
+seed 29 by the product's own sampler from today's index. Writers:
+`gemini-3.1-flash-lite` and `gemini-3.7-flash`, each given the tool's own
+instructions. For each passage a writer returns two things:
+
+- a **full** question, as the tool asks for today (the main test);
+- a **short** one: the few words, eight at most, a person would type.
+
+Claude also writes 50 full questions per library, in a fresh session that sees
+only the tool's instructions. Those are reported, not judged.
+
+**Self-test score.** One over the rank of the question's own *document* in the
+first ten, averaged; zero if absent. By document, because passages differ
+between indexes. The product's own measure (own passage in the first five) is
+reported beside it for today's index.
+
+**Smaller samples.** 10, 20, 50 and 100 questions are drawn from the 200, 2,000
+times each.
+
+## Two ways to choose
+
+- **Careful (what we would ship):** stay on the default. Switch to the
+  top-scoring setting only if the 95% range of its paired gain over the default,
+  on the made-up questions, lies wholly above zero.
+- **Greedy (what is usually done):** take the top score. Reported beside it.
+
+## The rule
+
+Judged for the careful way, full questions, 50 of them. Everything below must
+hold **for both Gemini writers**.
+
+1. **Safe:** the quality lost against the best of the 12 settings is at most
+   0.010 on average over the five libraries, and at most 0.030 on any one.
+2. **Useful:** true quality beats "always keep the default" on average, with a
+   95% range (redrawing the made-up and the real questions) wholly above zero.
+
+| Outcome | What ships |
+| --- | --- |
+| Both hold | The self-test may recommend a setting, saying how sure it is |
+| Safe only | It says how many questions are enough and shows an honest range. It recommends no setting: keeping the default does as well |
+| Not safe | It warns that it must not be used to choose settings |
+
+If full questions fail and short ones pass, short ones must pass again on a
+fresh sample (seed 30) before anything ships.
+
+## Checks before the main run
+
+- 100 of the questions are read by hand, 10 per writer per library. If more than
+  10 are unanswerable from their passage, or copied from it, the writing step is
+  fixed and all questions are written again, inside the same ₹80 stop.
+- Each library's four stages must reproduce the committed figures within 0.005
+  where those exist.
+
+## What we expect, so that we can be wrong
+
+LARMOR's nearest equivalent lost 5 points out of 100 with 1,000 questions,
+choosing among 47 models. Our 12 settings are closer together, so less can be
+lost, but also less can be seen with 50 questions. **Our guess: safe, not
+useful.** ArguAna is the likeliest to fail, since its real questions are whole
+arguments.
+
+## Limits known in advance
+
+Five public libraries are not a sample of people's own files. The ranges cover
+which questions were drawn, not which libraries or writers. Where the "best"
+setting is best by luck, the loss is slightly overstated.

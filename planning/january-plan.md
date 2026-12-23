@@ -1,7 +1,10 @@
 # Two weeks to the January posts: 24 December 2026 to 7 January 2027
 
-**Status: DRAFT, written 2026-12-23. Nothing here starts until the owner says yes.**
+**Status: APPROVED by the owner 2026-12-23, with the spend, downloads and laptop load in section 7.**
 Fourteen working days at 5 hours, 1 January off, 8–10 January spare, posts on 11–15 January.
+**Done: day 1 of 14** (a day early, on 23 December). The rules in the study notes
+([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
+[3](../learning/not-in-your-documents.md)) win over the summaries below.
 
 ## 1 · The one question
 
@@ -28,15 +31,15 @@ libraries and settings where the best choice differs.
 
 | Paper | What it shows | What it leaves open |
 | --- | --- | --- |
-| [LARMOR](https://arxiv.org/abs/2402.04853) (SIGIR 2024) | Made-up questions can choose among 47 meaning-search models with little loss | About 1,000 questions per library and an 11B model; no keyword search or reranker; no error ranges |
+| [LARMOR](https://arxiv.org/abs/2402.04853) (SIGIR 2024) | Made-up questions can choose among 47 meaning-search models, losing 2 points of 100 with a heavy method and **5 with one close to our self-test** | About 1,000 questions per library and an 11B model; no keyword search or reranker; no error ranges |
 | [Can we evaluate RAGs with synthetic data?](https://arxiv.org/abs/2508.11758) | Works for tuning search settings, not for choosing the answering model | Four settings, 100 questions; no error ranges |
 | [Beyond benchmark scores](https://arxiv.org/abs/2609.14579) (CIKM 2026) | **The warning for us:** made-up questions average 15.7 words, real ones 6.8, and scores fall by 0.29–0.37 on real ones | One chatbot, three set-ups |
-| [Towards trustworthy reranking](https://arxiv.org/abs/2402.12997) | A reranker's scores can tell it when to stay silent | Appears not to test questions with no right answer at all |
+| [Towards trustworthy reranking](https://arxiv.org/abs/2402.12997) | A reranker's scores can tell it when to stay silent | Hides hard questions; describes no case where the right answer is missing |
 
 **The gap we can fill:** 20 to 200 questions, a complete search (keyword,
 meaning, reranker), an ordinary laptop, and an error range on every number.
-I read these through extracts, so day 1 is reading them in full. If one has
-already answered our question, we change the question that day.
+Read on day 1: none of them has answered our question. What they say, and the
+four changes they caused, is in [`january-reading.md`](../learning/january-reading.md).
 
 ## 3 · Researcher track: three studies
 
@@ -46,28 +49,28 @@ Each study's final rule is pushed **before** its run, as always.
 Keep the score of every single question, then re-check the public-set
 decisions (stemming, blending, rerankers, passage size, bge-small) with a
 paired test.
-*Output:* each decision marked "real", "chance" or "cannot tell", and a better
-rule to replace the fixed 0.005. *Guard:* a decision marked "chance" is not
-reversed on the same questions; it needs new ones.
+*Output:* each decision marked "real", "too small to matter" or "cannot tell",
+and a better rule to replace the fixed 0.005. *Guard:* a decision marked "cannot
+tell" is not reversed on the same questions; it needs new ones.
 
 **Study 2 · Does the self-test pick the right settings? (the main study)**
 Five libraries: today's three plus ArguAna (8,674 documents) and SciDocs
 (25,657). Twelve settings on each: search modes, two passage sizes, two meaning
 models, two reranker depths, one blend. That is 60 points instead of 12, with
-200 made-up questions per library from each of two Gemini writers, and 50 from
-Claude, which is what users actually have.
+200 made-up questions per library from each of two Gemini writers, each in a full
+and a short form, and 50 from Claude, which is what users actually have.
 *Measure:* the quality lost by following the self-test instead of the true
 best, and how that shrinks at 10, 20, 50, 100 and 200 questions.
-*Proposed rule:* at 50 questions, it must lose no more than 0.01 on average
-**and** beat "always use the default". *Expected weak spot:* ArguAna, whose
-real questions are whole arguments.
+*Rule:* leave the default only when the evidence is clear; at 50 questions that
+must lose no more than 0.01 on average **and** beat "always use the default".
+*Expected weak spot:* ArguAna, whose real questions are whole arguments.
 
 **Study 3 · Does it know when the answer is not there?**
 Take questions people really asked and hide every document marked as an
 answer: about 1,270 "near-miss" cases instead of 15. Add questions from one
 library asked of another as "off-topic" cases. Compare today's cut-off with
 four other signals and a simple mix.
-*Proposed rule:* a new signal ships only if it catches at least 10 points more
+*Rule:* a new signal ships only if it catches at least 10 points more
 off-topic questions and silences no more than 5% of answerable ones on every
 library. *My guess:* off-topic works, near-miss mostly fails. That is worth
 publishing too, because users should know it.
@@ -136,7 +139,7 @@ days are sized by laptop runs, and by what only the owner can do:
 
 | Item | Estimate |
 | --- | --- |
-| Gemini writing 2,000 questions | **About ₹45** (300 cost ₹6.5 in November), hard stop ₹80 |
+| Gemini writing 2,000 questions, each also in a short form | **About ₹45 to ₹60** (300 cost ₹6.5 in November; the short forms add a little), hard stop ₹80 |
 | Downloads | **146 MB** (ArguAna 3.8 MB, SciDocs 142.5 MB). TREC-COVID and CQADupStack are left out: too big for this laptop |
 | Laptop | **About 9 hours of heavy load in total**, from the speeds measured in November |
 
