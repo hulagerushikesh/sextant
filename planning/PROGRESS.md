@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-23 — three broader-trained rerankers: none beats today's (₹0)
+
+- The owner chose this research item and approved the downloads. Three small open rerankers trained on more than web-search questions (Jina tiny and turbo, Mixedbread xsmall) were compared with today's under a rule pushed before any run ([`reranker-model.md`](../learning/reranker-model.md)). On the tuning splits none beat today's model on average (best −0.0045), today's was best on SciFact itself, and all were as slow or slower. Nothing went to the test splits; search is unchanged. The large ceiling model was not run: about six hours at the laptop's speed, past the approved two.
+- On SciFact's 809 training questions today's reranker still beats fused alone (0.740 against 0.718). The question is parked until an outside user's documents show the reranker ranking wrongly.
+- Does not prove: that no reranker would do better; larger models were out of scope for size and speed.
+
 ## 2026-12-22 — letting the fused order into the reranker: not adopted (₹0)
 
 - The owner chose this research item. Six ways of mixing the fused order back into the reranker's order were compared under a rule pushed before any run, chosen on splits the published figures do not use ([`reranker-blend.md`](../learning/reranker-blend.md)). The pick, an even mix of the two rank orders, raised SciFact 0.699 → 0.722 and FiQA 0.376 → 0.381 on the test sets, but lowered NFCorpus 0.368 → 0.363, past the 0.005 limit. Every mix traded NFCorpus for SciFact. Search is unchanged.

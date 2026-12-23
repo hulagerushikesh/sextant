@@ -68,3 +68,39 @@ A winner's 0–1 scores sit on a different scale from today's, and the product
 uses 0.01 as its "nothing here" floor. Fitting that floor for the new model
 is a separate step, and shipping waits for it; this note answers only the
 ranking question.
+
+## Choosing (2026-12-23): none qualifies, nothing changes
+
+The harness rebuilt today's fused and reranked lists exactly on the first 25
+questions of every set (0 mismatches of 150). Rescoring with today's model
+through the study's own scoring code gave the saved scores to the last digit
+on all 324 NFCorpus questions, so the scoring code is not the difference.
+nDCG@10 on the non-test splits:
+
+| candidate | NFCorpus dev | SciFact train | FiQA dev | average | vs base |
+| --- | --- | --- | --- | --- | --- |
+| fused only | 0.3186 | 0.7176 | 0.3794 | 0.4719 | −0.0126 |
+| **base (today)** | 0.3336 | 0.7400 | 0.3798 | **0.4845** | — |
+| jina-tiny | 0.3349 | 0.7397 | 0.3655 | 0.4800 | −0.0045 |
+| mxbai-xsmall | 0.3316 | 0.7256 | 0.3804 | 0.4792 | −0.0053 |
+| jina-turbo | 0.3284 | 0.7381 | 0.3643 | 0.4769 | −0.0076 |
+
+No candidate beats today's model on average, so by the rule nothing goes to
+the test splits and nothing changes. All three are also slower: about the
+same to three times today's time per question. (The laptop was shared with
+other work during these runs, so the times are a rough guide only.)
+
+Today's model is the best of the four on SciFact itself, the set this note
+was about. On SciFact train every reranker still beats fused alone, which
+agrees with the check in [`reranker-blend.md`](reranker-blend.md): the drop
+below fused shows up on the 300-question test split, not on the 809 training
+questions.
+
+bge-base, the ceiling, was not run. At this machine's speed during these
+runs it would have needed about six hours, well past the two hours approved,
+and with every small model losing, its figure could not change what ships.
+
+What it says: swapping in another small, broadly trained reranker does not
+help here. The SciFact test-split drop is better read as a feature of that
+split than as a fault to fix. The question is closed until an outside user's
+documents show the reranker getting things wrong.

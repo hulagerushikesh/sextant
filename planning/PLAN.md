@@ -209,7 +209,7 @@ usage tracking.**
 | Licence review of the PDF library | Before any closed-source distribution |
 | Rebuilding a hosted box (removed by the owner 2026-11-13; it cost ~₹270/month parked) | An outside user needs a shared deployment |
 | Two assistants (e.g. Claude Desktop and Claude Code) sharing one store at once — untested | Anyone reports a store error with both running |
-| The reranker lowers SciFact since the stemmer: fused 0.718, reranked 0.699. Tried 2026-12-22: blending the fused order back in fixes SciFact (0.722) but lowers NFCorpus past the limit, so not adopted ([`reranker-blend.md`](../learning/reranker-blend.md)) | The owner picks a reranker trained beyond web-search questions as a research item |
+| The reranker lowers SciFact's test split since the stemmer: fused 0.718, reranked 0.699. Blending the fused order back in (2026-12-22, [`reranker-blend.md`](../learning/reranker-blend.md)) and three broader-trained small rerankers (2026-12-23, [`reranker-model.md`](../learning/reranker-model.md)) were tried; none was adopted, and on SciFact's training questions today's reranker beats fused | An outside user's documents show the reranker ranking wrongly |
 
 A new idea goes here as **one line**. It is not started.
 
