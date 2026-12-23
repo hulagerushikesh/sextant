@@ -9,6 +9,7 @@ story is the root README.
 
 - Owner's yes ("do it now"). Version 0.14.2 carries the keyword stage that matches English words by their stem; nothing else in the product changed since 0.14.1. The gate passed (1,437 tests); the wheel installed in a fresh environment answered over MCP with the right file first; the Mac file, unpacked the way Claude Desktop does with an empty home folder, indexed 21 of 21 test documents offline and searched; the Windows and Mac files passed the same check on GitHub's machines (the Mac one on the release branch; on main GitHub supplied no Apple-chip machine, the same shortage as before).
 - Published as GitHub release v0.14.2 with both one-file installs, the ordinary bundle and both installers; the install page's button now picks the 0.14.2 files. PyPI and the MCP registry are the owner's upload.
+- Later the same day the owner uploaded 0.14.2 to PyPI and updated the registry. Checked from outside: both PyPI files' hashes match the ones built and tested here, a fresh install from the index reports 0.14.2 with the stemmer, and the registry lists 0.14.2 as latest.
 - Does not prove: that anyone's results improved on their own documents; the gain is measured on public sets.
 
 ## 2026-12-23 — three broader-trained rerankers: none beats today's (₹0)
