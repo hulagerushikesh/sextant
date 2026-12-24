@@ -104,3 +104,8 @@ What it says: swapping in another small, broadly trained reranker does not
 help here. The SciFact test-split drop is better read as a feature of that
 split than as a fault to fix. The question is closed until an outside user's
 documents show the reranker getting things wrong.
+
+*Re-checked question by question 2026-12-24 ([`error-bars.md`](error-bars.md)):* jina-tiny
+is level with today's on NFCorpus and SciFact, and 0.014 lower on FiQA. After
+allowing for how many comparisons were made, none of the three can be told from
+luck.

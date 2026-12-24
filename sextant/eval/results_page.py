@@ -16,6 +16,10 @@ The README carries a four-row summary between two markers. It is written by
 the same command for the same reason: it is the first number a visitor sees,
 and it was two baselines out of date on the day this module was written.
 
+Every score carries its 95% range, computed here from the per-question scores
+the same measurement kept (`sextant.eval.paired`). A range whose scores do not
+average to the figure beside it is refused: the two came from different runs.
+
 This is a checkout tool: the notes are not in the wheel, and it says so
 instead of writing a page with half its sources missing.
 """
@@ -28,12 +32,14 @@ import re
 import sys
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
+from functools import cache
 from pathlib import Path
 from typing import Any
 
 from sextant import settings
-from sextant.eval import public_sets
+from sextant.eval import error_bars, public_sets
 from sextant.eval.harness import CORPUS_DIR, REGRESSION_TOLERANCE
+from sextant.eval.paired import REAL, average_range, compare, count_range, holm
 
 EVAL_DIR = Path(__file__).resolve().parent
 PAGE = Path("docs") / "RESULTS.md"
@@ -56,6 +62,9 @@ METRICS = (
 )
 # The score under which `kb_search` returns nothing; the sweep is keyed by it.
 FLOOR = "0.01"
+# Averages are committed to four places, so a match is within rounding.
+SAME_RUN = 0.0002
+TOO_CLOSE = "too close to call"
 
 
 @dataclass(frozen=True)
@@ -204,6 +213,37 @@ def _pct(value: float) -> str:
     return f"{round(value * 100)}%"
 
 
+@cache
+def _average_range(values: tuple[float, ...]) -> tuple[float, float]:
+    return average_range(values)
+
+
+def _same_run(what: str, values: list[float], committed: float) -> None:
+    average = sum(values) / len(values)
+    if abs(average - committed) > SAME_RUN:
+        raise StaleSource(
+            f"{what}: the per-question scores average {average:.4f} and the committed "
+            f"figure is {committed:.4f}, so the range would belong to another run"
+        )
+
+
+def _golden_range(baseline: dict[str, Any], mode: str, metric: str) -> tuple[float, float]:
+    """The 95% range of one figure in a baseline.
+
+    "Right passage first" is a count, so its range is exact; the others are
+    averages of fractions, so theirs comes from redrawing the questions.
+    """
+    values = baseline["per_question"][mode][metric]
+    _same_run(f"{mode} {metric}", values, baseline["modes"][mode][metric])
+    if metric == "hit@1":
+        return count_range(round(sum(values)), len(values))
+    return _average_range(tuple(values))
+
+
+def _between(bounds: tuple[float, float]) -> str:
+    return f"{bounds[0]:.2f}–{bounds[1]:.2f}"
+
+
 def _comparison(baseline: dict[str, Any]) -> list[str]:
     lines = [
         "| Stage | " + " | ".join(label for _, label in METRICS) + " |",
@@ -211,19 +251,44 @@ def _comparison(baseline: dict[str, Any]) -> list[str]:
     ]
     for mode, label in MODES:
         row = baseline["modes"][mode]
-        cells = " | ".join(f"{row[metric]:.3f}" for metric, _ in METRICS)
+        cells = " | ".join(
+            f"{row[metric]:.3f} ({_between(_golden_range(baseline, mode, metric))})"
+            for metric, _ in METRICS
+        )
         lines.append(f"| {label} | {cells} |")
     return lines
+
+
+def _small_set_gap(baseline: dict[str, Any]) -> str:
+    """Whether the first table's headline gap is more than luck, in a sentence."""
+    plain, best = (
+        {str(i): v for i, v in enumerate(baseline["per_question"][mode]["hit@1"])}
+        for mode in ("dense", "rerank")
+    )
+    questions = round(sum(best.values()) - sum(plain.values()))
+    gap = f"The gap between the two is {questions} of {len(best)} questions"
+    if compare(plain, best).verdict() == REAL:
+        return f"{gap}, more than luck explains."
+    return (
+        f"{gap}, too few to rule out luck: these two small sets show when a stage "
+        "breaks, and the public sets below are what tells close stages apart."
+    )
 
 
 def _abstention(baseline: dict[str, Any], golden: str) -> str:
     answerable, unanswerable = _split(golden)
     sweep = baseline["threshold_sweep"][FLOOR]
+    blocked, lost = sweep["unanswerable_blocked"], sweep["answerable_lost"]
     return (
-        f"declines **{sweep['unanswerable_blocked']} of {unanswerable}** questions the "
-        f"documents cannot answer, and wrongly declines {sweep['answerable_lost']} of "
-        f"{answerable} that they can"
+        f"declines **{blocked} of {unanswerable}** questions the documents cannot answer "
+        f"(95% range {_pct_range(blocked, unanswerable)}), and wrongly declines {lost} of "
+        f"{answerable} that they can ({_pct_range(lost, answerable)})"
     )
+
+
+def _pct_range(hits: int, total: int) -> str:
+    low, high = count_range(hits, total)
+    return f"{_pct(low)} to {_pct(high)}"
 
 
 def _rejected(root: Path) -> list[str]:
@@ -272,13 +337,16 @@ BASELINES = {
     "minilm_dense": "the published score of the same meaning model",
     "bm25_ce": "the paper's BM25 + re-reading baseline",
 }
-# Each stage against the plain baselines it could be replaced by. `None` is
-# the stage before it in the product: fusion must beat meaning search alone.
+# Each stage against the published baselines it could be replaced by.
 COMPARED = (
     ("dense", "Its meaning search", ("minilm_dense",)),
     ("lexical", "Its keyword search", ("bm25",)),
-    ("rrf", "Fusing keyword with meaning search", (None,)),
     ("rerank", "The full search", ("bm25", "minilm_dense", "bm25_ce")),
+)
+# Each stage against the one before it in the product, which it must improve.
+STEPS = (
+    ("rrf", "dense", "Fusing keyword with meaning search", "meaning search alone"),
+    ("rerank", "rrf", "Re-reading the fused results", "the fused search"),
 )
 
 
@@ -303,51 +371,98 @@ def _three(value: float) -> str:
     return str(Decimal(str(value)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
+def _public_scores(name: str, mode: str) -> dict[str, float]:
+    """One stage's score on every test question of a public set."""
+    scores = error_bars.column(_measurement("error-bars.json"), name, "test", mode)
+    _same_run(f"{name} {mode}", list(scores.values()), _score(_public()[0][name], mode))
+    return scores
+
+
+def _public_range(name: str, mode: str) -> tuple[float, float]:
+    return _average_range(tuple(_public_scores(name, mode).values()))
+
+
+def _unsure_steps() -> set[tuple[str, str]]:
+    """(stage, set) wherever a stage and the one before it are too close to call.
+
+    Paired, since both answered the same questions, and corrected across every
+    pair, since the page reports whichever of them turn out to be losses.
+    """
+    pairs = [(mode, before, name) for mode, before, *_ in STEPS for name in PUBLIC_SETS]
+    found = [compare(_public_scores(n, b), _public_scores(n, m)) for m, b, n in pairs]
+    corrected = holm([f.p for f in found])
+    return {
+        (mode, name)
+        for (mode, _, name), f, p in zip(pairs, found, corrected, strict=True)
+        if f.verdict(p) != REAL
+    }
+
+
+def _loss(subject: str, against: str, lost: list[tuple[str, float, float, bool]]) -> str:
+    figures = "; ".join(
+        f"{SET_NAMES[name]} {_three(ours)} against {_three(theirs)}"
+        + ("" if sure else f" ({TOO_CLOSE})")
+        for name, ours, theirs, sure in lost
+    )
+    everywhere = " on all three sets" if len(lost) == len(PUBLIC_SETS) else ""
+    return f"- **{subject} {against}**{everywhere}: {figures}."
+
+
 def public_losses() -> list[str]:
     """Every place a stage scores below a plain baseline, one line per pairing.
 
     Computed, so a re-run that changes who wins changes the page's first
-    screen with it -- the milestone's rule is that a loss is said there.
+    screen with it -- the milestone's rule is that a loss is said there. A
+    loss the questions are too few to be sure of is still said, and marked.
     """
     runs, published = _public()
     lines = []
     for mode, subject, baselines in COMPARED:
         for baseline in baselines:
-            lost = []
-            for name in PUBLIC_SETS:
-                ours = _score(runs[name], mode)
-                theirs = (
-                    _score(runs[name], "dense") if baseline is None else published[name][baseline]
-                )
-                if ours < theirs:
-                    lost.append((name, ours, theirs))
-            if not lost:
-                continue
-            against = "meaning search alone" if baseline is None else BASELINES[baseline]
-            figures = "; ".join(
-                f"{SET_NAMES[name]} {_three(ours)} against {_three(theirs)}"
-                for name, ours, theirs in lost
-            )
-            verb = "lowers the score below" if baseline is None else "loses to"
-            everywhere = " on all three sets" if len(lost) == len(PUBLIC_SETS) else ""
-            lines.append(f"- **{subject} {verb} {against}**{everywhere}: {figures}.")
+            lost = [
+                (name, ours, theirs, _public_range(name, mode)[1] < theirs)
+                for name in PUBLIC_SETS
+                if (ours := _score(runs[name], mode)) < (theirs := published[name][baseline])
+            ]
+            if lost:
+                lines.append(_loss(subject, f"loses to {BASELINES[baseline]}", lost))
+    unsure = _unsure_steps()
+    for mode, before, subject, name_of_before in STEPS:
+        lost = [
+            (name, ours, theirs, (mode, name) not in unsure)
+            for name in PUBLIC_SETS
+            if (ours := _score(runs[name], mode)) < (theirs := _score(runs[name], before))
+        ]
+        if lost:
+            lines.append(_loss(subject, f"lowers the score below {name_of_before}", lost))
     return lines
 
 
-def _beats_bm25_ce() -> str:
-    """Where the shipped pipeline beats the strongest published baseline."""
+def _ahead_of_bm25_ce() -> tuple[list[str], list[str]]:
+    """Sets where the full search scores above the strongest published
+    baseline, and those of them where the baseline is outside its range."""
     runs, published = _public()
-    won = [n for n in PUBLIC_SETS if _score(runs[n], "rerank") > published[n]["bm25_ce"]]
-    return _where(won) if won else "none of them"
+    ahead = [n for n in PUBLIC_SETS if _score(runs[n], "rerank") > published[n]["bm25_ce"]]
+    clear = [n for n in ahead if _public_range(n, "rerank")[0] > published[n]["bm25_ce"]]
+    return ahead, clear
+
+
+def _lead() -> str:
+    """"on all three sets, clearly on FiQA only", for the page and the README."""
+    ahead, clear = _ahead_of_bm25_ce()
+    if not ahead:
+        return "on none of them"
+    if len(clear) == len(ahead):
+        return f"on {_where(ahead)}, by more than the error range"
+    if not clear:
+        return f"on {_where(ahead)}, though never by more than the error range"
+    return f"on {_where(ahead)}, but by more than the error range only on {_where(clear)}"
 
 
 def _public_wins() -> str:
-    where = _beats_bm25_ce()
-    if where == "none of them":
-        return "The full search beats the paper's BM25 + re-reading baseline on none of them."
     return (
-        f"The full search, as shipped, beats the paper's BM25 + re-reading baseline on "
-        f"{where}, so the losses above are in stages the product does not stop at."
+        "The full search, as shipped, scores above the paper's BM25 + re-reading "
+        f"baseline {_lead()}."
     )
 
 
@@ -361,6 +476,15 @@ def _first_screen() -> list[str]:
         "",
         *(losses or ["- Nowhere: every stage beats the plain baseline it is compared with."]),
         "",
+        *(
+            [
+                f"“{TOO_CLOSE.capitalize()}” means the difference is inside the error "
+                "range: other questions of the same kind could reverse it.",
+                "",
+            ]
+            if any(TOO_CLOSE in line for line in losses)
+            else []
+        ),
         _public_wins() + " The tables are [below](#on-public-test-sets).",
     ]
 
@@ -378,7 +502,10 @@ def _public_tables() -> list[str]:
     ]
     for name in PUBLIC_SETS:
         run = runs[name]
-        cells = " | ".join(_three(_score(run, mode)) for mode, _ in MODES)
+        cells = " | ".join(
+            f"{_three(_score(run, mode))} ({_between(_public_range(name, mode))})"
+            for mode, _ in MODES
+        )
         lines.append(
             f"| {SET_NAMES[name]} | {run['stored']['documents']:,} | {run['questions']} | {cells} |"
         )
@@ -405,9 +532,14 @@ def _public_section() -> list[str]:
     return [
         "Fixed documents and questions, judged by people who never saw this code. "
         "Scores are nDCG@10 on each set's test questions, graded, as the BEIR paper "
-        "reports them:",
+        "reports them, with the 95% range in brackets:",
         "",
         *_public_tables(),
+        "",
+        "The published runs give averages only, so they carry no range here, and a stage "
+        "is compared with them through its own range. Our stages are compared with each "
+        "other question by question, which can settle a difference smaller than these "
+        "brackets.",
         "",
         "Two things differ from the published runs: sextant's keyword search is its own "
         "index, not the paper's Elasticsearch, and each stage hands on at most "
@@ -427,6 +559,84 @@ def _public_section() -> list[str]:
         "stages and fails if any lands more than "
         f"{public_sets.REPRODUCE_TOLERANCE} from the table above. About "
         f"{_reproduce_minutes(run)} minutes on a MacBook Air; no key, nothing spent.",
+    ]
+
+
+def _signed(change: float) -> str:
+    """-0.0015 -> "−0.002", and a change that rounds to nothing carries no sign."""
+    size = _three(abs(round(change, 4)))
+    if float(size) == 0:
+        return size
+    return ("+" if change > 0 else "−") + size
+
+
+def _side(payload: dict[str, Any], row: error_bars.Checked, stage: str) -> str:
+    """One side's average: the committed one, where the tables above print it."""
+    if row.split == "test" and stage in dict(MODES):
+        return _three(_score(_public()[0][row.set], stage))
+    return _three(round(error_bars.average(payload, row.set, row.split, stage), 4))
+
+
+def _steps_said() -> str:
+    """Which stages are shown, question by question, to improve on the last."""
+    runs, _ = _public()
+    unsure = _unsure_steps()
+    said = []
+    for mode, before, subject, name_of_before in STEPS:
+        sure = [
+            name
+            for name in PUBLIC_SETS
+            if (mode, name) not in unsure and _score(runs[name], mode) > _score(runs[name], before)
+        ]
+        where = f"on {_where(sure)}" if sure else "on none of the three sets"
+        said.append(f"{subject.lower()} is a real gain over {name_of_before} {where}")
+    return "The stages themselves, tested the same way: " + "; ".join(said) + "."
+
+
+def _choices() -> list[str]:
+    """Study 1: past choices re-checked question by question (`error_bars.py`)."""
+    payload = _measurement("error-bars.json")
+    rows = error_bars.check(payload)
+    lines = [
+        "Every choice about the search used to be settled by comparing two averages. "
+        "These were re-checked question by question, with a rule written before the run "
+        "([the note](../learning/error-bars.md)). “Real” means luck is an unlikely "
+        "explanation, after allowing for how many comparisons were made; “cannot tell” "
+        "means the questions are too few to say; “too small to matter” means the change "
+        "is within 0.01 either way.",
+        "",
+        "| Choice | Measured on | Set | Before | After | Change (95% range) | Verdict |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        d, f = row.decision, row.difference
+        before, after = (_side(payload, row, stage) for stage in (d.old, d.new))
+        lines.append(
+            f"| {d.name} ({'shipped' if d.adopted else 'not shipped'}) | {d.compared} "
+            f"| {SET_NAMES[row.set]} | {before} | {after} "
+            f"| {_signed(f.mean)} ({_signed(f.low)} to {_signed(f.high)}) "
+            f"| {error_bars.meaning(row)} |"
+        )
+    shipped = [r for r in rows if r.decision.adopted]
+    unproven = [r for r in shipped if error_bars.meaning(r) != "real gain"]
+    if unproven:
+        lines += ["", "**Shipped, and not shown to be a gain:**", ""]
+        for compared in dict.fromkeys(r.decision.compared for r in unproven):
+            here = [r for r in unproven if r.decision.compared == compared]
+            lines.append(
+                f"- {here[0].decision.name}, measured on {compared}: "
+                f"{_where([r.set for r in here])}."
+            )
+    return [
+        *lines,
+        "",
+        "Nothing is withdrawn or brought back because of this table: the questions "
+        "that raise a doubt cannot also settle it. An idea that was not shipped and "
+        "reads “cannot tell” may be tried once more, on questions not used before.",
+        "",
+        "Still to be re-checked: " + "; ".join(error_bars.WAITING) + ".",
+        "",
+        _steps_said(),
     ]
 
 
@@ -525,7 +735,8 @@ def _selftest() -> list[str]:
         "| --- | --- | --- | --- | --- |",
         *rows,
         "",
-        label,
+        label + " Each correlation rests on 12 setups and carries no error range: the run "
+        "kept each setup's score, not each question's.",
         "",
         "The level depends on who wrote the questions: on FiQA under the full search, "
         f"{a}'s questions found their passage in the first five {_pct(fiqa[a])} of the "
@@ -543,6 +754,10 @@ def render() -> str:
     small_answerable, _ = _split("golden.jsonl")
     large_answerable, _ = _split("golden-large.jsonl")
     best, plain = small["modes"]["rerank"]["hit@1"], small["modes"]["dense"]["hit@1"]
+    best_range, plain_range = (
+        _pct_range(round(sum(scores)), len(scores))
+        for scores in (small["per_question"][mode]["hit@1"] for mode in ("rerank", "dense"))
+    )
     documents = len(list(CORPUS_DIR.glob("*.md")))
     lines = [
         "# Results",
@@ -558,9 +773,12 @@ def render() -> str:
         "## How good is it",
         "",
         f"On {small['questions']} test questions over {documents} documents, the shipped "
-        f"pipeline puts the right passage first **{_pct(best)}** of the time. Plain "
-        f"meaning search manages {_pct(plain)}. Each stage below is in the product "
-        "because this table says it earns its place.",
+        f"pipeline puts the right passage first **{_pct(best)}** of the time (95% range "
+        f"{best_range}). Plain meaning search manages {_pct(plain)} ({plain_range}). "
+        + _small_set_gap(small),
+        "",
+        "In every table the brackets hold the 95% range: how far the score would move "
+        "with another draw of as many questions like these.",
         "",
         *_comparison(small),
         "",
@@ -573,6 +791,10 @@ def render() -> str:
         "## On public test sets",
         "",
         *_public_section(),
+        "",
+        "## How sure are we of our own choices",
+        "",
+        *_choices(),
         "",
         "## Knowing when not to answer",
         "",
@@ -626,17 +848,19 @@ def render_summary() -> str:
     _, unanswerable = _split("golden.jsonl")
     documents = len(list(CORPUS_DIR.glob("*.md")))
     blocked = small["threshold_sweep"][FLOOR]["unanswerable_blocked"]
+    best, hits = small["modes"]["rerank"]["hit@1"], small["per_question"]["rerank"]["hit@1"]
     lines = ["| Search stage | Right passage first |", "| --- | --- |"]
     for mode, label in MODES:
         figure = _pct(small["modes"][mode]["hit@1"])
         lines.append(f"| {label} | {f'**{figure}**' if mode == MODES[-1][0] else figure} |")
     lines += [
         "",
-        f"{small['questions']} test questions over {documents} documents. Asked "
+        f"{small['questions']} test questions over {documents} documents, few enough that "
+        f"the {_pct(best)} could be {_pct_range(round(sum(hits)), len(hits))}. Asked "
         f"{unanswerable} questions those documents cannot answer, it declines {blocked}.",
         "",
-        f"On three public test sets (BEIR) the full search beats the published BM25 + "
-        f"re-reading baseline on {_beats_bm25_ce()}"
+        "On three public test sets (BEIR) the full search scores above the published "
+        f"BM25 + re-reading baseline {_lead()}"
         + (
             "; where a stage loses to a plain baseline is the first thing on the results page."
             if public_losses()

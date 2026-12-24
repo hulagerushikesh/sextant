@@ -27,7 +27,9 @@ documents, and 39 questions over one long research paper. That is their
 weakness, and the reason for the public sets further down.
 
 On the first set, the shipped search puts the right passage first **93%** of
-the time; plain meaning search alone manages 87%.
+the time; plain meaning search alone manages 87%. (*Added 2026-12-24:* with 55
+answerable questions that gap could be luck. The results page now gives every
+score its error range.)
 
 ## What was rejected
 
@@ -79,9 +81,15 @@ sets.*
 - **On FiQA, fusing keyword with meaning search makes things worse** than
   meaning search alone: 0.358 against 0.373.
 
-And the result that matters to a user: **the full search, as shipped, beats the
-paper's BM25 + reranker baseline on all three sets**: 0.368 against 0.350,
-0.699 against 0.688, 0.376 against 0.347.
+And the result that matters to a user: **the full search, as shipped, scores
+above the paper's BM25 + reranker baseline on all three sets**: 0.368 against
+0.350, 0.699 against 0.688, 0.376 against 0.347.
+
+*Corrected 2026-12-24: this said "beats". Checked question by question, only the
+FiQA lead is larger than the error range; the other two could be luck, and so
+could each of the losses above. The word stems of the last update improved
+keyword search, but changed the full search by less than 0.01 on every set. The
+[results page](RESULTS.md) has the ranges.*
 
 So the shipped pipeline holds up, and two of its stages are weaker than they
 should be. The results page says so in its first screen, and it is generated

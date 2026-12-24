@@ -132,3 +132,8 @@ launch article's figures were updated, with a dated note saying so.
 The timings on the results page come from this run. Another heavy job was
 running on the laptop at the same time, so they read slow. Search quality
 does not depend on timing.
+
+*Re-checked question by question 2026-12-24 ([`error-bars.md`](error-bars.md)):* the gain
+in keyword search alone is real on NFCorpus; on SciFact it just misses and on
+FiQA it cannot be told from luck. On the full search the change is within 0.01
+on every set: too small to matter. It stays.

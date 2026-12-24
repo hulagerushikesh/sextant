@@ -111,3 +111,8 @@ On NFCorpus the cross-encoder is right to overrule fusion; on SciFact it is
 wrong. One fixed mix cannot serve both, and the published reranked figures
 stay as they are. A reranker trained on more than web search questions is the
 next thing worth trying.
+
+*Re-checked question by question 2026-12-24 ([`error-bars.md`](error-bars.md)):* none
+of rank_mix's three changes can be told from luck, including the fall on NFCorpus
+that turned it down. It stays out, and has earned one trial on questions not
+used before.

@@ -181,22 +181,24 @@ configuration. Full method and results in [`sextant/eval/README.md`](../sextant/
 The numbers, the nine rejected ideas and the cost of a question are on one
 generated page: [`docs/RESULTS.md`](RESULTS.md).
 
-Two results worth stating plainly, because the second is smaller than it sounds.
+Two results worth stating plainly, because both are smaller than they sound.
 
-**Fusion earns its place.** Hybrid beats either retriever alone by 4–13 points
-of hit@1. They fail on different questions, which is the whole argument for
-running both.
+**Fusion wins on both of the project's own question sets, and the sets are too
+small to prove it.** It puts the right passage first 95% of the time against
+87% for either search alone (55 questions), and 91% against 74% and 82% on a
+144-page PDF (34 answerable questions,
+`sextant/eval/golden-large.jsonl`). Checked question by question, only its lead
+over meaning search on the PDF is more than luck could explain, and only on the
+finer measure, nDCG@5.
 
-**Reranking earns one question — and the right to say "I do not know".** On
-this corpus it leads fusion on hit@1 by 0.927 to 0.909, which is one
-question of 55. On a 144-page PDF (39 questions, 34 answerable,
-`sextant/eval/golden-large.jsonl`) it leads 0.912 to 0.882 — one question
-again. That margin alone would not pay for a second model. What does is that
-it is the only stage whose score can be abstained on: on the larger set every
+**The re-reader earns its place by knowing when to say "I do not know".** On
+these two sets it ranks no better than fusion does (93% against 95%, and 91%
+each). It is the only stage whose score can be abstained on: on the PDF every
 off-corpus question scores 0.000 against a mean of 0.92 for answerable ones,
-where RRF's rank reciprocals separate by 0.003. On the small corpus the same
-floor blocks 8 of 10 unanswerable questions, not all ten (see
-[Known issues](known-issues.md)).
+where fused scores average 0.023 against 0.033. On the small corpus the same floor blocks
+8 of 10 unanswerable questions, not all ten (see
+[Known issues](known-issues.md)). How it ranks on public questions is on the
+[results page](RESULTS.md).
 The full argument is in [`learning/reranker-decision.md`](../learning/reranker-decision.md).
 
 `sextant-eval --check` compares against the committed baseline and fails on

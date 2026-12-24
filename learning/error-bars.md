@@ -70,3 +70,91 @@ question sets) is unchanged.
 Known cost of this rule: on a set of 300 questions an idea that changes nothing
 can still fail step 2, because the range is wide. That is the honest answer at
 that size: not enough questions to be sure.
+
+---
+
+## Results, rows 1 to 4 (run 2026-12-24)
+
+Both sides of each comparison were scored again on all 2,904 questions, on the
+same kept indexes. Rows 5 and 6 wait for Study 2. Until then they are counted
+in the correction as if they had shown nothing, which can only make today's
+corrected p-values larger: a "real" below stays real when they arrive. That was
+fixed before any full set's result was seen.
+
+| # | Set | Change | 95% range | Verdict | Corrected p |
+| --- | --- | --- | --- | --- | --- |
+| 1 | NFCorpus | +0.0203 | +0.0109 to +0.0304 | real gain | 0.003 |
+| 1 | SciFact | +0.0324 | +0.0101 to +0.0554 | cannot tell | 0.052 |
+| 1 | FiQA | +0.0160 | +0.0005 to +0.0316 | cannot tell | 0.480 |
+| 2 | NFCorpus | +0.0045 | −0.0000 to +0.0094 | too small to matter | 0.529 |
+| 2 | SciFact | −0.0015 | −0.0079 to +0.0050 | too small to matter | 1.000 |
+| 2 | FiQA | +0.0014 | −0.0060 to +0.0095 | too small to matter | 1.000 |
+| 3 | NFCorpus | −0.0058 | −0.0154 to +0.0033 | cannot tell | 1.000 |
+| 3 | SciFact | +0.0232 | +0.0042 to +0.0435 | cannot tell | 0.256 |
+| 3 | FiQA | +0.0047 | −0.0053 to +0.0148 | cannot tell | 1.000 |
+| 4 | NFCorpus | +0.0013 | −0.0080 to +0.0107 | cannot tell | 1.000 |
+| 4 | SciFact | −0.0003 | −0.0111 to +0.0107 | cannot tell | 1.000 |
+| 4 | FiQA | −0.0143 | −0.0279 to −0.0010 | cannot tell | 0.466 |
+
+1 is word stems on keyword search alone, 2 the same on the full search, 3 the
+blend, 4 the Jina tiny reranker. Of 12 comparisons, **1 is real, 3 are too small
+to matter and 8 cannot be told**.
+
+**Word stems did what they were built to do, and the user barely sees it.**
+Keyword search alone rose on all three sets, surely on NFCorpus. SciFact is the
+near miss: its own p-value is 0.004, and allowing for 14 comparisons puts it at
+0.052, just past the line. On the full search, which is what people use, the
+change is within 0.01 either way on every set. That is a firm answer, not a
+missing one. The change stays, by the rule; it also made the keyword index
+quicker to build.
+
+**The two rejections were not shown to be right or wrong.** The blend was turned
+down for falling 0.0058 on NFCorpus against a limit of 0.005. That fall could be
+chance, and so could its rise on SciFact once all the looks are counted. On these
+three sets the new rule's second step would raise no objection to it: no set
+shows a real fall, and a loss of 0.02 is ruled out on each. **That does not
+reverse the decision.** These questions raised the doubt, so they cannot settle
+it, and the new rule's first step has not been run for it. The blend has earned
+one trial on questions not used before.
+
+The Jina tiny reranker is level on two sets. On FiQA it is 0.014 lower, and there
+a loss of 0.02 is not ruled out. It is the weaker case for a second trial.
+
+**The old limit of 0.005 was finer than these questions can read.** Half the width of these ranges on
+the full search is about 0.005 to 0.008 when one stage changes a little, and
+0.009 to 0.020 when the final order changes.
+
+## The same check on the stages (not in the rule)
+
+These were not decisions in the table, so read them as description. Corrected
+across the six:
+
+- Fusing keyword with meaning search is a real gain over meaning search alone on
+  NFCorpus (+0.034) and SciFact (+0.044). On FiQA it is 0.015 lower, too close
+  to call.
+- Reranking is a real gain over the fused list on NFCorpus only (+0.021). FiQA's
+  +0.018 just misses, and SciFact's −0.019 is too close to call.
+
+Against published figures only our own side has a range, because the published
+runs give averages. The full search is above the paper's BM25 + cross-encoder on
+all three sets, and by more than its range **only on FiQA**. The article and the
+README said "beats on all three sets"; both now say this instead.
+
+## Checks on the run
+
+- Today's side averages to the committed figures within 0.0002 on all twelve
+  stage-and-set pairs. The blend and the Jina reranker average to the figures in
+  their own notes, to four places.
+- The old keyword search gives 0.6350 on SciFact where November's run gave
+  0.6348. The cause is known: since 19 November words are letters of any script,
+  not only a to z. With that undone as well, all three sets give November's
+  figures exactly. The comparison uses the search as it was the day before stems.
+- The old fused and full figures are within 0.003 of November's. The indexes
+  were rebuilt since, which moves meaning search a little.
+- Scores for every question are in `sextant/eval/error-bars.json`;
+  `python -m sextant.eval.error_bars` prints the verdicts from it in a few
+  seconds.
+
+**What this does not show.** Every question here comes from three public
+collections. A range says how far a score would move with other questions of the
+same kind; it says nothing about other kinds of documents.

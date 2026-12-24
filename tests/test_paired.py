@@ -89,6 +89,62 @@ class TestItIsCalibrated:
         assert np.mean([d.p < 0.05 for d in self._all(0.06)]) > 0.9
 
 
+class TestTheRuleForNewExperiments:
+    """`learning/error-bars.md`: choose on practice splits, adopt after one test run."""
+
+    def _set(self, mean: float, spread: float, n: int = 300):
+        noise = np.random.default_rng(3).normal(0, spread, n)
+        return _sides(noise - noise.mean() + mean)
+
+    def test_the_largest_sure_gain_is_chosen(self):
+        ideas = {"small": [self._set(0.01, 0.05)], "large": [self._set(0.03, 0.05)]}
+        assert paired.choose(ideas) == "large"
+
+    def test_a_gain_that_may_be_nothing_is_not_chosen(self):
+        assert paired.choose({"unsure": [self._set(0.005, 0.2)]}) is None
+        assert paired.choose({}) is None
+
+    def test_competing_ideas_raise_the_bar(self):
+        # Alone it passes (p about .03); beside nine others it no longer does.
+        idea = [self._set(0.012, 0.095)]
+        assert paired.choose({"it": idea}) == "it"
+        others = {f"idle{i}": [self._set(0.0, 0.095)] for i in range(9)}
+        assert paired.choose({"it": idea, **others}) is None
+
+    def test_a_real_fall_on_one_set_blocks_it(self):
+        sets = {"up": self._set(0.05, 0.05), "down": self._set(-0.015, 0.03)}
+        assert paired.objections(sets) == ["down: a real fall of 0.0150"]
+
+    def test_a_large_loss_not_ruled_out_blocks_it(self):
+        (reason,) = paired.objections({"wide": self._set(0.0, 0.3)})
+        assert reason.startswith("wide: a loss of 0.02 is not ruled out")
+        assert paired.objections({"narrow": self._set(0.0, 0.1)}) == []
+
+
+class TestTheRangeOfOneScore:
+    def test_a_count_has_its_exact_range(self):
+        # Clopper and Pearson's, as scipy's binomtest(...).proportion_ci gives them.
+        assert paired.count_range(8, 10) == pytest.approx((0.443905, 0.974789), abs=1e-6)
+        assert paired.count_range(5, 5) == pytest.approx((0.478176, 1.0), abs=1e-6)
+        assert paired.count_range(0, 5) == pytest.approx((0.0, 0.521824), abs=1e-6)
+        assert paired.count_range(3, 55) == pytest.approx((0.011393, 0.151235), abs=1e-6)
+
+    def test_something_that_is_not_a_count_is_refused(self):
+        for hits, total in ((6, 5), (-1, 5), (0, 0)):
+            with pytest.raises(ValueError, match="is not a count"):
+                paired.count_range(hits, total)
+
+    def test_an_average_has_about_the_textbook_range(self):
+        values = list(np.random.default_rng(5).normal(0.4, 0.3, 400))
+        low, high = paired.average_range(values)
+        half = 1.96 * np.std(values) / 20
+        assert (low, high) == pytest.approx(
+            (np.mean(values) - half, np.mean(values) + half), abs=0.003
+        )
+        with pytest.raises(ValueError, match="at least two"):
+            paired.average_range([0.5])
+
+
 class TestWhatIsRefused:
     def test_sides_that_answered_different_questions(self):
         with pytest.raises(ValueError, match="1 only in the old, 2 only in the new"):
@@ -114,7 +170,9 @@ class TestTheCommand:
         monkeypatch.setattr(sys, "argv", ["paired", old, new])
         paired.main()
         out = capsys.readouterr().out
-        assert "tiny test, 5 questions: +0.0020" in out and out.strip().endswith(paired.SMALL)
+        said, adopt = out.strip().splitlines()
+        assert said.startswith("tiny test, 5 questions: +0.0020") and said.endswith(paired.SMALL)
+        assert adopt == "adopt? no objection"
 
     def test_two_splits_are_not_compared(self, tmp_path, monkeypatch):
         old, new = self._file(tmp_path / "a", 0.5), self._file(tmp_path / "b", 0.5, "dev")

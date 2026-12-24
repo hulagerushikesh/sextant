@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -55,6 +56,13 @@ K_TIGHT = 3
 # A metric may drift this far below baseline before CI calls it a regression.
 # Retrieval is deterministic here, so anything larger than rounding is real.
 REGRESSION_TOLERANCE = 0.02
+
+
+def compact(payload: Any) -> str:
+    """Indented JSON with each innermost list on one line, so a file holding a
+    score per question stays readable in a diff."""
+    text = json.dumps(payload, indent=2)
+    return re.sub(r"\[[^\[\]{}]*\]", lambda m: re.sub(r"\s*\n\s*", " ", m[0]), text) + "\n"
 
 
 def load_golden(path: Path = GOLDEN_PATH) -> list[dict[str, Any]]:
@@ -144,7 +152,18 @@ async def grade(kb, golden: list[dict[str, Any]], mode: str) -> dict[str, Any]:
 
     summary: dict[str, Any] = dict(summarise(answerable_rows))
     summary["scored_by"] = scored_by
-    return {"mode": mode, "metrics": summary, "top_scores": top_scores, "failures": failures}
+    return {
+        "mode": mode,
+        "metrics": summary,
+        # Every answerable question's own scores, in the golden file's order:
+        # an average alone cannot say how far it would move on other questions.
+        "per_question": {
+            name: [round(row[name], 4) for row in answerable_rows]
+            for name in (answerable_rows[0] if answerable_rows else ())
+        },
+        "top_scores": top_scores,
+        "failures": failures,
+    }
 
 
 def separation(report: dict[str, Any]) -> dict[str, float]:
@@ -346,6 +365,7 @@ async def run(
             if r["metrics"]["scored_by"] == "cross-encoder"
             for threshold in THRESHOLD_SWEEP
         },
+        "per_question": {r["mode"]: r["per_question"] for r in reports},
     }
     return payload, reports
 
@@ -388,7 +408,7 @@ def main() -> None:
     try:
         payload, reports = asyncio.run(run(args.modes, args.golden, args.store))
         if args.out:
-            args.out.write_text(json.dumps(payload, indent=2) + "\n")
+            args.out.write_text(compact(payload))
             print(f"\nwrote {args.out}")
         code = check_against_baseline(reports, payload["questions"]) if args.check else 0
     finally:

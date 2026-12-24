@@ -5,6 +5,14 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-24 — January day 2: how sure we are of past choices; error ranges on the results page (₹0)
+
+- Study 1 re-scored four past decisions question by question, 2,904 questions, under the rule pushed on day 1 ([`error-bars.md`](../learning/error-bars.md)). Of 12 comparisons, 1 is real, 3 are too small to matter, 8 cannot be told from luck.
+- Word stems, shipped in 0.14.2, are a real gain for keyword search on NFCorpus, but moved the full search by less than 0.01 on every set. The blend turned down on 22 December was not shown to be worse; it has earned one trial on unused questions. Search is unchanged.
+- D1 done: every score in the quality tables of [`docs/RESULTS.md`](../docs/RESULTS.md) carries its 95% range, and a page whose ranges come from another run than its scores is refused. A new-experiment check (choose, then object) is in `sextant.eval.paired`.
+- Corrected in public: "beats the paper's baseline on all three sets" now says that only the FiQA lead is larger than the error range.
+- Does not prove: anything about 150-token passages or bge-small (they wait for Study 2's indexes), or about other kinds of documents.
+
 ## 2026-12-23 — January plan approved; day 1: the reading, the rules, the paired test (₹0)
 
 - The owner approved [`january-plan.md`](january-plan.md). Six papers read ([`january-reading.md`](../learning/january-reading.md)): none answers our question, and the one nearest our self-test lost 5 points of 100 when used to choose a search.

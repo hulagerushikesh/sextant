@@ -11,41 +11,46 @@ How good the search is, how that is known, and what was tried and rejected.
 On three public test sets (NFCorpus, SciFact and FiQA from BEIR, scored with
 the field's standard measure, nDCG@10, beside published figures):
 
-- **Its meaning search loses to the published score of the same meaning model**: NFCorpus 0.314 against 0.316.
-- **Its keyword search loses to plain BM25 (the BEIR paper's)**: NFCorpus 0.320 against 0.325; FiQA 0.232 against 0.236.
-- **Fusing keyword with meaning search lowers the score below meaning search alone**: FiQA 0.358 against 0.373.
+- **Its meaning search loses to the published score of the same meaning model**: NFCorpus 0.314 against 0.316 (too close to call).
+- **Its keyword search loses to plain BM25 (the BEIR paper's)**: NFCorpus 0.320 against 0.325 (too close to call); FiQA 0.232 against 0.236 (too close to call).
+- **Fusing keyword with meaning search lowers the score below meaning search alone**: FiQA 0.358 against 0.373 (too close to call).
+- **Re-reading the fused results lowers the score below the fused search**: SciFact 0.699 against 0.718 (too close to call).
 
-The full search, as shipped, beats the paper's BM25 + re-reading baseline on all three sets, so the losses above are in stages the product does not stop at. The tables are [below](#on-public-test-sets).
+“Too close to call” means the difference is inside the error range: other questions of the same kind could reverse it.
+
+The full search, as shipped, scores above the paper's BM25 + re-reading baseline on all three sets, but by more than the error range only on FiQA. The tables are [below](#on-public-test-sets).
 
 ## How good is it
 
-On 65 test questions over 21 documents, the shipped pipeline puts the right passage first **93%** of the time. Plain meaning search manages 87%. Each stage below is in the product because this table says it earns its place.
+On 65 test questions over 21 documents, the shipped pipeline puts the right passage first **93%** of the time (95% range 82% to 98%). Plain meaning search manages 87% (76% to 95%). The gap between the two is 3 of 55 questions, too few to rule out luck: these two small sets show when a stage breaks, and the public sets below are what tells close stages apart.
+
+In every table the brackets hold the 95% range: how far the score would move with another draw of as many questions like these.
 
 | Stage | right passage first | recall@3 | recall@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- | --- | --- |
-| Meaning search only | 0.873 | 0.885 | 0.973 | 0.915 | 0.904 |
-| Keyword search only | 0.873 | 0.888 | 0.936 | 0.924 | 0.901 |
-| Both, fused | 0.946 | 0.949 | 0.973 | 0.970 | 0.948 |
-| Both, fused, then re-read (the shipped pipeline) | 0.927 | 0.967 | 0.982 | 0.961 | 0.952 |
+| Meaning search only | 0.873 (0.76–0.95) | 0.885 (0.81–0.95) | 0.973 (0.94–1.00) | 0.915 (0.85–0.97) | 0.904 (0.85–0.95) |
+| Keyword search only | 0.873 (0.76–0.95) | 0.888 (0.82–0.95) | 0.936 (0.87–0.98) | 0.924 (0.87–0.97) | 0.901 (0.84–0.95) |
+| Both, fused | 0.946 (0.85–0.99) | 0.949 (0.91–0.98) | 0.973 (0.94–1.00) | 0.970 (0.93–1.00) | 0.948 (0.91–0.98) |
+| Both, fused, then re-read (the shipped pipeline) | 0.927 (0.82–0.98) | 0.967 (0.93–0.99) | 0.982 (0.95–1.00) | 0.961 (0.92–0.99) | 0.952 (0.91–0.98) |
 
 Scored on the 55 questions that have an answer. The same four stages on a harder set — 39 questions over one long research paper, 34 with an answer, graded by page:
 
 | Stage | right passage first | recall@3 | recall@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- | --- | --- |
-| Meaning search only | 0.735 | 0.912 | 0.912 | 0.842 | 0.839 |
-| Keyword search only | 0.824 | 0.985 | 0.985 | 0.902 | 0.921 |
-| Both, fused | 0.912 | 0.985 | 0.985 | 0.956 | 0.958 |
-| Both, fused, then re-read (the shipped pipeline) | 0.912 | 0.956 | 0.985 | 0.949 | 0.954 |
+| Meaning search only | 0.735 (0.56–0.87) | 0.912 (0.82–0.99) | 0.912 (0.82–0.99) | 0.842 (0.75–0.93) | 0.839 (0.74–0.92) |
+| Keyword search only | 0.824 (0.65–0.93) | 0.985 (0.96–1.00) | 0.985 (0.96–1.00) | 0.902 (0.82–0.97) | 0.921 (0.86–0.97) |
+| Both, fused | 0.912 (0.76–0.98) | 0.985 (0.96–1.00) | 0.985 (0.96–1.00) | 0.956 (0.91–1.00) | 0.958 (0.91–1.00) |
+| Both, fused, then re-read (the shipped pipeline) | 0.912 (0.76–0.98) | 0.956 (0.88–1.00) | 0.985 (0.96–1.00) | 0.949 (0.88–1.00) | 0.954 (0.90–1.00) |
 
 ## On public test sets
 
-Fixed documents and questions, judged by people who never saw this code. Scores are nDCG@10 on each set's test questions, graded, as the BEIR paper reports them:
+Fixed documents and questions, judged by people who never saw this code. Scores are nDCG@10 on each set's test questions, graded, as the BEIR paper reports them, with the 95% range in brackets:
 
 | Set | documents | questions | meaning | keyword | fused | full search |
 | --- | --- | --- | --- | --- | --- | --- |
-| NFCorpus | 3,633 | 323 | 0.314 | 0.320 | 0.347 | 0.368 |
-| SciFact | 5,183 | 300 | 0.675 | 0.668 | 0.718 | 0.699 |
-| FiQA | 57,600 | 648 | 0.373 | 0.232 | 0.358 | 0.376 |
+| NFCorpus | 3,633 | 323 | 0.314 (0.28–0.35) | 0.320 (0.29–0.35) | 0.347 (0.31–0.38) | 0.368 (0.33–0.40) |
+| SciFact | 5,183 | 300 | 0.675 (0.63–0.72) | 0.668 (0.62–0.71) | 0.718 (0.68–0.76) | 0.699 (0.66–0.74) |
+| FiQA | 57,600 | 648 | 0.373 (0.35–0.40) | 0.232 (0.21–0.26) | 0.358 (0.33–0.39) | 0.376 (0.35–0.40) |
 
 Published, same measure and split:
 
@@ -54,6 +59,8 @@ Published, same measure and split:
 | NFCorpus | 0.325 | 0.316 | 0.350 |
 | SciFact | 0.665 | 0.645 | 0.688 |
 | FiQA | 0.236 | 0.369 | 0.347 |
+
+The published runs give averages only, so they carry no range here, and a stage is compared with them through its own range. Our stages are compared with each other question by question, which can settle a difference smaller than these brackets.
 
 Two things differ from the published runs: sextant's keyword search is its own index, not the paper's Elasticsearch, and each stage hands on at most 30 passages. Plain BM25 and BM25 + re-reading are from the BEIR paper (Table 2); the meaning model's figure is from the MTEB results. Method and sources: [`public-sets.md`](../learning/public-sets.md).
 
@@ -65,13 +72,43 @@ python -m sextant.eval.public_sets --set nfcorpus --check
 
 That downloads NFCorpus (2.4 MB) from the BEIR host, refuses it unless its checksum is the one BEIR publishes, scores all four stages and fails if any lands more than 0.005 from the table above. About 12 minutes on a MacBook Air; no key, nothing spent.
 
+## How sure are we of our own choices
+
+Every choice about the search used to be settled by comparing two averages. These were re-checked question by question, with a rule written before the run ([the note](../learning/error-bars.md)). “Real” means luck is an unlikely explanation, after allowing for how many comparisons were made; “cannot tell” means the questions are too few to say; “too small to matter” means the change is within 0.01 either way.
+
+| Choice | Measured on | Set | Before | After | Change (95% range) | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Matching words by their stem (shipped) | keyword search alone | NFCorpus | 0.299 | 0.320 | +0.020 (+0.011 to +0.030) | real gain |
+| Matching words by their stem (shipped) | keyword search alone | SciFact | 0.635 | 0.668 | +0.032 (+0.010 to +0.055) | cannot tell |
+| Matching words by their stem (shipped) | keyword search alone | FiQA | 0.216 | 0.232 | +0.016 (+0.001 to +0.032) | cannot tell |
+| Matching words by their stem (shipped) | the full search | NFCorpus | 0.364 | 0.368 | +0.005 (0.000 to +0.009) | too small to matter |
+| Matching words by their stem (shipped) | the full search | SciFact | 0.701 | 0.699 | −0.002 (−0.008 to +0.005) | too small to matter |
+| Matching words by their stem (shipped) | the full search | FiQA | 0.375 | 0.376 | +0.001 (−0.006 to +0.010) | too small to matter |
+| Blending the re-reader's order with the fused order (not shipped) | the full search | NFCorpus | 0.368 | 0.363 | −0.006 (−0.015 to +0.003) | cannot tell |
+| Blending the re-reader's order with the fused order (not shipped) | the full search | SciFact | 0.699 | 0.722 | +0.023 (+0.004 to +0.044) | cannot tell |
+| Blending the re-reader's order with the fused order (not shipped) | the full search | FiQA | 0.376 | 0.381 | +0.005 (−0.005 to +0.015) | cannot tell |
+| A re-reader trained on broader text (Jina tiny) (not shipped) | the full search | NFCorpus | 0.334 | 0.335 | +0.001 (−0.008 to +0.011) | cannot tell |
+| A re-reader trained on broader text (Jina tiny) (not shipped) | the full search | SciFact | 0.740 | 0.740 | 0.000 (−0.011 to +0.011) | cannot tell |
+| A re-reader trained on broader text (Jina tiny) (not shipped) | the full search | FiQA | 0.380 | 0.366 | −0.014 (−0.028 to −0.001) | cannot tell |
+
+**Shipped, and not shown to be a gain:**
+
+- Matching words by their stem, measured on keyword search alone: SciFact and FiQA.
+- Matching words by their stem, measured on the full search: all three sets.
+
+Nothing is withdrawn or brought back because of this table: the questions that raise a doubt cannot also settle it. An idea that was not shipped and reads “cannot tell” may be tried once more, on questions not used before.
+
+Still to be re-checked: Smaller passages (150 tokens), full search, NFCorpus; A newer embedding model (bge-small), meaning search, FiQA.
+
+The stages themselves, tested the same way: fusing keyword with meaning search is a real gain over meaning search alone on NFCorpus and SciFact; re-reading the fused results is a real gain over the fused search on NFCorpus.
+
 ## Knowing when not to answer
 
 A search that always returns something will happily answer a question the
 documents cannot. The last stage's score is what lets the system decline.
 
-- Small set: it declines **8 of 10** questions the documents cannot answer, and wrongly declines 3 of 55 that they can.
-- Large set: it declines **5 of 5** questions the documents cannot answer, and wrongly declines 1 of 34 that they can.
+- Small set: it declines **8 of 10** questions the documents cannot answer (95% range 44% to 97%), and wrongly declines 3 of 55 that they can (1% to 15%).
+- Large set: it declines **5 of 5** questions the documents cannot answer (95% range 48% to 100%), and wrongly declines 1 of 34 that they can (0% to 15%).
 
 ## What was tried and rejected (9 ideas)
 
@@ -117,7 +154,7 @@ Your assistant can test the search on your own library: it writes a question for
 | gemini-3.1-flash-lite | 0.58 | yes | yes | **no** |
 | gemini-3.7-flash | 0.65 | yes | yes | yes |
 
-**It is a rough guide**, and says so: gemini-3.1-flash-lite's rank correlation is 0.58, under the 0.6.
+**It is a rough guide**, and says so: gemini-3.1-flash-lite's rank correlation is 0.58, under the 0.6. Each correlation rests on 12 setups and carries no error range: the run kept each setup's score, not each question's.
 
 The level depends on who wrote the questions: on FiQA under the full search, gemini-3.1-flash-lite's questions found their passage in the first five 22% of the time, gemini-3.7-flash's 64%. Compare a library's score with itself, written by the same assistant, not with another library's. From the default 20 questions a score also moves by chance, across a range 0.10 to 0.35 wide (5th to 95th percentile).
 

@@ -24,7 +24,9 @@ grading never touches whatever you have actually ingested.
 | `metrics.py` | hit@1, recall@k, MRR, nDCG@k — pure functions, tested in `tests/` |
 | `harness.py` | runs the golden set against each retrieval mode |
 | `judge.py` | faithfulness, relevance and abstention, scored by the model |
-| `baseline.json` | committed results; `--check` compares against it |
+| `baseline.json` | committed results, with every question's own scores; `--check` compares against it |
+| `paired.py` | error ranges, and how sure a difference between two searches is |
+| `error_bars.py` | past choices re-checked question by question ([`learning/error-bars.md`](../../learning/error-bars.md)); its scores are in `error-bars.json` |
 
 ## What `--check` guarantees
 

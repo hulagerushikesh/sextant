@@ -177,3 +177,16 @@ class TestTheCommittedBaselineIsWhatCiCompares:
     def test_it_records_the_question_count_of_the_committed_golden_set(self):
         baseline = json.loads(harness.BASELINE_PATH.read_text())
         assert baseline["questions"] == len(harness.load_golden())
+
+    @pytest.mark.parametrize("golden", ["golden.jsonl", "golden-large.jsonl"])
+    def test_it_keeps_every_answerable_question_behind_each_average(self, golden):
+        """The error ranges on the results page are computed from these."""
+        name = golden.replace("golden", "baseline").replace(".jsonl", ".json")
+        baseline = json.loads((harness.EVAL_DIR / name).read_text())
+        asked = harness.load_golden(harness.EVAL_DIR / golden)
+        answerable = sum(1 for q in asked if q["answerable"])
+        for mode, metrics in baseline["modes"].items():
+            for metric in METRICS:
+                kept = baseline["per_question"][mode][metric]
+                assert len(kept) == answerable
+                assert sum(kept) / len(kept) == pytest.approx(metrics[metric], abs=2e-4)
