@@ -49,6 +49,26 @@ def isolate_the_spend_ledger(tmp_path_factory, monkeypatch):
     monkeypatch.setenv("SEXTANT_SPEND_LEDGER", str(ledger))
 
 
+@pytest.fixture(autouse=True)
+def keep_the_library_address() -> Iterator[None]:
+    """Put `SEXTANT_CHROMA_DIR` back after every test.
+
+    The eval commands set it for their own process and never unset it, which is
+    right for a command and wrong inside this one: a test that ran one left
+    every later `KnowledgeBase()` opening that run's empty folder. It showed only
+    when the shared `kb` was built before such a test, on 2026-12-24.
+    """
+    from sextant import settings
+
+    name = settings.env_name("CHROMA_DIR")
+    before = os.environ.get(name)
+    yield
+    if before is None:
+        os.environ.pop(name, None)
+    else:
+        os.environ[name] = before
+
+
 @pytest.fixture(scope="session")
 def corpus_dir() -> Iterator[Path]:
     directory = Path(tempfile.mkdtemp(prefix="sextant-test-corpus-"))

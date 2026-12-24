@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -159,6 +160,16 @@ class TestTheScorer:
         monkeypatch.setattr(public_sets, "fetch", lambda name, cache: tmp_path)
         with pytest.raises(SystemExit, match="no kept index"):
             error_bars.run("nfcorpus", "test", indexes=tmp_path / "none")
+
+
+class TestARunLeavesNothingBehind:
+    """In order on purpose: the first does what every eval command does."""
+
+    def test_a_command_points_the_process_at_its_own_library(self, tmp_path):
+        settings.setenv("CHROMA_DIR", str(tmp_path / "a-run-s-own"))
+
+    def test_and_the_next_test_does_not_open_it(self):
+        assert "a-run-s-own" not in os.environ.get(settings.env_name("CHROMA_DIR"), "")
 
 
 def test_the_file_is_written_one_list_to_a_line(tmp_path: Path):
