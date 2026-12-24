@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-24 — January day 3, first half: two more public libraries; the question writer is ready (₹0)
+
+- D2 done: ArguAna and SciDocs are indexed and scored on a fixed 500 questions each ([`public-sets.md`](../learning/public-sets.md)). The shipped search is not the best setting on either: re-reading clearly lowers the fused score (0.565 to 0.488, and 0.190 to 0.171). The results page and the README say so. Defaults unchanged.
+- The program that asks two Gemini models for 2,000 questions is built (`sextant.eval.selftest_settings`): it stops before $0.80 (about ₹74), saves after every call, and a second run writes only what is missing. Rehearsed with the real SDK against a pretend service, dropped connections included. The 1,000 passages are drawn.
+- Found on the way: the SDK silently sends a dropped call again, which could bill twice; ours sends each call once and counts a lost answer at its worst cost.
+- Does not prove: that the questions are good (the owner reads 100 on day 4), or why re-reading hurts on these two sets.
+
 ## 2026-12-24 — January day 2: how sure we are of past choices; error ranges on the results page (₹0)
 
 - Study 1 re-scored four past decisions question by question, 2,904 questions, under the rule pushed on day 1 ([`error-bars.md`](../learning/error-bars.md)). Of 12 comparisons, 1 is real, 3 are too small to matter, 8 cannot be told from luck.

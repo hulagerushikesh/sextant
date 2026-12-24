@@ -33,6 +33,9 @@ the committed run and exits 1 on a difference over `REPRODUCE_TOLERANCE`.
 The index goes to a throwaway directory and is deleted afterwards, unless
 `--store DIR` keeps it so that a later run grades it without indexing again
 (FiQA takes half an hour to index).
+
+ArguAna and SciDocs are graded on 500 of their test questions, always the same
+500 (`DRAWN`), so their averages carry a little more chance than a full run.
 """
 
 from __future__ import annotations
@@ -43,6 +46,7 @@ import csv
 import hashlib
 import json
 import math
+import random
 import shutil
 import sys
 import tempfile
@@ -70,7 +74,19 @@ ARCHIVES = {
     "nfcorpus": ("a89dba18a62ef92f7d323ec890a0d38d", 2_448_432),
     "scifact": ("5f7d1de60b170fc8027bb7898e2efca1", 2_816_079),
     "fiqa": ("17918ed23cd04fb15047f73e6c3bd9d9", 17_948_027),
+    "arguana": ("8ad3e3c2a5867cdced806d6503f29b99", 3_773_617),
+    "scidocs": ("38121350fc3a4d2f48850f6aff52e4a9", 142_471_588),
 }
+# Sets graded on a fixed draw of their test questions, not all of them: the
+# rule of `learning/selftest-settings.md`, which keeps a run inside an hour.
+DRAWN = {"arguana": 500, "scidocs": 500}
+DRAW_SEED = 29
+# Sets whose questions are themselves documents in the library. The question's
+# own document is dropped before grading, as BEIR's scorer drops it: it is the
+# best match for its own text and never the answer. Named, not detected by id:
+# FiQA numbers questions and documents alike, and 55 of its test questions
+# share a number with a document that has nothing to do with them.
+OWN_DOCUMENT = frozenset({"arguana"})
 DEFAULT_CACHE = Path.home() / ".cache" / "sextant" / "beir"
 # How far a rerun may land from the committed figure and still count as the
 # same result.
@@ -131,6 +147,15 @@ def load_qrels(path: Path) -> dict[str, dict[str, float]]:
                 continue
             qrels.setdefault(row[0], {})[row[1]] = float(row[2])
     return qrels
+
+
+def draw(
+    qrels: dict[str, dict[str, float]], size: int, seed: int = DRAW_SEED
+) -> dict[str, dict[str, float]]:
+    """`size` judged questions, the same ones on every run and every machine."""
+    if len(qrels) <= size:
+        return qrels
+    return {q: qrels[q] for q in sorted(random.Random(seed).sample(sorted(qrels), size))}
 
 
 def load_queries(path: Path, wanted: set[str]) -> dict[str, str]:
@@ -218,6 +243,8 @@ def compare(run: dict[str, Any], committed: dict[str, Any]) -> list[str]:
         return [f"split is {run['split']!r}, the committed run used {committed['split']!r}"]
     if run["questions"] != committed["questions"]:
         return [f"{run['questions']} questions, the committed run had {committed['questions']}"]
+    if run.get("draw_seed") != committed.get("draw_seed"):
+        return ["the questions were drawn with another seed than the committed run's"]
     for mode, scores in committed["modes"].items():
         if mode not in run["modes"]:
             problems.append(f"{mode}: not run")
@@ -269,15 +296,19 @@ async def grade_mode(
     qrels: dict[str, dict[str, float]],
     mode: str,
     kept: dict[str, Any] | None = None,
+    drop_own: bool = False,
 ) -> dict[str, Any]:
     """The averages of one stage. `kept`, when given, also receives every
-    question's own scores, which is what a paired comparison needs."""
+    question's own scores, which is what a paired comparison needs. `drop_own`
+    leaves out the document that is the question itself (`OWN_DOCUMENT`)."""
     ndcg: list[float] = []
     recall: list[float] = []
     started = time.time()
     for qid, text in queries.items():
         result = await kb.search(text, limit=CHUNK_LIMIT, mode=mode, min_score=0.0)
         docs = documents_in_order([hit["document_id"] for hit in result["results"]])
+        if drop_own:
+            docs = [doc for doc in docs if doc != qid]
         ndcg.append(graded_ndcg_at_k(docs, qrels[qid]))
         recall.append(recall_at(docs, qrels[qid]))
     seconds = time.time() - started
@@ -309,6 +340,9 @@ async def run(
         for q, g in load_qrels(data / "qrels" / f"{split}.tsv").items()
         if any(v > 0 for v in g.values())
     }
+    judged = len(qrels)
+    if split == "test" and data.name in DRAWN:
+        qrels = draw(qrels, DRAWN[data.name])
     queries = load_queries(data / "queries.jsonl", set(qrels))
     print(f"{data.name}: {len(queries)} {split} questions", file=sys.stderr)
 
@@ -325,13 +359,16 @@ async def run(
 
     results: dict[str, Any] = {}
     for mode in modes:
-        results[mode] = await grade_mode(kb, queries, qrels, mode, kept)
+        results[mode] = await grade_mode(
+            kb, queries, qrels, mode, kept, drop_own=data.name in OWN_DOCUMENT
+        )
         print(f"  {mode:<8} {results[mode]}", file=sys.stderr)
 
     return {
         "set": data.name,
         "split": split,
         "questions": len(queries),
+        **({"drawn_from": judged, "draw_seed": DRAW_SEED} if judged > len(queries) else {}),
         "measure": f"nDCG@{K}, graded, linear gain",
         "stored": stored,
         "ingest_seconds": ingest_seconds,
@@ -410,7 +447,8 @@ def main() -> None:
     if args.out:
         args.out.write_text(text)
     if args.per_question:
-        header = {k: payload[k] for k in ("set", "split", "questions", *SETTINGS_COMPARED)}
+        named = ("set", "split", "questions", "drawn_from", "draw_seed", *SETTINGS_COMPARED)
+        header = {k: payload[k] for k in named if k in payload}
         args.per_question.write_text(json.dumps({**header, "modes": kept}) + "\n")
     print(text)
     if committed is not None:

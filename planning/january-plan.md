@@ -2,7 +2,8 @@
 
 **Status: APPROVED by the owner 2026-12-23, with the spend, downloads and laptop load in section 7.**
 Fourteen working days at 5 hours, 1 January off, 8–10 January spare, posts on 11–15 January.
-**Done: days 1 and 2 of 14** (a day early each, on 23 and 24 December). The rules in the study notes
+**Done: days 1 and 2 of 14, and day 3's two new libraries** (23 and 24 December); day 3's questions
+wait for the owner's Gemini key and must be written by 31 December. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 

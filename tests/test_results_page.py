@@ -144,16 +144,20 @@ class TestTheFirstScreenSaysWhereItLoses:
         for line in results_page.public_losses():
             assert line in first_screen
 
-    def test_the_two_known_losses_are_said(self):
+    def test_the_known_losses_are_said(self):
         losses = "\n".join(results_page.public_losses())
-        # Since the stemmer (2026-12-22) it loses on two sets, not three.
+        # ArguAna and SciDocs joined on 2026-12-24.
         assert (
             "**Its keyword search loses to plain BM25 (the BEIR paper's)**: "
             "NFCorpus 0.320 against 0.325 (too close to call); "
-            "FiQA 0.232 against 0.236 (too close to call)."
+            "FiQA 0.232 against 0.236 (too close to call); "
+            "SciDocs 0.140 against 0.158."
         ) in losses
         assert "below meaning search alone**: FiQA 0.358 against 0.373" in losses
-        assert "below the fused search**: SciFact 0.699 against 0.718" in losses
+        assert (
+            "below the fused search**: SciFact 0.699 against 0.718 (too close to call); "
+            "ArguAna 0.488 against 0.565; SciDocs 0.171 against 0.190."
+        ) in losses
 
     def test_a_new_loss_in_the_measurement_appears(self, monkeypatch):
         real = results_page._measurement
@@ -173,6 +177,14 @@ class TestTheFirstScreenSaysWhereItLoses:
         assert "**The full search loses to the paper's BM25 + re-reading baseline**" in losses
         assert "SciFact 0.500 against 0.688." in losses, "a loss this large is not a close call"
         assert results_page.render() != _page()
+
+    def test_the_readme_says_where_the_last_step_makes_it_worse(self, monkeypatch):
+        said = "On ArguAna and SciDocs its last step, the re-reading, clearly makes the results"
+        assert said in results_page.render_summary()
+        assert "SciFact" not in results_page._last_step_costs(), "a loss too close to call"
+        every = {(m, n) for m, *_ in results_page.STEPS for n in results_page.PUBLIC_SETS}
+        monkeypatch.setattr(results_page, "_unsure_steps", lambda: every)
+        assert results_page._last_step_costs() == ""
 
     def test_no_loss_is_said_as_none(self, monkeypatch):
         monkeypatch.setattr(results_page, "public_losses", lambda: [])
@@ -204,6 +216,14 @@ class TestEveryScoreCarriesItsRange:
             assert len(ranges) == len(scores) >= 4, row
             for score, low, high in ranges:
                 assert float(low) - 0.005 <= float(score) <= float(high) + 0.005, row
+
+    def test_a_set_asked_only_some_of_its_questions_says_so(self):
+        page = _page()
+        for name, size in public_sets.DRAWN.items():
+            run = results_page._public()[0][name]
+            row = f"| {results_page.SET_NAMES[name]} | {run['stored']['documents']:,} | "
+            assert f"{row}{size} of {run['drawn_from']:,} |" in page
+            assert run["drawn_from"] > size
 
     def test_scores_from_another_run_are_refused(self, monkeypatch):
         real = results_page._baseline
@@ -278,7 +298,14 @@ class TestThePageSaysHowSureEachChoiceIs:
         sets = results_page.PUBLIC_SETS
         every = {(mode, name) for mode, *_ in results_page.STEPS for name in sets}
         monkeypatch.setattr(results_page, "_unsure_steps", lambda: every)
-        assert results_page._steps_said().count("on none of the three sets") == 2
+        assert results_page._steps_said().count("on none of the five sets") == 2
+
+    def test_the_count_in_words_is_the_count(self):
+        words = {3: "three", 4: "four", 5: "five", 6: "six"}
+        assert words[len(results_page.PUBLIC_SETS)] == results_page.HOW_MANY
+        assert results_page._where(list(results_page.PUBLIC_SETS)) == "all five sets"
+        assert results_page._where(["fiqa"]) == "FiQA"
+        assert results_page._where(["nfcorpus", "fiqa", "scidocs"]) == "NFCorpus, FiQA and SciDocs"
 
     def test_a_shipped_change_not_shown_to_be_a_gain_is_named(self):
         """The rule: it stays, and the page says so."""

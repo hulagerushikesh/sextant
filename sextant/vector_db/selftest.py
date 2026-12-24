@@ -119,15 +119,11 @@ def eligible(corpus: Corpus) -> dict[str, list[str]]:
     return by_document
 
 
-def sample(corpus: Corpus, size: int = DEFAULT_SIZE, seed: int | None = None) -> dict[str, Any]:
-    """Up to `size` passages, one per document in turn, so one long file
-    cannot fill the test. The seed is reported, so a sample can be repeated."""
-    if not 1 <= size <= MAX_SIZE:
-        raise ValueError(f"size must be between 1 and {MAX_SIZE}, got {size}")
-    if seed is None:
-        seed = random.SystemRandom().randrange(1, 1_000_000)
+def draw(by_document: Mapping[str, Sequence[str]], size: int, seed: int) -> list[str]:
+    """Up to `size` passage ids, one per document in turn, from what `eligible`
+    returned. No upper limit: `sample` holds a user's test to `MAX_SIZE`, and a
+    study that needs more passages draws them here, the same way."""
     rng = random.Random(seed)
-    by_document = eligible(corpus)
     pools = {doc: rng.sample(ids, len(ids)) for doc, ids in by_document.items()}
     order = sorted(pools)
     rng.shuffle(order)
@@ -139,9 +135,20 @@ def sample(corpus: Corpus, size: int = DEFAULT_SIZE, seed: int | None = None) ->
         for doc in order:
             if pools[doc] and len(chosen) < size:
                 chosen.append(pools[doc].pop())
+    return chosen
+
+
+def sample(corpus: Corpus, size: int = DEFAULT_SIZE, seed: int | None = None) -> dict[str, Any]:
+    """Up to `size` passages, one per document in turn, so one long file
+    cannot fill the test. The seed is reported, so a sample can be repeated."""
+    if not 1 <= size <= MAX_SIZE:
+        raise ValueError(f"size must be between 1 and {MAX_SIZE}, got {size}")
+    if seed is None:
+        seed = random.SystemRandom().randrange(1, 1_000_000)
+    by_document = eligible(corpus)
 
     passages = []
-    for chunk_id in chosen:
+    for chunk_id in draw(by_document, size, seed):
         text, meta = corpus[chunk_id]
         passages.append(
             {

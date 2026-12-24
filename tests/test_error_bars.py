@@ -7,6 +7,7 @@ import asyncio
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -160,6 +161,36 @@ class TestTheScorer:
         monkeypatch.setattr(public_sets, "fetch", lambda name, cache: tmp_path)
         with pytest.raises(SystemExit, match="no kept index"):
             error_bars.run("nfcorpus", "test", indexes=tmp_path / "none")
+
+
+class TestKeepingARunNoPastChoiceRestsOn:
+    def _scored(self, **modes):
+        return {"set": "arguana", "split": "test", "modes": modes}
+
+    def test_its_questions_and_scores_are_kept_in_one_order(self):
+        payload: dict[str, Any] = {"runs": {}}
+        dense, full = {"q2": 0.123456, "q1": 1.0}, {"q2": 0.0, "q1": 0.5}
+        error_bars.add(payload, self._scored(dense={"ndcg@10": dense}, rerank={"ndcg@10": full}))
+        assert error_bars.column(payload, "arguana", "test", "dense") == {"q2": 0.1235, "q1": 1.0}
+        assert error_bars.column(payload, "arguana", "test", "rerank") == full
+
+    def test_stages_that_answered_different_questions_are_refused(self):
+        scored = self._scored(dense={"ndcg@10": {"q1": 1.0}}, rerank={"ndcg@10": {"q2": 1.0}})
+        with pytest.raises(SystemExit, match="different questions"):
+            error_bars.add({"runs": {}}, scored)
+
+    def test_the_columns_past_choices_rest_on_are_never_replaced(self):
+        scored = {**self._scored(dense={"ndcg@10": {"q1": 1.0}}), "set": "fiqa"}
+        with pytest.raises(SystemExit, match="already there"):
+            error_bars.add({"runs": {"fiqa/test": {}}}, scored)
+
+    @pytest.mark.parametrize("name", ["arguana", "scidocs"])
+    def test_the_kept_scores_are_the_committed_run(self, name):
+        for mode in ("dense", "lexical", "rrf", "rerank"):
+            scores = error_bars.column(PAYLOAD, name, "test", mode)
+            assert len(scores) == public_sets.DRAWN[name]
+            want = _committed("public-sets.json", name, mode)
+            assert sum(scores.values()) / len(scores) == pytest.approx(want, abs=0.0002)
 
 
 class TestARunLeavesNothingBehind:

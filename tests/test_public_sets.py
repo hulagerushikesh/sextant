@@ -180,6 +180,46 @@ def _run(**ndcg: float) -> dict:
     }
 
 
+class TestASetWhoseQuestionsAreDocuments:
+    """ArguAna: each question is itself in the library, and is never its answer."""
+
+    ANSWERS = {"an argument": ["q1", "q1", "a"]}
+
+    def _grade(self, **kwargs) -> dict:
+        search = _FakeSearch()
+        search.ANSWERS = self.ANSWERS
+        return asyncio.run(
+            public_sets.grade_mode(
+                search, {"q1": "an argument"}, {"q1": {"a": 1.0}}, "dense", **kwargs
+            )
+        )
+
+    def test_the_question_itself_is_dropped_before_grading(self):
+        assert self._grade(drop_own=True)["ndcg@10"] == 1.0
+
+    def test_it_is_kept_everywhere_else(self):
+        # FiQA numbers questions and documents alike: the same id means nothing there.
+        assert self._grade()["ndcg@10"] == pytest.approx(1 / math.log2(3), abs=1e-4)
+        assert public_sets.OWN_DOCUMENT == {"arguana"}
+
+
+class TestTheDrawOfQuestions:
+    QRELS = {f"q{i}": {"a": 1.0} for i in range(1_000)}
+
+    def test_it_is_the_same_on_every_run_whatever_the_files_order(self):
+        backwards = dict(reversed(self.QRELS.items()))
+        got = public_sets.draw(self.QRELS, 500)
+        assert len(got) == 500 and list(got) == list(public_sets.draw(backwards, 500))
+        assert list(got) != list(public_sets.draw(self.QRELS, 500, seed=30))
+
+    def test_a_set_with_no_more_than_that_is_used_whole(self):
+        assert public_sets.draw(self.QRELS, 1_000) == self.QRELS
+
+    def test_only_the_two_sets_the_rule_names_are_drawn(self):
+        assert public_sets.DRAWN == {"arguana": 500, "scidocs": 500}
+        assert public_sets.DRAW_SEED == 29
+
+
 class TestTheCheckAgainstTheCommittedRun:
     def test_a_rerun_within_the_tolerance_reproduces(self):
         assert public_sets.compare(_run(dense=0.304), _run(dense=0.300)) == []
@@ -202,6 +242,12 @@ class TestTheCheckAgainstTheCommittedRun:
         practice = {**_run(dense=0.3), "split": "dev"}
         got = public_sets.compare(practice, {**_run(dense=0.3), "split": "test"})
         assert got == ["split is 'dev', the committed run used 'test'"]
+
+    def test_another_draw_of_questions_is_not_compared(self):
+        got = public_sets.compare(
+            {**_run(dense=0.3), "draw_seed": 30}, {**_run(dense=0.3), "draw_seed": 29}
+        )
+        assert got == ["the questions were drawn with another seed than the committed run's"]
 
     def test_a_committed_run_that_predates_the_passage_size_means_200(self):
         old = _run(dense=0.3)

@@ -30,6 +30,7 @@ import argparse
 import json
 import re
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
@@ -328,8 +329,15 @@ def _cost(root: Path) -> list[str]:
     ]
 
 
-SET_NAMES = {"fiqa": "FiQA", "nfcorpus": "NFCorpus", "scifact": "SciFact"}
-PUBLIC_SETS = ("nfcorpus", "scifact", "fiqa")  # smallest first
+SET_NAMES = {
+    "nfcorpus": "NFCorpus",
+    "scifact": "SciFact",
+    "fiqa": "FiQA",
+    "arguana": "ArguAna",
+    "scidocs": "SciDocs",
+}
+PUBLIC_SETS = tuple(SET_NAMES)  # in the order they were first scored
+HOW_MANY = "five"
 # The set a stranger is told to reproduce: the smallest download.
 REPRODUCE_SET = "nfcorpus"
 BASELINES = {
@@ -352,9 +360,13 @@ STEPS = (
 
 def _where(names: list[str]) -> str:
     if len(names) == len(PUBLIC_SETS):
-        return "all three sets"
-    labels = [SET_NAMES[name] for name in names]
-    return labels[0] if len(labels) == 1 else " and ".join(labels)
+        return f"all {HOW_MANY} sets"
+    return _listed(names)
+
+
+def _listed(names: Sequence[str]) -> str:
+    *first, last = [SET_NAMES[name] for name in names]
+    return f"{', '.join(first)} and {last}" if first else last
 
 
 def _public() -> tuple[dict[str, Any], dict[str, Any]]:
@@ -404,7 +416,7 @@ def _loss(subject: str, against: str, lost: list[tuple[str, float, float, bool]]
         + ("" if sure else f" ({TOO_CLOSE})")
         for name, ours, theirs, sure in lost
     )
-    everywhere = " on all three sets" if len(lost) == len(PUBLIC_SETS) else ""
+    everywhere = f" on all {HOW_MANY} sets" if len(lost) == len(PUBLIC_SETS) else ""
     return f"- **{subject} {against}**{everywhere}: {figures}."
 
 
@@ -448,7 +460,7 @@ def _ahead_of_bm25_ce() -> tuple[list[str], list[str]]:
 
 
 def _lead() -> str:
-    """"on all three sets, clearly on FiQA only", for the page and the README."""
+    """"on all of them, clearly on FiQA only", for the page and the README."""
     ahead, clear = _ahead_of_bm25_ce()
     if not ahead:
         return "on none of them"
@@ -457,6 +469,22 @@ def _lead() -> str:
     if not clear:
         return f"on {_where(ahead)}, though never by more than the error range"
     return f"on {_where(ahead)}, but by more than the error range only on {_where(clear)}"
+
+
+def _last_step_costs() -> str:
+    """The README's half of the bad news: where the shipped pipeline is surely
+    worse than the same pipeline without its last step."""
+    runs, _ = _public()
+    unsure = _unsure_steps()
+    mode, before, *_ = STEPS[-1]
+    worse = [
+        name
+        for name in PUBLIC_SETS
+        if (mode, name) not in unsure and _score(runs[name], mode) < _score(runs[name], before)
+    ]
+    if not worse:
+        return ""
+    return f" On {_listed(worse)} its last step, the re-reading, clearly makes the results worse."
 
 
 def _public_wins() -> str:
@@ -471,8 +499,8 @@ def _first_screen() -> list[str]:
     return [
         "## Where it loses to a plain baseline",
         "",
-        "On three public test sets (NFCorpus, SciFact and FiQA from BEIR, scored with",
-        "the field's standard measure, nDCG@10, beside published figures):",
+        f"On {HOW_MANY} public test sets ({_listed(PUBLIC_SETS)} from BEIR,",
+        "scored with the field's standard measure, nDCG@10, beside published figures):",
         "",
         *(losses or ["- Nowhere: every stage beats the plain baseline it is compared with."]),
         "",
@@ -494,6 +522,12 @@ def _reproduce_minutes(run: dict[str, Any]) -> int:
     return max(1, round((run["ingest_seconds"] + searching / 1000) / 60))
 
 
+def _asked(run: dict[str, Any]) -> str:
+    """"500 of 1,406" where only a fixed draw of the set's questions was asked."""
+    everyone = run.get("drawn_from")
+    return f"{run['questions']} of {everyone:,}" if everyone else str(run["questions"])
+
+
 def _public_tables() -> list[str]:
     runs, published = _public()
     lines = [
@@ -507,7 +541,7 @@ def _public_tables() -> list[str]:
             for mode, _ in MODES
         )
         lines.append(
-            f"| {SET_NAMES[name]} | {run['stored']['documents']:,} | {run['questions']} | {cells} |"
+            f"| {SET_NAMES[name]} | {run['stored']['documents']:,} | {_asked(run)} | {cells} |"
         )
     lines += [
         "",
@@ -541,12 +575,20 @@ def _public_section() -> list[str]:
         "other question by question, which can settle a difference smaller than these "
         "brackets.",
         "",
-        "Two things differ from the published runs: sextant's keyword search is its own "
-        "index, not the paper's Elasticsearch, and each stage hands on at most "
-        f"{run['candidates_per_stage']} passages. Plain BM25 and BM25 + re-reading are "
+        "Three things differ from the published runs: sextant's keyword search is its own "
+        "index, not the paper's Elasticsearch; each stage hands on at most "
+        f"{run['candidates_per_stage']} passages; and on "
+        f"{_listed([name for name in PUBLIC_SETS if 'drawn_from' in runs[name]])} a fixed "
+        "random draw of the questions is asked, where the published figures use them all. "
+        "Plain BM25 and BM25 + re-reading are "
         "from the BEIR paper (Table 2); the meaning model's figure is from the MTEB "
         "results. Method and sources: "
         "[`public-sets.md`](../learning/public-sets.md).",
+        "",
+        f"On {_listed([name for name in PUBLIC_SETS if name in public_sets.OWN_DOCUMENT])} "
+        "most questions are themselves documents in the library. A question's own document "
+        "is dropped before grading, as BEIR's scorer does today; the paper's figures may "
+        "have been scored with it kept, so a lead over them there says less.",
         "",
         "Reproduce one set:",
         "",
@@ -588,7 +630,7 @@ def _steps_said() -> str:
             for name in PUBLIC_SETS
             if (mode, name) not in unsure and _score(runs[name], mode) > _score(runs[name], before)
         ]
-        where = f"on {_where(sure)}" if sure else "on none of the three sets"
+        where = f"on {_where(sure)}" if sure else f"on none of the {HOW_MANY} sets"
         said.append(f"{subject.lower()} is a real gain over {name_of_before} {where}")
     return "The stages themselves, tested the same way: " + "; ".join(said) + "."
 
@@ -723,7 +765,7 @@ def _selftest() -> list[str]:
         "Your assistant can test the search on your own library: it writes a question "
         "for each of a sample of passages, and sextant counts how often search brings "
         "back the passage each question came from. Whether that count means anything "
-        "was checked on the three public sets, with a rule written before the run "
+        "was checked on three of the public sets, with a rule written before the run "
         "([the note](../learning/selftest-honesty.md)): across the 12 setups (four "
         "search modes on three sets), the self-test must rank them as the true score "
         f"does (rank correlation at least {honesty.RULE_CORRELATION}), score SciFact "
@@ -835,7 +877,7 @@ def render() -> str:
         f"{REGRESSION_TOLERANCE}; that check runs on every change to the project.",
         "",
         "What these numbers do **not** show: the first two tables' questions and",
-        "documents were written together, and the public sets are three particular",
+        f"documents were written together, and the public sets are {HOW_MANY} particular",
         "collections, so neither says how the search will do on someone else's library.",
         "",
     ]
@@ -859,13 +901,14 @@ def render_summary() -> str:
         f"the {_pct(best)} could be {_pct_range(round(sum(hits)), len(hits))}. Asked "
         f"{unanswerable} questions those documents cannot answer, it declines {blocked}.",
         "",
-        "On three public test sets (BEIR) the full search scores above the published "
+        f"On {HOW_MANY} public test sets (BEIR) the full search scores above the published "
         f"BM25 + re-reading baseline {_lead()}"
         + (
             "; where a stage loses to a plain baseline is the first thing on the results page."
             if public_losses()
             else ", and no stage loses to a plain baseline."
-        ),
+        )
+        + _last_step_costs(),
     ]
     return "\n".join(lines)
 

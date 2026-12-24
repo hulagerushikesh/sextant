@@ -8,17 +8,18 @@ How good the search is, how that is known, and what was tried and rejected.
 
 ## Where it loses to a plain baseline
 
-On three public test sets (NFCorpus, SciFact and FiQA from BEIR, scored with
-the field's standard measure, nDCG@10, beside published figures):
+On five public test sets (NFCorpus, SciFact, FiQA, ArguAna and SciDocs from BEIR,
+scored with the field's standard measure, nDCG@10, beside published figures):
 
-- **Its meaning search loses to the published score of the same meaning model**: NFCorpus 0.314 against 0.316 (too close to call).
-- **Its keyword search loses to plain BM25 (the BEIR paper's)**: NFCorpus 0.320 against 0.325 (too close to call); FiQA 0.232 against 0.236 (too close to call).
-- **Fusing keyword with meaning search lowers the score below meaning search alone**: FiQA 0.358 against 0.373 (too close to call).
-- **Re-reading the fused results lowers the score below the fused search**: SciFact 0.699 against 0.718 (too close to call).
+- **Its meaning search loses to the published score of the same meaning model**: NFCorpus 0.314 against 0.316 (too close to call); ArguAna 0.501 against 0.502 (too close to call); SciDocs 0.200 against 0.216 (too close to call).
+- **Its keyword search loses to plain BM25 (the BEIR paper's)**: NFCorpus 0.320 against 0.325 (too close to call); FiQA 0.232 against 0.236 (too close to call); SciDocs 0.140 against 0.158.
+- **The full search loses to the published score of the same meaning model**: ArguAna 0.488 against 0.502 (too close to call); SciDocs 0.171 against 0.216.
+- **Fusing keyword with meaning search lowers the score below meaning search alone**: FiQA 0.358 against 0.373 (too close to call); SciDocs 0.190 against 0.200 (too close to call).
+- **Re-reading the fused results lowers the score below the fused search**: SciFact 0.699 against 0.718 (too close to call); ArguAna 0.488 against 0.565; SciDocs 0.171 against 0.190.
 
 “Too close to call” means the difference is inside the error range: other questions of the same kind could reverse it.
 
-The full search, as shipped, scores above the paper's BM25 + re-reading baseline on all three sets, but by more than the error range only on FiQA. The tables are [below](#on-public-test-sets).
+The full search, as shipped, scores above the paper's BM25 + re-reading baseline on all five sets, but by more than the error range only on FiQA and ArguAna. The tables are [below](#on-public-test-sets).
 
 ## How good is it
 
@@ -51,6 +52,8 @@ Fixed documents and questions, judged by people who never saw this code. Scores 
 | NFCorpus | 3,633 | 323 | 0.314 (0.28–0.35) | 0.320 (0.29–0.35) | 0.347 (0.31–0.38) | 0.368 (0.33–0.40) |
 | SciFact | 5,183 | 300 | 0.675 (0.63–0.72) | 0.668 (0.62–0.71) | 0.718 (0.68–0.76) | 0.699 (0.66–0.74) |
 | FiQA | 57,600 | 648 | 0.373 (0.35–0.40) | 0.232 (0.21–0.26) | 0.358 (0.33–0.39) | 0.376 (0.35–0.40) |
+| ArguAna | 8,674 | 500 of 1,406 | 0.501 (0.47–0.53) | 0.525 (0.49–0.56) | 0.565 (0.53–0.60) | 0.488 (0.46–0.52) |
+| SciDocs | 25,657 | 500 of 1,000 | 0.200 (0.18–0.22) | 0.140 (0.12–0.16) | 0.190 (0.17–0.21) | 0.171 (0.15–0.19) |
 
 Published, same measure and split:
 
@@ -59,10 +62,14 @@ Published, same measure and split:
 | NFCorpus | 0.325 | 0.316 | 0.350 |
 | SciFact | 0.665 | 0.645 | 0.688 |
 | FiQA | 0.236 | 0.369 | 0.347 |
+| ArguAna | 0.315 | 0.502 | 0.311 |
+| SciDocs | 0.158 | 0.216 | 0.166 |
 
 The published runs give averages only, so they carry no range here, and a stage is compared with them through its own range. Our stages are compared with each other question by question, which can settle a difference smaller than these brackets.
 
-Two things differ from the published runs: sextant's keyword search is its own index, not the paper's Elasticsearch, and each stage hands on at most 30 passages. Plain BM25 and BM25 + re-reading are from the BEIR paper (Table 2); the meaning model's figure is from the MTEB results. Method and sources: [`public-sets.md`](../learning/public-sets.md).
+Three things differ from the published runs: sextant's keyword search is its own index, not the paper's Elasticsearch; each stage hands on at most 30 passages; and on ArguAna and SciDocs a fixed random draw of the questions is asked, where the published figures use them all. Plain BM25 and BM25 + re-reading are from the BEIR paper (Table 2); the meaning model's figure is from the MTEB results. Method and sources: [`public-sets.md`](../learning/public-sets.md).
+
+On ArguAna most questions are themselves documents in the library. A question's own document is dropped before grading, as BEIR's scorer does today; the paper's figures may have been scored with it kept, so a lead over them there says less.
 
 Reproduce one set:
 
@@ -94,13 +101,13 @@ Every choice about the search used to be settled by comparing two averages. Thes
 **Shipped, and not shown to be a gain:**
 
 - Matching words by their stem, measured on keyword search alone: SciFact and FiQA.
-- Matching words by their stem, measured on the full search: all three sets.
+- Matching words by their stem, measured on the full search: NFCorpus, SciFact and FiQA.
 
 Nothing is withdrawn or brought back because of this table: the questions that raise a doubt cannot also settle it. An idea that was not shipped and reads “cannot tell” may be tried once more, on questions not used before.
 
 Still to be re-checked: Smaller passages (150 tokens), full search, NFCorpus; A newer embedding model (bge-small), meaning search, FiQA.
 
-The stages themselves, tested the same way: fusing keyword with meaning search is a real gain over meaning search alone on NFCorpus and SciFact; re-reading the fused results is a real gain over the fused search on NFCorpus.
+The stages themselves, tested the same way: fusing keyword with meaning search is a real gain over meaning search alone on NFCorpus, SciFact and ArguAna; re-reading the fused results is a real gain over the fused search on NFCorpus.
 
 ## Knowing when not to answer
 
@@ -147,7 +154,7 @@ This is **not slow** by the rule set before measuring (slow would be the slowest
 
 ## How far your own library's self-test can be trusted
 
-Your assistant can test the search on your own library: it writes a question for each of a sample of passages, and sextant counts how often search brings back the passage each question came from. Whether that count means anything was checked on the three public sets, with a rule written before the run ([the note](../learning/selftest-honesty.md)): across the 12 setups (four search modes on three sets), the self-test must rank them as the true score does (rank correlation at least 0.6), score SciFact highest, and score keyword search lowest on FiQA, where it really is worst. Two models wrote 50 questions per set:
+Your assistant can test the search on your own library: it writes a question for each of a sample of passages, and sextant counts how often search brings back the passage each question came from. Whether that count means anything was checked on three of the public sets, with a rule written before the run ([the note](../learning/selftest-honesty.md)): across the 12 setups (four search modes on three sets), the self-test must rank them as the true score does (rank correlation at least 0.6), score SciFact highest, and score keyword search lowest on FiQA, where it really is worst. Two models wrote 50 questions per set:
 
 | Question writer | Rank correlation | SciFact highest | Keyword lowest on FiQA | Passes |
 | --- | --- | --- | --- | --- |
@@ -167,5 +174,5 @@ sextant-eval
 That rebuilds the index from the 21 committed documents and prints the first table above. It needs no key and spends nothing. `sextant-eval --check` compares the run against the committed figures and fails on any drop over 0.02; that check runs on every change to the project.
 
 What these numbers do **not** show: the first two tables' questions and
-documents were written together, and the public sets are three particular
+documents were written together, and the public sets are five particular
 collections, so neither says how the search will do on someone else's library.

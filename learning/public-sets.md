@@ -102,3 +102,38 @@ peak, passed. Keyword search came out identical (0.2993); the others moved:
 meaning 0.3116 → 0.3155, fused 0.3377 → 0.3389, full 0.3635 → 0.3632. So a
 rerun is not bit-for-bit, and NFCorpus meaning search's 0.004 shortfall
 against the published MiniLM figure is the size of that run-to-run drift.
+
+## Two more libraries: ArguAna and SciDocs (2026-12-24)
+
+Added for the January study, which needs libraries where the best setting
+differs. Same pipeline and measure; 500 of each set's questions, drawn with a
+fixed seed (`DRAWN`, `DRAW_SEED`) to keep a run inside an hour. nDCG@10:
+
+| set | documents | meaning | keyword | fused | full search |
+| --- | --- | --- | --- | --- | --- |
+| ArguAna | 8,674 | 0.501 | 0.525 | **0.565** | 0.488 |
+| SciDocs | 25,657 | **0.200** | 0.140 | 0.190 | 0.171 |
+
+- **The full search is not the best setting on either.** Re-reading lowers the
+  fused score by 0.077 on ArguAna (95% range 0.047 to 0.107) and by 0.020 on
+  SciDocs (0.011 to 0.029); question by question, neither is luck. On SciDocs
+  plain meaning search is best, ahead of the full search by 0.029 (0.017 to
+  0.042). Why was not tested. ArguAna's questions are whole arguments looking
+  for a counter-argument, and SciDocs' are paper titles looking for related
+  papers; the re-reader was trained on web questions looking for answers.
+- **The defaults stay.** These two sets were not chosen to judge the defaults,
+  and people's questions to a document library look more like the first three
+  sets. Whether a library's owner can find out which case theirs is, is what
+  the January study asks.
+- Meaning search is where its published figure says it should be on ArguAna
+  (0.501 against 0.502). On SciDocs it is 0.016 lower, inside the range.
+- **ArguAna's comparison with the paper is weak evidence.** Most of its
+  questions are documents in the library, and ours drops a question's own
+  document before grading, as BEIR's scorer does today. With it kept, keyword
+  search scores 0.382 instead of 0.525 on the same 500 questions, because that
+  document comes first for 92% of them. The paper's 0.315 may have been scored
+  that way; it does not settle which.
+
+Runs: ArguAna 306 s to index and about 18 minutes to score (its questions are
+long, 1.8 s each when re-read); SciDocs 1,214 s to index and about 10 minutes
+to score. Cost ₹0.

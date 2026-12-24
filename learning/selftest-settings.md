@@ -91,3 +91,29 @@ arguments.
 Five public libraries are not a sample of people's own files. The ranges cover
 which questions were drawn, not which libraries or writers. Where the "best"
 setting is best by luck, the loss is slightly overstated.
+
+---
+
+# Notes and results
+
+*Everything above was fixed on 2026-12-23. Everything below is dated.*
+
+## 2026-12-24, before any question was written
+
+Four things the rule did not say, settled before the first paid call.
+
+- **The second writer has a new name.** Google has retired `gemini-3.7-flash`
+  and answers requests for it with `gemini-3.8-flash`, at the same price. We ask
+  for `gemini-3.8-flash` by name, so the record says what really wrote the
+  questions, and we keep the model name each answer reports.
+- **ArguAna's questions are documents in its own library.** 1,298 of its 1,406
+  questions appear there word for word, and none is ever its own answer. BEIR's
+  scorer drops the question's own document before grading, and so does ours. The
+  other four sets have no such overlap, so nothing is dropped there. (55 FiQA
+  questions share a *number* with a document, by accident; their texts differ.)
+- **The questions are written at Gemini's half-price "flex" rate**: the same
+  models, answered when there is room. Every call is counted at full price
+  unless the service itself reports the cheaper rate, and no call starts if its
+  worst case could pass $0.80 (about ₹74).
+- **Claude's own 50 questions per library** come from the same 200 passages (the
+  first 50 drawn), so the three writers can be compared passage by passage.

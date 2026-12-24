@@ -91,8 +91,15 @@ could each of the losses above. The word stems of the last update improved
 keyword search, but changed the full search by less than 0.01 on every set. The
 [results page](RESULTS.md) has the ranges.*
 
-So the shipped pipeline holds up, and two of its stages are weaker than they
-should be. The results page says so in its first screen, and it is generated
+*Added 2026-12-24: two more public sets, ArguAna and SciDocs, 500 questions
+each. The full search is not the best choice on either: its last step,
+re-reading, clearly lowers the score, from 0.565 to 0.488 and from 0.190 to
+0.171. The questions there are whole arguments and paper titles, not things a
+person asks a document library, so the defaults stay; the
+[note](../learning/public-sets.md) has the detail.*
+
+So the shipped pipeline holds up on the first three sets, not on the two added
+later, and two of its stages are weaker than they should be. The results page says so in its first screen, and it is generated
 from the measurement files, so a re-run that changes a number changes the page.
 
 Speed, on a MacBook Air with 8 GB: at 85,362 passages a full search takes about

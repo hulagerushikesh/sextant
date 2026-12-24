@@ -7,6 +7,10 @@ keeps every question's score for both sides of each past decision, in
 
     python -m sextant.eval.error_bars --set nfcorpus --split test   # score one set
     python -m sextant.eval.error_bars                               # print the verdicts
+    python -m sextant.eval.error_bars --add scores.json             # keep a run's scores
+
+`--add` takes the file `public_sets --per-question` writes. A set that no past
+decision rests on is kept that way, for the ranges on the results page.
 
 Scoring needs the public sets' kept indexes (`public_sets --set X --store DIR`).
 It drives the real search code. The only things swapped are the keyword index,
@@ -356,6 +360,22 @@ def run(
     return {"questions": list(queries), "ndcg@10": columns}
 
 
+def add(payload: dict[str, Any], scored: dict[str, Any]) -> str:
+    """Keep the four stages' scores from `public_sets --per-question`."""
+    key = f"{scored['set']}/{scored['split']}"
+    if key in payload["runs"]:
+        raise SystemExit(f"{key} is already there, with the columns past decisions rest on")
+    stages = {mode: kept["ndcg@10"] for mode, kept in scored["modes"].items()}
+    questions = list(next(iter(stages.values())))
+    if any(list(values) != questions for values in stages.values()):
+        raise SystemExit(f"{key}: the stages answered different questions")
+    payload["runs"][key] = {
+        "questions": questions,
+        "ndcg@10": {s: [round(v, 4) for v in values.values()] for s, values in stages.items()},
+    }
+    return key
+
+
 def report(payload: dict[str, Any]) -> str:
     lines = [f"{'set':<9} {'before':>7} {'after':>7} {'change':>8}   95% range, p, corrected p"]
     last = None
@@ -383,7 +403,13 @@ def main() -> None:
     parser.add_argument("--split", default="test", help="test, or the set's practice split")
     parser.add_argument("--indexes", type=Path, default=INDEXES, help="where kept indexes are")
     parser.add_argument("--file", type=Path, default=COMMITTED, help="the scores file")
+    parser.add_argument("--add", type=Path, help="keep the scores a public_sets run wrote")
     args = parser.parse_args()
+    if args.add:
+        payload = load(args.file)
+        print("kept", add(payload, json.loads(args.add.read_text())))
+        args.file.write_text(compact(payload))
+        return
     if args.set:
         if args.split not in ("test", PRACTICE[args.set]):
             parser.error(f"{args.set} is scored on test or {PRACTICE[args.set]}")
