@@ -497,6 +497,56 @@ class TestTheReadingSheet:
         assert page.count("<article>") == 100 and page.count('type="radio"') == 300
 
 
+class TestClaudesOwnSet:
+    def _written(self, drawn, folder, change=lambda name, questions: questions):
+        study.hand_out(drawn, folder)
+        for name in study.SETS:
+            shown = json.loads((folder / name / "sample.json").read_text())["passages"]
+            questions = [{"passage_id": p["passage_id"], "question": "what?"} for p in shown]
+            (folder / name / "questions.json").write_text(json.dumps(change(name, questions)))
+
+    def test_only_the_tools_words_and_the_first_fifty_go_out(self, tmp_path):
+        drawn = _drawn(60, study.SETS)
+        study.hand_out(drawn, tmp_path)
+        shown = json.loads((tmp_path / "fiqa" / "sample.json").read_text())
+        assert shown["instructions"] == selftest.INSTRUCTIONS
+        assert set(shown) == {"instructions", "passages"}
+        assert [p["passage_id"] for p in shown["passages"]] == [f"fiqa{i}#0" for i in range(50)]
+
+    def test_they_come_back_in_the_order_drawn(self, tmp_path):
+        drawn = _drawn(60, study.SETS)
+        self._written(drawn, tmp_path, lambda name, questions: questions[::-1])
+        taken = study.take_in(drawn, tmp_path, "someone")
+        assert taken["writer"] == "someone"
+        ids = [q["passage_id"] for q in taken["sets"]["scidocs"]["questions"]]
+        assert ids == [f"scidocs{i}#0" for i in range(50)]
+
+    @pytest.mark.parametrize(
+        "change",
+        [
+            lambda name, q: q[1:],
+            lambda name, q: [*q[1:], q[1]],
+            lambda name, q: [*q, q[0]],
+            lambda name, q: [{**q[0], "question": " "}, *q[1:]],
+        ],
+    )
+    def test_a_missing_doubled_or_empty_one_is_refused(self, tmp_path, change):
+        drawn = _drawn(60, study.SETS)
+        self._written(drawn, tmp_path, change)
+        with pytest.raises(ValueError):
+            study.take_in(drawn, tmp_path, "someone")
+
+
+class TestTheOtherIndexes:
+    @pytest.mark.parametrize("left", ["nfcorpus", "nfcorpus.part"])
+    def test_one_already_there_or_cut_short_is_not_touched(self, tmp_path, left):
+        there = tmp_path / "beir-index-chunk_150" / left
+        there.mkdir(parents=True)
+        with pytest.raises(SystemExit):
+            study.index("nfcorpus", "chunk_150", tmp_path / "beir-index")
+        assert there.is_dir() and not list(there.iterdir())
+
+
 def test_a_save_cut_short_keeps_the_last_one(tmp_path, monkeypatch):
     out = tmp_path / "out.json"
     study._save(out, {"a": 1})

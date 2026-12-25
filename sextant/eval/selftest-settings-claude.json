@@ -1,0 +1,1037 @@
+{
+ "about": "Study 2, Claude's own questions: reported, not judged.",
+ "writer": "claude-opus-5-6",
+ "instructions": "For each passage below, write ONE question that the passage answers, the way someone who has not seen the passage would ask it. Use your own words: do not copy a phrase of eight or more words from the passage, and do not mention the document's title or file name. Then call kb_selftest_grade once with every question, each paired with its passage_id. Show the user the report it returns exactly as it is written -- it is a rough guide, and it already says so.",
+ "sets": {
+  "nfcorpus": {
+   "fingerprint": "d2b6c6aad5b786f2",
+   "copied": 0,
+   "questions": [
+    {
+     "passage_id": "MED-1636#1",
+     "question": "Does it matter for my cholesterol whether I drink filtered or unfiltered coffee?"
+    },
+    {
+     "passage_id": "MED-1060#1",
+     "question": "How does palmitate cause pancreatic beta cells to die through DP5 and PUMA?"
+    },
+    {
+     "passage_id": "MED-3197#0",
+     "question": "Has anyone tested whether lean beef can fit into a cholesterol-lowering diet that is very low in saturated fat?"
+    },
+    {
+     "passage_id": "MED-4812#0",
+     "question": "Which animals and foods can pass hepatitis E on to people?"
+    },
+    {
+     "passage_id": "MED-1867#1",
+     "question": "What happens to blood lipids after a month of drinking sour tea twice daily?"
+    },
+    {
+     "passage_id": "MED-1498#0",
+     "question": "Should doctors give lifestyle advice for preventing Alzheimer's even though no definitive long-term trial exists?"
+    },
+    {
+     "passage_id": "MED-2598#2",
+     "question": "How does the FLIP protein block cell death signalling from death receptors?"
+    },
+    {
+     "passage_id": "MED-3386#0",
+     "question": "What rare lung complication can follow radiation treatment for breast cancer, and is it treatable with steroids?"
+    },
+    {
+     "passage_id": "MED-1272#0",
+     "question": "Could algae blooms in a lake explain an unusually high number of ALS cases in a nearby town?"
+    },
+    {
+     "passage_id": "MED-4536#2",
+     "question": "Does feeding Triphala to mice shrink their tumors without harming healthy cells?"
+    },
+    {
+     "passage_id": "MED-3659#1",
+     "question": "Why did allergic skin reactions to lavender oil become more common in Japan in the late 1990s?"
+    },
+    {
+     "passage_id": "MED-5041#2",
+     "question": "Why might Kuna people living on the San Blas islands die less often from heart disease, cancer and diabetes than those on the mainland?"
+    },
+    {
+     "passage_id": "MED-2771#0",
+     "question": "Do men who drink a lot of milk have a higher chance of getting prostate cancer, according to cohort studies?"
+    },
+    {
+     "passage_id": "MED-2346#1",
+     "question": "How does the fish parasite Anisakis trigger allergic reactions in humans, and can it do so when dead?"
+    },
+    {
+     "passage_id": "MED-4447#2",
+     "question": "Which foods and drinks contain the most lignans, and are vegetables as good a source as grains?"
+    },
+    {
+     "passage_id": "MED-1478#0",
+     "question": "How did the diet and activity of Stone Age hunter-gatherers differ from ours today?"
+    },
+    {
+     "passage_id": "MED-2757#2",
+     "question": "Will taking a daily multivitamin help me live longer or avoid dying of cancer or heart disease?"
+    },
+    {
+     "passage_id": "MED-898#1",
+     "question": "If I am prone to low iron, when should I drink tea in relation to meals?"
+    },
+    {
+     "passage_id": "MED-1029#1",
+     "question": "Is it easier to have a bowel movement squatting than sitting on a toilet?"
+    },
+    {
+     "passage_id": "MED-3281#0",
+     "question": "Can cancer be treated by starving tumors of methionine?"
+    },
+    {
+     "passage_id": "MED-118#1",
+     "question": "Which foods eaten by breastfeeding mothers are linked to octylphenol and nonylphenol in their milk?"
+    },
+    {
+     "passage_id": "MED-4766#0",
+     "question": "Can catching a virus make you fat?"
+    },
+    {
+     "passage_id": "MED-907#2",
+     "question": "How much of the population's risk is attributable to smoking, abdominal fat, poor diet, inactivity, diabetes and alcohol?"
+    },
+    {
+     "passage_id": "MED-2580#2",
+     "question": "Does eating more dry beans lower the chance of advanced colorectal polyps coming back?"
+    },
+    {
+     "passage_id": "MED-1552#0",
+     "question": "By how much does cholesterol drop when saturated fat is swapped for complex carbohydrates under controlled feeding conditions?"
+    },
+    {
+     "passage_id": "MED-4511#1",
+     "question": "Can nutritional yeast, sublingual tablets or probiotics correct B12 deficiency in people on a long-term restricted diet, as judged by urinary MMA?"
+    },
+    {
+     "passage_id": "MED-4150#0",
+     "question": "Why might a newborn smell of maple syrup without actually having the metabolic disease?"
+    },
+    {
+     "passage_id": "MED-4835#2",
+     "question": "Does eating whole-grain oat breakfast cereal while on a weight loss plan lower LDL more than low-fiber foods do?"
+    },
+    {
+     "passage_id": "MED-4799#0",
+     "question": "How common is C. diff in meat sold at stores in Arizona?"
+    },
+    {
+     "passage_id": "MED-4309#2",
+     "question": "Which vegetables are richest in serotonin, tryptamine and tyramine?"
+    },
+    {
+     "passage_id": "MED-3956#1",
+     "question": "Does eating a lot of soy isoflavones delay puberty in girls, and could that affect later breast cancer risk?"
+    },
+    {
+     "passage_id": "MED-1951#1",
+     "question": "Do babies born just a few weeks early have cognitive problems later compared with full-term and very premature children?"
+    },
+    {
+     "passage_id": "MED-1007#0",
+     "question": "How was a national telephone survey used to find out how many Americans have IBS and how it affects their lives?"
+    },
+    {
+     "passage_id": "MED-5354#1",
+     "question": "Is there good evidence that flaxseed lignans protect against cancer, and why do human studies disagree?"
+    },
+    {
+     "passage_id": "MED-1517#0",
+     "question": "Are short walks every half hour better for blood sugar and insulin after eating than one 30-minute walk followed by sitting all day?"
+    },
+    {
+     "passage_id": "MED-2056#2",
+     "question": "What could be causing a child's rash around the anus that keeps coming back, and which signs point to a milk allergy?"
+    },
+    {
+     "passage_id": "MED-1716#1",
+     "question": "How do insulin and insulin-like growth factors acting on their receptors link type 2 diabetes and obesity to cancer?"
+    },
+    {
+     "passage_id": "MED-4604#0",
+     "question": "Which kind of food additive causes the most DNA damage in mouse organs?"
+    },
+    {
+     "passage_id": "MED-4787#1",
+     "question": "How many hours of exercise a week are linked to lower breast cancer risk after menopause, and does activity earlier in life count?"
+    },
+    {
+     "passage_id": "MED-5122#1",
+     "question": "How much of the carcinogenic PAHs in yerba mate leaves ends up in the drink?"
+    },
+    {
+     "passage_id": "MED-4920#1",
+     "question": "What are the odds of having celiac disease if a parent or sibling has it, compared with the general population?"
+    },
+    {
+     "passage_id": "MED-3487#0",
+     "question": "Can I trust the studies that diet pill companies cite to show their products are safe and work?"
+    },
+    {
+     "passage_id": "MED-1445#2",
+     "question": "Can older overweight women lose weight on a low-fat vegan diet without counting calories?"
+    },
+    {
+     "passage_id": "MED-1981#0",
+     "question": "What would happen to modern medicine if antibiotics stopped working, and why is worldwide political action needed?"
+    },
+    {
+     "passage_id": "MED-3026#2",
+     "question": "Is IQ a good measure of the harm that mercury exposure before birth does to a child's brain?"
+    },
+    {
+     "passage_id": "MED-3534#1",
+     "question": "Does cherry juice help with muscle soreness and loss of strength after a hard workout?"
+    },
+    {
+     "passage_id": "MED-3944#2",
+     "question": "Is a rise in blood antioxidant status over 12 weeks associated with less pain and better range of motion?"
+    },
+    {
+     "passage_id": "MED-1281#1",
+     "question": "What method has been used to find all the human proteins that bind calmodulin when calcium is present?"
+    },
+    {
+     "passage_id": "MED-4803#0",
+     "question": "How often is MRSA found in pork and beef from Louisiana grocery stores?"
+    },
+    {
+     "passage_id": "MED-980#0",
+     "question": "Can high-dose folic acid, B6 and B12 slow brain shrinkage in elderly people with mild memory problems?"
+    }
+   ]
+  },
+  "scifact": {
+   "fingerprint": "499123e41aa2a047",
+   "copied": 0,
+   "questions": [
+    {
+     "passage_id": "12100963#1",
+     "question": "Why do killer T cells that have recognised their antigen stay in infected tissue instead of leaving, and what happens to their CCR7 function?"
+    },
+    {
+     "passage_id": "19052713#1",
+     "question": "Does giving albumin to critically ill patients with burns, low blood volume or low serum albumin raise their chance of dying?"
+    },
+    {
+     "passage_id": "2048139#1",
+     "question": "Are veterans with hepatitis C and a past substance use disorder less likely to finish interferon treatment than those without one?"
+    },
+    {
+     "passage_id": "25041967#0",
+     "question": "How well do new centromeres built from X chromosome or chromosome 17 alpha satellite DNA work in artificial human chromosomes?"
+    },
+    {
+     "passage_id": "23959496#3",
+     "question": "Which accessory subunits boost PRC2's histone methylation activity in embryonic stem cells and influence reprogramming of somatic cells?"
+    },
+    {
+     "passage_id": "8724666#1",
+     "question": "How does loss of PKM2 compared with loss of LDHA affect normal blood stem cells, progenitors and the onset of leukemia?"
+    },
+    {
+     "passage_id": "20460020#1",
+     "question": "Which estrogen receptor in inflammatory cells pushes macrophages toward the alternative type that helps wounds heal on time?"
+    },
+    {
+     "passage_id": "11411060#1",
+     "question": "What happens to the bloodstream form of trypanosomes and their ability to dodge host antibodies when bromodomain proteins are blocked?"
+    },
+    {
+     "passage_id": "10765888#0",
+     "question": "Do T cells and microglia play a part in making new hippocampal neurons and in spatial memory in adult mice?"
+    },
+    {
+     "passage_id": "8318922#1",
+     "question": "In hypertensive people with chronic kidney disease, how is heart rate variability related to albumin in the urine and to eGFR?"
+    },
+    {
+     "passage_id": "10692948#4",
+     "question": "Is it safe for young children's brain development to counsel parents on a cholesterol-lowering diet during the first five years?"
+    },
+    {
+     "passage_id": "37296667#1",
+     "question": "What concentration of trehalose in the extender best protects pig sperm during freezing and thawing?"
+    },
+    {
+     "passage_id": "18374364#1",
+     "question": "How often do long-term hematopoietic stem cells divide, and what share of them is resting at any given moment?"
+    },
+    {
+     "passage_id": "10029970#1",
+     "question": "What does the CDD resource contain, and how do its curators use 3D structures to classify protein domain families?"
+    },
+    {
+     "passage_id": "2787558#2",
+     "question": "Can lifestyle habits and poor diet lower the chances of success with in vitro fertilisation?"
+    },
+    {
+     "passage_id": "33872649#0",
+     "question": "After the anthrax letter attacks, could spores that had settled in a Capitol Hill office become airborne again through normal office activity?"
+    },
+    {
+     "passage_id": "12258338#2",
+     "question": "How much did pharmacist involvement cut preventable adverse drug events caused by prescribing mistakes?"
+    },
+    {
+     "passage_id": "36721932#2",
+     "question": "What proportion of men and women in Germany have low back pain that is mainly neuropathic?"
+    },
+    {
+     "passage_id": "3113630#2",
+     "question": "How does PP2A cause HDAC4 to build up in the nucleus in ataxia telangiectasia, and does this contribute to neurodegeneration?"
+    },
+    {
+     "passage_id": "8708082#0",
+     "question": "Which lifestyle changes and drugs can stop or delay type 2 diabetes in people at high risk?"
+    },
+    {
+     "passage_id": "4886637#1",
+     "question": "Are women with type 2 diabetes more likely to get breast cancer, and does menopause status matter?"
+    },
+    {
+     "passage_id": "43483151#1",
+     "question": "Has QT dispersion on the ECG been studied as a predictor of cardiac death in people newly diagnosed with non-insulin dependent diabetes?"
+    },
+    {
+     "passage_id": "37297740#0",
+     "question": "How do platelet precursor cells end up with many copies of their chromosomes without dividing?"
+    },
+    {
+     "passage_id": "5035827#1",
+     "question": "What is inflammaging and why does it matter for illness and death in older people?"
+    },
+    {
+     "passage_id": "20372201#0",
+     "question": "What is the cancer stem cell theory and how might it guide treatment of tumours of the digestive tract?"
+    },
+    {
+     "passage_id": "10641162#1",
+     "question": "Which archaeal cell division proteins resemble the eukaryotic ESCRT-III machinery, and how does UV damage affect their expression?"
+    },
+    {
+     "passage_id": "19561411#2",
+     "question": "How do JP4 and junctate work together with STIM1 to control store-operated calcium entry in T cells?"
+    },
+    {
+     "passage_id": "8318286#0",
+     "question": "What has been learned about neural stem cells in the adult mammalian brain in the fifty years since adult neurogenesis was discovered?"
+    },
+    {
+     "passage_id": "7165938#2",
+     "question": "Could the clock gene Bmal1 serve as a prognostic marker in colorectal cancer, and how does it influence the cell cycle?"
+    },
+    {
+     "passage_id": "26297042#0",
+     "question": "What role do hydrogen peroxide and other reactive oxygen species play in how cells move and stick?"
+    },
+    {
+     "passage_id": "21260231#1",
+     "question": "Does watching nurses give out medicines change how many administration errors they make, and is this method reliable?"
+    },
+    {
+     "passage_id": "4460880#1",
+     "question": "How does p53 in cardiac fibroblasts affect the growth of new blood vessels after a heart attack?"
+    },
+    {
+     "passage_id": "19701340#2",
+     "question": "Why do some melanoma cell lines respond more strongly than others to the growth-slowing effect of melatonin?"
+    },
+    {
+     "passage_id": "3330111#0",
+     "question": "Beyond killing extracellular microbes, what do neutrophils do in regulating immunity and in disease?"
+    },
+    {
+     "passage_id": "20187433#0",
+     "question": "What do cancer patients and their clinicians say about the benefits and difficulties of having relatives involved in care?"
+    },
+    {
+     "passage_id": "17693849#3",
+     "question": "Does poor health literacy worsen quality of life and physical functioning in people with ischaemic heart disease?"
+    },
+    {
+     "passage_id": "15790930#0",
+     "question": "What sequence rules help in designing siRNAs that silence genes effectively in mammalian cells?"
+    },
+    {
+     "passage_id": "36288526#1",
+     "question": "Does hydroxyethyl starch cause more bleeding and repeat operations after surgery than albumin does?"
+    },
+    {
+     "passage_id": "22003328#0",
+     "question": "What is the biochemical function of CAS2 proteins in CRISPR systems, and what do they cut?"
+    },
+    {
+     "passage_id": "36904081#0",
+     "question": "How large is ribosomal protein L32 in baker's yeast, is it essential, and which mammalian protein does it resemble?"
+    },
+    {
+     "passage_id": "3444507#0",
+     "question": "What software can I use to interactively browse my own large sequencing and array data sets alongside clinical information?"
+    },
+    {
+     "passage_id": "8354687#2",
+     "question": "How are T cells specific for the eye protein IRBP eliminated in the thymus, and which antigen-presenting cells are needed?"
+    },
+    {
+     "passage_id": "6106004#0",
+     "question": "How can researchers tell apart and isolate mother and daughter budding yeast cells for lifespan studies?"
+    },
+    {
+     "passage_id": "1398021#0",
+     "question": "Can hiatal hernia run in families, and how is it inherited?"
+    },
+    {
+     "passage_id": "37641175#0",
+     "question": "What are the characteristics of the DNA that living cells release on their own?"
+    },
+    {
+     "passage_id": "6945285#0",
+     "question": "Does bezafibrate lower the risk of heart disease and stroke in men with peripheral artery disease of the legs?"
+    },
+    {
+     "passage_id": "16626264#0",
+     "question": "Where in the yeast genome is the histone variant Htz1 found, and what is needed to deposit it there?"
+    },
+    {
+     "passage_id": "29098525#0",
+     "question": "How does PriB from Salmonella differ from the E. coli version in binding single-stranded DNA, and which amino acid is responsible?"
+    },
+    {
+     "passage_id": "14376683#2",
+     "question": "What evidence suggests that CoYMV replicates by reverse transcription, and can its cloned genome infect Commelina plants?"
+    },
+    {
+     "passage_id": "20977638#3",
+     "question": "Does BSO pretreatment make hydroxyurea-induced birth defects and lipid peroxidation damage worse in embryos?"
+    }
+   ]
+  },
+  "fiqa": {
+   "fingerprint": "abc56f40fa7d6b24",
+   "copied": 0,
+   "questions": [
+    {
+     "passage_id": "430409#0",
+     "question": "How much math do I need for the different branches of finance if I want to study it at university level?"
+    },
+    {
+     "passage_id": "277857#0",
+     "question": "Does the US post office get any funding from Congress?"
+    },
+    {
+     "passage_id": "529509#0",
+     "question": "My 1099-R shows code 2 and my tax software is treating it wrongly. Which form am I missing?"
+    },
+    {
+     "passage_id": "426624#0",
+     "question": "Should I take a very low interest auto loan and invest my cash instead, or does depreciation make that a bad idea?"
+    },
+    {
+     "passage_id": "194584#0",
+     "question": "Is Gawker being hypocritical when it shames people for saving five dollars but is fine with it at big chains like Walmart?"
+    },
+    {
+     "passage_id": "583788#0",
+     "question": "If I never get laid off, is the money I pay towards jobless benefits just thrown away?"
+    },
+    {
+     "passage_id": "234852#0",
+     "question": "Is there a way to give a website a dummy card number so it can't bill me?"
+    },
+    {
+     "passage_id": "528077#1",
+     "question": "How much life insurance should we get on a stay-at-home parent who has no salary?"
+    },
+    {
+     "passage_id": "86532#0",
+     "question": "Could a refund sent to my debit card number end up in a stranger's account?"
+    },
+    {
+     "passage_id": "543856#0",
+     "question": "Can I cash out several small UK workplace pensions from old jobs, or should I combine them in a SIPP?"
+    },
+    {
+     "passage_id": "238215#0",
+     "question": "What happens to an employee's stock options when their company goes public, and can they sell right away?"
+    },
+    {
+     "passage_id": "389672#2",
+     "question": "How do I ask youtubot to remove a comment it posted on Reddit?"
+    },
+    {
+     "passage_id": "211094#0",
+     "question": "Why would an investor buy up firearm makers despite the risk of stricter gun laws in America?"
+    },
+    {
+     "passage_id": "69909#0",
+     "question": "Why should government put limits on liberty when people and companies behave selfishly?"
+    },
+    {
+     "passage_id": "10634#0",
+     "question": "What does Kiyosaki say about how cynicism and doubt stop people from getting rich?"
+    },
+    {
+     "passage_id": "540292#0",
+     "question": "As a non-US resident, can I sell shares at a profit and immediately rebuy them without breaking American wash sale rules?"
+    },
+    {
+     "passage_id": "97924#0",
+     "question": "Is average American spare income distorted by a handful of billionaires while ordinary households go deeper into debt?"
+    },
+    {
+     "passage_id": "181447#0",
+     "question": "Is Orbitz's complaint about Google entering online travel search just sour grapes?"
+    },
+    {
+     "passage_id": "191110#0",
+     "question": "What are people's bad experiences with buying online and collecting at a Lowe's store?"
+    },
+    {
+     "passage_id": "16543#1",
+     "question": "I'm a healthy 50-year-old. Is it better to get long-term care insurance today or hold off for a decade?"
+    },
+    {
+     "passage_id": "469835#1",
+     "question": "Why does periodically rebalancing a portfolio help if nobody can time the market?"
+    },
+    {
+     "passage_id": "563122#0",
+     "question": "Who sells VoIP mobile dialer packages with calling minutes to India, Pakistan and Bangladesh, and offers reseller accounts?"
+    },
+    {
+     "passage_id": "156297#0",
+     "question": "Could austerity in Greece, Spain and Italy lead to a Japan-style lost decade or the breakup of the EU?"
+    },
+    {
+     "passage_id": "377007#0",
+     "question": "Will I still get my dividend if my employer switches 401(k) providers?"
+    },
+    {
+     "passage_id": "402051#3",
+     "question": "What should I think about regarding taxes, rebalancing and an exit plan before putting money into mutual funds?"
+    },
+    {
+     "passage_id": "568111#0",
+     "question": "Did women entering the labour market cause wages to fall compared with the 1950s?"
+    },
+    {
+     "passage_id": "224231#3",
+     "question": "When I make small regular investments, how do I decide whether to wait and batch them to save on brokerage commissions?"
+    },
+    {
+     "passage_id": "68472#0",
+     "question": "Is it worth moving an auto loan from Wells Fargo to a credit union even at a slightly higher rate?"
+    },
+    {
+     "passage_id": "38159#0",
+     "question": "What are the practical problems with an annual wealth tax, and would a bigger estate tax work better?"
+    },
+    {
+     "passage_id": "348232#0",
+     "question": "Why did Atlantic City's casino boom collapse and what will the city turn into?"
+    },
+    {
+     "passage_id": "544256#0",
+     "question": "Why does my computer get sluggish after being used all the time for work and home tasks?"
+    },
+    {
+     "passage_id": "516797#0",
+     "question": "Is a high profit margin compared with rivals a reliable sign that a company is a good investment?"
+    },
+    {
+     "passage_id": "413966#0",
+     "question": "What is Harvard Business School teaching these days about capitalism's role in society, and do its professors back a tax on trading?"
+    },
+    {
+     "passage_id": "395800#0",
+     "question": "Which assets can parents hold that won't reduce their children's eligibility for university aid?"
+    },
+    {
+     "passage_id": "90066#0",
+     "question": "How can I protect a large sum of money for a relative who is bad at handling it?"
+    },
+    {
+     "passage_id": "337683#0",
+     "question": "How can I tell if a discounted item is really a bargain rather than just marked as on sale?"
+    },
+    {
+     "passage_id": "10584#0",
+     "question": "How are the inflation-adjusted S&P prices in Shiller's historical spreadsheet worked out?"
+    },
+    {
+     "passage_id": "359979#0",
+     "question": "Why is merit pay based on measured performance harder to apply fairly to teachers than to other workers?"
+    },
+    {
+     "passage_id": "257404#0",
+     "question": "What steps are involved in launching my own exchange-traded fund?"
+    },
+    {
+     "passage_id": "511159#0",
+     "question": "What do people mean when they say a stock has no memory of the price you paid for it?"
+    },
+    {
+     "passage_id": "372196#0",
+     "question": "If I set aside money each month for irregular bills, how much will typically be sitting in the account?"
+    },
+    {
+     "passage_id": "495898#1",
+     "question": "How did credit ratings let banks make nearly riskless money by turning mortgage securities into CDOs before the financial crisis?"
+    },
+    {
+     "passage_id": "10673#0",
+     "question": "Is it a bad deal to fund yourself by giving investors a share of your future income, and is the repayment capped?"
+    },
+    {
+     "passage_id": "487190#0",
+     "question": "How good is Doug Kass's track record as a market forecaster and short seller?"
+    },
+    {
+     "passage_id": "192726#0",
+     "question": "How should the owner of an LLC take money out of the company for personal purchases?"
+    },
+    {
+     "passage_id": "448578#0",
+     "question": "Is the information ratio or a Sharpe-type measure better for judging hedge fund performance?"
+    },
+    {
+     "passage_id": "362663#0",
+     "question": "Are Millennials really to blame for the decline of casual dining chains?"
+    },
+    {
+     "passage_id": "497436#0",
+     "question": "Is it unreasonable to refinance a loan just because the lender's customer service and payment handling are terrible?"
+    },
+    {
+     "passage_id": "394374#0",
+     "question": "Should people pick a college major only for the salary, or does learning have worth of its own?"
+    },
+    {
+     "passage_id": "328499#0",
+     "question": "Why would anyone buy a bond with a yield below zero?"
+    }
+   ]
+  },
+  "arguana": {
+   "fingerprint": "cc58066244c1df1e",
+   "copied": 0,
+   "questions": [
+    {
+     "passage_id": "validation-politics-tsihsspa-con02a#0",
+     "question": "Why do critics say that singling out ethnic minorities for airport screening instead of using full-body scanners would be unconstitutional and ineffective?"
+    },
+    {
+     "passage_id": "test-international-ghbunhf-con01b#0",
+     "question": "Has the UN actually prevented any wars, or were conflicts like Korea and Kuwait really fought for American and allied interests?"
+    },
+    {
+     "passage_id": "training-education-tfsdfkhwabvh-pro04a#1",
+     "question": "What did South Korea's president Lee Myung-bak say about how history textbooks should treat national pride?"
+    },
+    {
+     "passage_id": "training-international-alhrilphbp-pro01b#0",
+     "question": "Is putting perpetrators on trial always needed to stop abuses recurring, given what happened in Haiti following its 2004 coup?"
+    },
+    {
+     "passage_id": "training-religion-fmshbrdmhg-pro03b#0",
+     "question": "Are secularists hypocritical for wanting to silence religious leaders when most people in the world are believers?"
+    },
+    {
+     "passage_id": "test-economy-beplcpdffe-pro04a#0",
+     "question": "How do organised criminals such as the Mafia use internet betting sites to launder money?"
+    },
+    {
+     "passage_id": "training-law-hrilhwpwc-con04b#0",
+     "question": "Should we give up on international courts because so many of their prosecutions fail, or will success rates improve over time?"
+    },
+    {
+     "passage_id": "training-education-udfakhwst-con02a#0",
+     "question": "What alternatives to translating academic papers could Western institutions use to help scholars in developing countries?"
+    },
+    {
+     "passage_id": "validation-international-alhrhbushdmd-con01b#0",
+     "question": "What share of Sudanese government attacks in Darfur did rebels blame on the air force, and would a no-fly zone have helped?"
+    },
+    {
+     "passage_id": "training-international-glhrsimhw-pro02b#0",
+     "question": "How might sending all illegal immigrants home discourage trafficked women from asking for help and strengthen smuggling gangs?"
+    },
+    {
+     "passage_id": "training-law-hrilhwsyh-con04a#0",
+     "question": "Why might it be better to try Yanukovych in Ukraine with international assistance than at the International Criminal Court?"
+    },
+    {
+     "passage_id": "training-sport-ohwico-con03a#0",
+     "question": "If chess became an Olympic event, would that force the Games to consider poker and video games while established sports are left out?"
+    },
+    {
+     "passage_id": "test-international-apwhbaucmip-con01b#0",
+     "question": "What does research on primitive tribes suggest about whether warfare is innate to humans or a product of civilisation?"
+    },
+    {
+     "passage_id": "training-law-hrilhshsi-pro03b#0",
+     "question": "Could fear of prosecution have led Allied leaders to avoid firebombing German civilians or to accept Japan's conditional surrender?"
+    },
+    {
+     "passage_id": "validation-international-mewhwakapps-pro02a#0",
+     "question": "How did Kofi Annan's peace plan for Syria help Assad buy time and avoid Security Council sanctions?"
+    },
+    {
+     "passage_id": "training-law-hrilsgihbes-pro04b#0",
+     "question": "Would offering asylum to women from distant countries improve the EU's reputation, or should it put its own citizens first?"
+    },
+    {
+     "passage_id": "training-society-imhwgiidl-con01a#0",
+     "question": "What is the moral argument against letting undocumented immigrants in the US obtain driving licences?"
+    },
+    {
+     "passage_id": "test-politics-cpegiepgh-con01a#1",
+     "question": "What happened to British businesses and unemployment while the UK was in the ERM before leaving in 1992?"
+    },
+    {
+     "passage_id": "training-international-seighweo-pro01a#4",
+     "question": "How would governments pay to help domestic workers who lose their jobs to offshoring get back into employment?"
+    },
+    {
+     "passage_id": "training-international-elilmhwars-con02a#0",
+     "question": "What would happen to Jews, Roma, Bosniaks, Croats and Serbs left as minorities if Bosnia and Herzegovina broke up?"
+    },
+    {
+     "passage_id": "training-digital-freedoms-aihbied-pro02b#0",
+     "question": "Do online tools for promoting democracy make any difference in countries run by autocratic regimes?"
+    },
+    {
+     "passage_id": "test-culture-mmciahbans-pro03b#1",
+     "question": "Did the preference for paler skin in Asia and Egypt exist before European colonisation, and why?"
+    },
+    {
+     "passage_id": "training-sport-tshbirsbumlb-pro02b#0",
+     "question": "Does video replay in baseball replace the skill of umpires rather than just assist them?"
+    },
+    {
+     "passage_id": "training-economy-epehwacbr-con04b#0",
+     "question": "Can restricting collective bargaining for government employees be justified if it means fewer strikes and lower pay bills?"
+    },
+    {
+     "passage_id": "training-health-mchdhgwhwff-con03a#0",
+     "question": "What medical dangers does force-feeding pose to people with anorexia, and could it deter them from seeking treatment?"
+    },
+    {
+     "passage_id": "test-free-speech-debate-nshbcsbawc-pro03a#0",
+     "question": "Why were the employers' reasons for stopping Nadia Eweida and Chaplin from wearing a cross considered trivial compared with their faith?"
+    },
+    {
+     "passage_id": "training-free-speech-debate-sdmagghbrm-pro02a#2",
+     "question": "What did the parliamentary culture committee conclude about Rupert Murdoch's knowledge of phone hacking at his newspapers?"
+    },
+    {
+     "passage_id": "training-education-eghhwmvc-con01a#1",
+     "question": "Should parents be able to refuse vaccines for their children in the same way that adults can refuse medical treatment under NHS rules?"
+    },
+    {
+     "passage_id": "test-economy-epsihbdns-pro02a#1",
+     "question": "How could restricting the movement of rural people into cities help those cities develop and reduce crime?"
+    },
+    {
+     "passage_id": "training-free-speech-debate-ldigrrg-pro03a#0",
+     "question": "How does religious freedom relate to the theory that democracies do not go to war with one another?"
+    },
+    {
+     "passage_id": "validation-science-cpecshmpj-pro04b#0",
+     "question": "Why might giving children mobile phones for more independence be a poor substitute for adult supervision?"
+    },
+    {
+     "passage_id": "test-law-tahglcphsld-pro06a#0",
+     "question": "Is it inconsistent to ban drugs while alcohol, which a British study ranked as the most harmful, remains legal?"
+    },
+    {
+     "passage_id": "training-politics-gvhbtnd-pro02a#0",
+     "question": "What new powers would Erdoğan gain from a presidential system, and did Turkish voters support the change in 2013 polling?"
+    },
+    {
+     "passage_id": "test-politics-eppghwlrba-pro02a#0",
+     "question": "How do lawfully owned firearms end up causing tragedies such as Columbine, Hungerford and Dunblane?"
+    },
+    {
+     "passage_id": "training-free-speech-debate-radhbrr-con02a#1",
+     "question": "Why might a legal right of reply fail to put individuals on an equal footing with newspapers?"
+    },
+    {
+     "passage_id": "test-digital-freedoms-piidfiphwu-pro01a#0",
+     "question": "Why should governments step in against online piracy to help legitimate sellers of films and other content compete?"
+    },
+    {
+     "passage_id": "training-international-ehbsansaje-pro03b#0",
+     "question": "Which policy areas have Norway and Switzerland kept control over by staying outside the EU?"
+    },
+    {
+     "passage_id": "training-economy-bepeechbem-pro01b#0",
+     "question": "Why are employers reluctant to hire older workers, and why does their joblessness not show up in official figures?"
+    },
+    {
+     "passage_id": "training-international-ehbsansaje-pro01b#1",
+     "question": "What did Iceland's finance minister say about the advantages of a small economy with its own currency after the crash?"
+    },
+    {
+     "passage_id": "training-health-ssiahrgmhwc-pro01b#0",
+     "question": "How do religious beliefs in Africa about homosexuality being a sinful choice get used to argue against Western aid cuts?"
+    },
+    {
+     "passage_id": "training-politics-pggvhwass-pro03a#1",
+     "question": "How can superdelegates' votes at a party convention be bought with jobs or political favours?"
+    },
+    {
+     "passage_id": "training-free-speech-debate-fkhbtcptww-pro01a#0",
+     "question": "Does the First Amendment give science teachers in Tennessee the right to present alternatives to evolution?"
+    },
+    {
+     "passage_id": "training-law-cppsmhbhce-con01b#0",
+     "question": "Why is it hard to judge objectively whether a crime between members of different communities was driven by hatred?"
+    },
+    {
+     "passage_id": "training-free-speech-debate-fchbnhampi-con01a#0",
+     "question": "If revealing historical secrets cannot change what happened, who benefits from keeping them hidden?"
+    },
+    {
+     "passage_id": "training-law-cpshbsdcc-pro03b#1",
+     "question": "Does the Tunisian uprising that ousted Ben Ali show that poor people can bring about change without turning to crime?"
+    },
+    {
+     "passage_id": "training-law-tllgrhwds-pro04a#0",
+     "question": "What painful things do people in Europe and America consent to for the sake of beauty, and how is this tied to sexual attraction?"
+    },
+    {
+     "passage_id": "training-free-speech-debate-fkhbtcptww-con02a#1",
+     "question": "Why would Tennessee's law on teaching scientific controversies undermine objectivity in the classroom?"
+    },
+    {
+     "passage_id": "test-environment-ehwsnwu-pro02b#1",
+     "question": "Where is America's nuclear waste kept now that Yucca Mountain is on hold, and why is burying it unsuitable in some states?"
+    },
+    {
+     "passage_id": "training-international-gmetpssbru-pro03b#0",
+     "question": "Do the Palestinians need UN membership to be heard, given they have had more international attention than the Kurds or Aboriginal Australians?"
+    },
+    {
+     "passage_id": "training-society-gfhbhsbaa-pro01a#0",
+     "question": "Why should both partners in a gay couple be legally recognised as parents of a child they are already bringing up?"
+    }
+   ]
+  },
+  "scidocs": {
+   "fingerprint": "fa6e25e2c02226de",
+   "copied": 0,
+   "questions": [
+    {
+     "passage_id": "417997271d0c310e73c6454784244445253a15a0#1",
+     "question": "Does using OpenFlow to control the data plane of a mobile core network add much signaling overhead compared with standard LTE/EPC?"
+    },
+    {
+     "passage_id": "d5c3c8e425920979442048ffbe3a36162405f806#0",
+     "question": "How can control flow be recovered from hand-written machine code, where indirect jumps and context-dependency make analysis hard?"
+    },
+    {
+     "passage_id": "de0f84359078ec9ba79f4d0061fe73f6cac6591c#0",
+     "question": "Is there an LED driver that regulates four outputs with just one active switch by controlling only one of the currents?"
+    },
+    {
+     "passage_id": "e7317fd7bd4f31e70351ca801f41d0040558ad83#1",
+     "question": "Which hybrid artificial bee colony algorithm combines the strengths of the original, gbest-guided and improved variants?"
+    },
+    {
+     "passage_id": "3ebe2bd33cdbe2a2e0cd3d01b955f8dc96c9923e#0",
+     "question": "How could descriptive keywords be assigned automatically to smartphone applications, given that the big app stores don't offer them?"
+    },
+    {
+     "passage_id": "c42adbb77919328fad1fdbcc1ae7cdf12c118134#1",
+     "question": "How can high-resolution YouTube footage be turned into training data for recognizing human activities in very low-resolution video?"
+    },
+    {
+     "passage_id": "441836b27ce2d1ac795ab5b42dd203514a5f46c3#1",
+     "question": "Which fish genera are the closest relatives of Ischikauia, and what skeletal traits do they share?"
+    },
+    {
+     "passage_id": "a7f10c157d7f03d1a3c90c25257621449b227f3a#0",
+     "question": "Do users' self-reported perceptions of ease of use and usefulness agree with what is measured when they are tested on a mobile e-learning system?"
+    },
+    {
+     "passage_id": "edda91dd4a82f410523bad42990c37d9b5037954#0",
+     "question": "How well does sparse representation with feature vectors rather than raw pixels identify vessel types in satellite radar images, compared with SVM or K-NN?"
+    },
+    {
+     "passage_id": "80898c89f32975f33e42a680a4d675df63a8a3e5#1",
+     "question": "How much current does a 524 kHz MEMS tuning-fork oscillator draw, and how stable is its frequency across industrial temperatures?"
+    },
+    {
+     "passage_id": "d0e9b588bcff6971ecafbe2aedbb622a62619a8a#0",
+     "question": "How can a recommendation engine avoid only suggesting items similar to past purchases and offer pleasant surprises instead?"
+    },
+    {
+     "passage_id": "5d3707c2c4c98882d2b474a4a7fe3687f84d4ba6#0",
+     "question": "What is the least that is required for a conscious experience of being someone to arise?"
+    },
+    {
+     "passage_id": "0c4f7b6e4a59a28bbb9775219e54d9e2d067735c#0",
+     "question": "What is The Painting Fool and what are its creators trying to achieve with it?"
+    },
+    {
+     "passage_id": "21b25b025898bd1cabe60234434b49cf14016981#1",
+     "question": "Is simultaneous gradient descent training of GANs locally stable, and does the Wasserstein version behave differently?"
+    },
+    {
+     "passage_id": "538d9235d0af4d02f45d17c9663e98afdf8ae4f9#0",
+     "question": "What neural model for language understanding uses an evolving external memory with read, compose and write steps, and how much did it improve translation?"
+    },
+    {
+     "passage_id": "44c74ed28b87176a6846415625fc3d25e65bced1#0",
+     "question": "Where does uncertainty come from when combining data from many sources, and how can probabilistic mappings between schemas help?"
+    },
+    {
+     "passage_id": "1815f026176b471c424779808d972f3c687ea14e#0",
+     "question": "In language teaching, how should a 'task' be defined, and how do form-focused and meaning-focused tasks complement each other?"
+    },
+    {
+     "passage_id": "899b8bac810d3fc50e59425a3b6d7faf96470895#0",
+     "question": "What iterative methods can solve the systems of nonlinear equations that come from numerically solving integral equations?"
+    },
+    {
+     "passage_id": "8f393e8510787d55da62a9ee044e3168098962fa#1",
+     "question": "How have Hinton's capsule networks been adapted to classify hyperspectral remote sensing images with a simpler network?"
+    },
+    {
+     "passage_id": "2972719029a179e9cee3ac1a3f0d4fa519563d4d#0",
+     "question": "Are patterns useful in software engineering beyond design patterns, and how can they be organized into handbooks?"
+    },
+    {
+     "passage_id": "fc4ad06ced503fc4daef509fea79584176751d18#1",
+     "question": "How does Relevance Theory explain the meaning of referring expressions, if not by the objects they pick out?"
+    },
+    {
+     "passage_id": "3a2fa3be15a5173e2d6616ceb5eecfc581ed1651#1",
+     "question": "What image-processing procedure works best for automatically detecting sediment grains in photos from sites with different kinds of clasts?"
+    },
+    {
+     "passage_id": "16f63ebc5b393524b48932946cb1ba3b6ac5c702#0",
+     "question": "Does weighting important phrases and averaging parameters help a syntax-tree-based recursive network classify relations between words?"
+    },
+    {
+     "passage_id": "a83eeab54761807cd058576373b4a6b857a58564#0",
+     "question": "What evidence supports teachers handing over part of their work to AI tutoring systems in blended learning?"
+    },
+    {
+     "passage_id": "b8b32bd8a3571f4cb14aea0ea38037551d856d1b#1",
+     "question": "Can a car black box that fuses radar with camera images improve accident investigation, and which signal estimation method was most accurate?"
+    },
+    {
+     "passage_id": "b6c6fda47921d7b6bf76c8cb28c316d9ee0c2b64#0",
+     "question": "Which interface components should designers include when building educational apps for phones, and how were they identified?"
+    },
+    {
+     "passage_id": "4857ffdcbb4dd5b2b8da968f9fb2b0caefc7bde8#1",
+     "question": "How can a system decide which knowledge resources to query when the time allowed for answering is only known at query time?"
+    },
+    {
+     "passage_id": "6b6e54af4c4d96cb9f25f970380adb1d9cf5dac6#1",
+     "question": "What is a game with ordered signals, and what are players uncertain about in one?"
+    },
+    {
+     "passage_id": "b78f5c25520e7212d34219b0c59d39cf62aaf373#2",
+     "question": "What bandwidth and phase imbalance do substrate integrated waveguide baluns achieve with slotline versus aperture coupling excitation?"
+    },
+    {
+     "passage_id": "41a5aa76a0d6b2ff234546a5e9efba48b403ce19#0",
+     "question": "Which classifier is most accurate for telling different fruits apart from ordinary camera photos?"
+    },
+    {
+     "passage_id": "962f9eec6cce6253a2242fad2461746c9ccd2a0f#0",
+     "question": "How much insertion loss does a CPW-to-microstrip transition have between 10 and 40 GHz if no vias are used?"
+    },
+    {
+     "passage_id": "b94753895e9aa1d736428a985bce56021f2bd9ec#0",
+     "question": "Why do Wi-Fi standards need upgrading to cope with mobile traffic growth, and what do 802.11ac and 802.11ax each aim for?"
+    },
+    {
+     "passage_id": "d6e2b45820dfee9ac48926884d19a30ebf33820b#1",
+     "question": "Can datacenter switch failures be predicted from syslog messages using machine learning, and with what recall and false positive rate?"
+    },
+    {
+     "passage_id": "e75696dab756f0fc703649e7043727d16ff24d2e#0",
+     "question": "Which probability distribution generalizes both the beta exponential and generalized exponential, and how are its parameters estimated?"
+    },
+    {
+     "passage_id": "4102b0fd68fa13d851073df878e1e62498d59f53#0",
+     "question": "Is there an HSPICE model of short-channel carbon nanotube transistors that accounts for real-world effects such as phonon scattering?"
+    },
+    {
+     "passage_id": "bfbed02e4e4ee0d382c58c3d33a15355358119ee#0",
+     "question": "How can Kalman filtering be used to estimate the charge level and health of lead-acid batteries in real time, instead of coulomb counting?"
+    },
+    {
+     "passage_id": "5ab730d9060572c7b9f940be07ee26581bb4c73b#0",
+     "question": "How can promotions of products in other categories be used to forecast store sales of an individual item when there are far too many variables?"
+    },
+    {
+     "passage_id": "146bb2ea1fbdd86f81cd0dae7d3fd63decac9f5c#0",
+     "question": "What is a good tutorial-style book for students and practitioners who want to learn to apply genetic algorithms?"
+    },
+    {
+     "passage_id": "46739eed6aefecd4591beed0d45b783cc0052a94#0",
+     "question": "What does the frequency content of heart rate variability reveal about the nervous system and the renin-angiotensin system?"
+    },
+    {
+     "passage_id": "872331a88e2aa40b9a1b64c1a9c2ea6577c3fe44#1",
+     "question": "Does it matter for flip chip reliability whether wafers are probed before or after bumping, and do copper pads do better than aluminum?"
+    },
+    {
+     "passage_id": "cb0278e152f843fd96fffa5ea5ed916b8b13a5c1#0",
+     "question": "How can face recognition systems detect attackers wearing realistic 3D masks, using hypergraph neural networks?"
+    },
+    {
+     "passage_id": "6ff347f7c7324a4038639fc58b8deea9038ec053#0",
+     "question": "How hard is it to find the largest stable matching when preference lists can be incomplete and contain ties?"
+    },
+    {
+     "passage_id": "3ced8df3b0a63c845cabc7971a7464c4905ec8ab#0",
+     "question": "Can white LED lamps be used to transmit data while also lighting a room, and where did this idea start?"
+    },
+    {
+     "passage_id": "28a619d5a236aba4dba31c8b2756cbb7bdd4e2ee#0",
+     "question": "How could structural engineers use augmented reality with a head-mounted display to check a bridge's condition on site?"
+    },
+    {
+     "passage_id": "4bd1b846997a76f3733344499c88638cd934525a#1",
+     "question": "How much faster than batch processing is an extension of GPS for streaming graphs, when tested on Wikipedia data?"
+    },
+    {
+     "passage_id": "64d2b06a557c47a7e0651e141e9daf93b1fe9b6f#0",
+     "question": "How can optimal power flow be formulated for unbalanced three-phase distribution networks, and which variables are controlled?"
+    },
+    {
+     "passage_id": "e5a1d41e6212951cb6a831ed61a59d00b7ff6867#1",
+     "question": "Is there a large conversational question answering dataset over a knowledge graph that needs logical, comparative and quantitative reasoning?"
+    },
+    {
+     "passage_id": "c1db41b8f039dc35536a8d777ad6dc9282eb3252#1",
+     "question": "What treatments are available for painful finger ulcers caused by Raynaud's phenomenon in scleroderma patients?"
+    },
+    {
+     "passage_id": "20ff5fc3d1628db26a1d4936eaa7b0cdad8eeae8#0",
+     "question": "How do combined CNN and BLSTM models compare with MRF and MQDF for recognizing math symbols written by pen?"
+    },
+    {
+     "passage_id": "fd06af7e272e6a19b47b11eb814fff543605e7c3#0",
+     "question": "What makes it difficult to simulate automotive radar realistically when testing self-driving functions virtually?"
+    }
+   ]
+  }
+ }
+}

@@ -11,6 +11,9 @@ questions about each: a **full** one, as the self-test tool asks today, and a
     python -m sextant.eval.selftest_settings write    # paid: about ₹45, stops at ₹75
     python -m sextant.eval.selftest_settings check    # free: is every question there?
     python -m sextant.eval.selftest_settings sheet    # free: 100 of them, to read by hand
+    python -m sextant.eval.selftest_settings hand     # free: 50 passages a set for Claude
+    python -m sextant.eval.selftest_settings take     # free: check and keep what it wrote
+    python -m sextant.eval.selftest_settings index    # free, slow: one set, other settings
 
 `draw` needs the kept indexes (`public_sets --store`). `write` needs only the
 drawn passages and a key: it loads no model and opens no index. It saves after
@@ -32,6 +35,7 @@ import os
 import random
 import socket
 import sys
+import time
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from datetime import date
 from html import escape
@@ -83,6 +87,16 @@ INDEXES = Path.home() / ".cache" / "sextant" / "beir-index"
 OUT = public_sets.EVAL_DIR / "selftest-settings.json"
 SHEET = PASSAGES.with_name("reading-sheet.html")  # holds passages, so not in the repo
 READ_EACH = 10  # questions read by hand, per writer per set
+
+# Claude's own set: the first 50 drawn, which is also the most the tool hands out.
+CLAUDE_OUT = public_sets.EVAL_DIR / "selftest-settings-claude.json"
+HAND = PASSAGES.with_name("claude")  # one folder per set, passages in, questions out
+
+# The settings that need an index of their own. Today's is in INDEXES.
+VARIANTS = {
+    "chunk_150": {"CHUNK_TOKENS": "150"},
+    "bge_small": {"EMBEDDER": "BAAI/bge-small-en-v1.5"},
+}
 
 WRITER_NOTE = (
     "\n\nYou cannot call tools here. Instead of calling kb_selftest_grade, "
@@ -473,6 +487,80 @@ def reading(payload: Mapping[str, Any], drawn: Mapping[str, Any]) -> list[dict[s
     return chosen
 
 
+def hand_out(drawn: Mapping[str, Any], into: Path) -> None:
+    """What the tool would show an assistant, one folder per set. Nothing else
+    goes in, so whoever writes cannot see another writer's questions."""
+    for name in SETS:
+        folder = into / name
+        folder.mkdir(parents=True, exist_ok=True)
+        shown = [
+            {"passage_id": p["passage_id"], "text": p["text"]}
+            for p in drawn[name]["passages"][:BATCH]
+        ]
+        _save(folder / "sample.json", {"instructions": selftest.INSTRUCTIONS, "passages": shown})
+
+
+def take_in(drawn: Mapping[str, Any], source: Path, writer: str) -> dict[str, Any]:
+    """Claude's questions, one for each passage handed out or an error. Copied
+    ones are counted, not removed, as for the other writers."""
+    sets = {}
+    for name in SETS:
+        passages = drawn[name]["passages"][:BATCH]
+        written = json.loads((source / name / "questions.json").read_text())
+        questions = {str(q["passage_id"]): " ".join(str(q["question"]).split()) for q in written}
+        asked = [p["passage_id"] for p in passages]
+        if len(written) != len(asked) or set(questions) != set(asked):
+            raise ValueError(f"{name}: not exactly one question for each passage handed out")
+        if not all(questions.values()):
+            raise ValueError(f"{name}: an empty question")
+        sets[name] = {
+            "fingerprint": fingerprint(passages),
+            "copied": sum(selftest.copied(questions[p["passage_id"]], p["text"]) for p in passages),
+            "questions": [{"passage_id": i, "question": questions[i]} for i in asked],
+        }
+    return {
+        "about": "Study 2, Claude's own questions: reported, not judged.",
+        "writer": writer,
+        "instructions": selftest.INSTRUCTIONS,
+        "sets": sets,
+    }
+
+
+# --- the other indexes -------------------------------------------------------
+
+
+def index(name: str, variant: str, indexes: Path) -> dict[str, Any]:
+    """Index one set under one variant's settings and keep it. Built under
+    another name and moved when whole, so a run cut short is never mistaken for
+    an index. Nothing is graded here."""
+    final = indexes.with_name(f"{indexes.name}-{variant}") / name
+    if final.exists():
+        raise SystemExit(f"{final} is already there")
+    partial = final.with_name(name + ".part")
+    if partial.exists():
+        raise SystemExit(f"{partial} is left from a run cut short: delete it first")
+    partial.mkdir(parents=True)
+    settings.setenv("CHROMA_DIR", str(partial))
+    for key, value in VARIANTS[variant].items():
+        settings.setenv(key, value)
+    from sextant.vector_db.vector_search import KnowledgeBase
+
+    async def build() -> dict[str, Any]:
+        kb = KnowledgeBase()
+        started = time.time()
+        stored = await public_sets.ingest(kb, public_sets.DEFAULT_CACHE / name / "corpus.jsonl")
+        seconds = round(time.time() - started)
+        health = await kb.health_check()
+        if kb.collection.count() != stored["chunks"]:
+            raise RuntimeError(f"{kb.collection.count()} passages kept of {stored['chunks']}")
+        return {**stored, "seconds": seconds, "embedding_model": health.get("embedding_model")}
+
+    record = {"set": name, "variant": variant, **VARIANTS[variant], **asyncio.run(build())}
+    _save(partial / "record.json", record)
+    partial.rename(final)
+    return record
+
+
 SHEET_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Reading sheet</title>
 <style>
@@ -541,12 +629,19 @@ def _print(found: Mapping[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m sextant.eval.selftest_settings")
-    parser.add_argument("step", choices=("draw", "write", "check", "sheet"))
-    parser.add_argument("--set", nargs="+", default=list(SETS), choices=SETS, help="draw: which")
+    parser.add_argument(
+        "step", choices=("draw", "write", "check", "sheet", "hand", "take", "index")
+    )
+    parser.add_argument(
+        "--set", nargs="+", default=list(SETS), choices=SETS, help="draw, index: which"
+    )
     parser.add_argument("--indexes", type=Path, default=INDEXES, help="where kept indexes are")
     parser.add_argument("--passages", type=Path, default=PASSAGES)
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--sheet", type=Path, default=SHEET, help="sheet: where to write it")
+    parser.add_argument("--hand", type=Path, default=HAND, help="hand, take: the folder")
+    parser.add_argument("--writer", help="take: the model that wrote them")
+    parser.add_argument("--variant", choices=tuple(VARIANTS), default="chunk_150", help="index")
     parser.add_argument(
         "--full-price",
         action="store_true",
@@ -554,6 +649,13 @@ def main() -> None:
     )
     args = parser.parse_args()
     drawn = json.loads(args.passages.read_text()) if args.passages.is_file() else {}
+
+    if args.step == "index":
+        # One set a run: the settings are read once per process.
+        if len(args.set) != 1:
+            parser.error("index: name one --set")
+        print(json.dumps(index(args.set[0], args.variant, args.indexes)))
+        return
 
     if args.step == "draw":
         for name in args.set:
@@ -565,6 +667,18 @@ def main() -> None:
 
     if absent := [name for name in SETS if name not in drawn]:
         raise SystemExit(f"no passages for {', '.join(absent)}: run the draw step first")
+    if args.step == "hand":
+        hand_out(drawn, args.hand)
+        print(f"{BATCH} passages for each set in {args.hand}")
+        return
+    if args.step == "take":
+        if not args.writer:
+            parser.error("take: say who wrote them with --writer")
+        taken = take_in(drawn, args.hand, args.writer)
+        _save(CLAUDE_OUT, taken)
+        for name, one in taken["sets"].items():
+            print(f"{name}: {len(one['questions'])} questions, {one['copied']} copied")
+        return
     payload: dict[str, Any] = (
         json.loads(args.out.read_text())
         if args.out.is_file()

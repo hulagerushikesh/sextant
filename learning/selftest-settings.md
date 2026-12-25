@@ -158,3 +158,36 @@ copied. The limit is 10, so nothing is written again.
 Three more (39, 71 and 72) are answered only in part. Counting them too gives 7,
 still under the limit. The bad ones stay in the set: a real self-test would hold
 some as well, and removing only those we happened to read would be uneven.
+
+## 2026-12-25, Claude's own questions, and the smaller passages
+
+**Claude's 250 questions are written**
+([`selftest-settings-claude.json`](../sextant/eval/selftest-settings-claude.json)):
+50 per library, one for each of the first 50 passages drawn, by
+`claude-opus-5-6`. None is copied by the tool's own test, and none is the same as
+a Gemini question about the same passage.
+
+- **How.** One new helper per library read one file, holding the tool's
+  instructions and its 50 passages, and wrote one file back. Their records show
+  no other file opened.
+- **Not quite the rule's words.** The rule says a session that "sees only the
+  tool's instructions". The helpers also started with the owner's general
+  settings and a short list of project notes. Neither holds a Gemini question.
+- **They are longer:** a median of 17 or 18 words, against 12 to 15 for Gemini's.
+- **Not checked by count.** 30 were glanced at beside their passages, and none
+  was clearly unanswerable. That is weaker than the reading of Gemini's 100.
+
+**The five libraries are indexed again with 150-token passages.** Each holds
+exactly the same documents as today's index. Nothing has been searched or graded
+with them yet, so the check against committed figures is still to come.
+
+| Library | Documents | Passages today (200) | Passages at 150 |
+| --- | --- | --- | --- |
+| SciFact | 5,183 | 12,988 | 18,079 |
+| NFCorpus | 3,633 | 9,578 | 13,167 |
+| ArguAna | 8,674 | 13,660 | 18,035 |
+| SciDocs | 25,657 | 44,976 | 60,721 |
+| FiQA | 57,600 | 85,362 | 105,761 |
+| All | 100,747 | 166,564 | 215,763 |
+
+That is 30% more passages, 87 minutes of laptop work and ₹0.

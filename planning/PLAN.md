@@ -285,7 +285,7 @@ If a record needs more than its limit, the extra goes in the commit message.
 
 **Build goal:** complete (phases 0–15, milestones 16–22).
 **Plan:** **31 of 39 items (79%).**
-**Now, 24 December to 7 January:** [`january-plan.md`](january-plan.md), approved by the owner 2026-12-23: three studies and seven builds before the January posts. Days 1 to 3 of 14 are done; day 4 has begun (100 questions read, 4 bad, limit 10). It is counted there, not in the 39.
+**Now, 24 December to 7 January:** [`january-plan.md`](january-plan.md), approved by the owner 2026-12-23: three studies and seven builds before the January posts. Days 1 to 4 of 14 are done; next is day 5 (Study 3's cases and the weekly install test). It is counted there, not in the 39.
 **Current item:** none of the agent's open: milestone 30's item 5 (secrets hidden from the assistant, owner's request 2026-11-26) is done and published as v0.12.9 on GitHub, PyPI and the MCP Registry (owner, 2026-11-26); its other four are released in v0.12.7; 0.12.8 (an old failure is tried again after an update) is on GitHub, PyPI and the registry, milestone 31 item 1's write-up is published (2026-12-15, owner's yes), and item 2's shot list is ready (2026-11-24). Milestone 26 (three outside people) is the owner's. Milestone 29 works in Claude Desktop (2026-11-17); its rule is the owner's call.
 
 | Milestone | Items | Done | State |

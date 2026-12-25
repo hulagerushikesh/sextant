@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-25 — January day 4, done: Claude's 250 questions; smaller passages indexed (₹0)
+
+- Claude wrote 50 questions for each of the five libraries, in fresh sessions that never saw Gemini's ([`selftest-settings.md`](../learning/selftest-settings.md)). None copied. They are reported beside the study, not judged by it.
+- All five libraries are indexed again with 150-token passages: the same 100,747 documents, 30% more passages, 87 minutes.
+- Search is unchanged.
+- Does not prove: anything about quality. Nothing has been graded with either yet.
+
 ## 2026-12-25 — January day 4, begun: 100 questions read, 4 bad (₹0)
 
 - The limit was 10, so the 2,000 pairs stand and nothing is written again ([`selftest-settings.md`](../learning/selftest-settings.md)). Counting three doubtful ones too gives 7.

@@ -2,8 +2,8 @@
 
 **Status: APPROVED by the owner 2026-12-23, with the spend, downloads and laptop load in section 7.**
 Fourteen working days at 5 hours, 1 January off, 8–10 January spare, posts on 11–15 January.
-**Done: days 1 to 3 of 14** (23 to 25 December). Day 4 has begun: Claude read the 100
-questions at the owner's request (4 bad, limit 10). Next, Claude's own set, in a fresh session. The rules in the study notes
+**Done: days 1 to 4 of 14** (23 to 25 December). On day 4 Claude read the 100 questions at
+the owner's request (4 bad, limit 10). Next, day 5. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 
