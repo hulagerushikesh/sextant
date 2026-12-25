@@ -136,3 +136,25 @@ a full and a short question
 - **One such fault is already known.** In a glance at 30 pairs, one asked about
   beef where the passage is about pork. That glance is not the reading by hand,
   and nothing was changed or removed because of it.
+
+## 2026-12-25, the 100 are read: 4 bad, so the questions stand
+
+**Read by Claude, not by a person.** The rule says "by hand", and the plan gave
+this to the owner, who asked Claude to do it because the subjects are
+unfamiliar. So this check is weaker than the one planned: a language model
+judged questions written by language models. The writers' names were hidden until
+the marks were fixed, but the reader had already seen 30 pairs with names shown.
+
+Four of 100 are bad, all because the passage does not answer them; none is
+copied. The limit is 10, so nothing is written again.
+
+| No. | Written about | What is wrong |
+| --- | --- | --- |
+| 31 | nfcorpus `MED-1517#0`, `gemini-3.8-flash` | asks how insulin changed; the passage only says that it differed |
+| 37 | fiqa `253810#0`, `gemini-3.1-flash-lite` | asks why small investors should worry; the passage says they need not |
+| 73 | fiqa `301533#0`, `gemini-3.1-flash-lite` | the passage asks the same thing and never answers |
+| 95 | scidocs `cb1c010223ad1b91d0795b8b4127691ade706a3f#0`, `gemini-3.1-flash-lite` | asks how partnerships matter; the passage only says a hypothesis was formed |
+
+Three more (39, 71 and 72) are answered only in part. Counting them too gives 7,
+still under the limit. The bad ones stay in the set: a real self-test would hold
+some as well, and removing only those we happened to read would be uneven.

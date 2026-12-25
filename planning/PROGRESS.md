@@ -5,12 +5,18 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-25 — January day 4, begun: 100 questions read, 4 bad (₹0)
+
+- The limit was 10, so the 2,000 pairs stand and nothing is written again ([`selftest-settings.md`](../learning/selftest-settings.md)). Counting three doubtful ones too gives 7.
+- Changed from the plan: Claude read them, not the owner, who asked for this because the subjects are unfamiliar.
+- Does not prove: that a person who knows these subjects would agree.
+
 ## 2026-12-25 — January day 3, second half: the 2,000 question pairs are written (about ₹30)
 
 - Two Gemini models wrote a full and a short question about each of 1,000 passages ([`selftest-settings.md`](../learning/selftest-settings.md)): 43 calls, all at the half-price rate, ₹30 by our count of the ₹45 approved.
 - The run stopped once when the prepaid balance ran out; the second run wrote only the missing 153 and changed none of the others.
 - A free step lays out the 100 questions to read by hand, without saying which model wrote which.
-- Does not prove: that the questions are good. One wrong one is already known; more than 10 bad in the 100 means all are written again.
+- Does not prove: that the questions are good. One wrong one was already known; the reading is above.
 
 ## 2026-12-24 — January day 3, first half: two more public libraries; the question writer is ready (₹0)
 
