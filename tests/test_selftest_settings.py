@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import threading
+from collections import Counter
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace
 from typing import Any
@@ -464,6 +465,36 @@ class TestTheReport:
 
     def test_nothing_written_yet_is_all_missing(self):
         assert study.report({"sets": {}}, _drawn(2, study.SETS))["missing"] == 2 * 2 * 5
+
+
+class TestTheReadingSheet:
+    def _chosen(self, payload=None):
+        drawn = _drawn(12, study.SETS)
+        return study.reading(payload or _write(_Models(), drawn), drawn)
+
+    def test_ten_per_writer_per_set_and_the_same_ones_every_time(self):
+        drawn = _drawn(12, study.SETS)
+        payload = _write(_Models(), drawn)
+        chosen = study.reading(payload, drawn)
+        counts = Counter((c["set"], c["writer"]) for c in chosen)
+        assert counts == {(s, w): 10 for s in study.SETS for w in study.WRITERS}
+        assert len({(c["writer"], c["passage_id"]) for c in chosen}) == 100
+        for one in payload["sets"].values():  # the order they were saved in is luck
+            for pairs in one["writers"].values():
+                pairs.reverse()
+        assert study.reading(payload, drawn) == chosen
+
+    def test_each_question_sits_beside_its_own_passage(self):
+        for one in self._chosen():
+            assert one["text"] == f"text {one['passage_id'].split('#')[0][len(one['set']) :]}"
+
+    def test_the_page_hides_the_writer_and_treats_passages_as_text(self):
+        chosen = self._chosen()
+        chosen[0]["text"] = "<script>bad()</script> @TOTAL@"
+        page = study.sheet(chosen)
+        assert not any(w in page for w in study.WRITERS)
+        assert "<script>bad" not in page and "&lt;script&gt;bad()&lt;/script&gt; @TOTAL@" in page
+        assert page.count("<article>") == 100 and page.count('type="radio"') == 300
 
 
 def test_a_save_cut_short_keeps_the_last_one(tmp_path, monkeypatch):

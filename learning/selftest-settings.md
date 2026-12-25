@@ -117,3 +117,22 @@ Four things the rule did not say, settled before the first paid call.
   worst case could pass $0.80 (about ₹74).
 - **Claude's own 50 questions per library** come from the same 200 passages (the
   first 50 drawn), so the three writers can be compared passage by passage.
+
+## 2026-12-25, the questions are written
+
+All 2,000 pairs are there: 200 passages, five libraries, two writers, each with
+a full and a short question
+([`selftest-settings.json`](../sextant/eval/selftest-settings.json)).
+
+- **Cost: $0.32, about ₹30**, by our own count, against the ₹45 approved. All 43
+  calls were billed at the half-price rate. The run stopped once at 1,847 pairs
+  when the prepaid balance ran out, and a second run wrote only the missing 153.
+- **No short question is over eight words. Nine full ones of 2,000 are "copied"**
+  by the tool's own test, all but one by `gemini-3.8-flash`. They stay in: the
+  rule judges the writing on the 100 read by hand.
+- **The 100 to read are drawn** (seed 29, ten per writer per library) by the
+  `sheet` step, which hides who wrote what. The full question is judged, as it is
+  the main test. "Unanswerable" includes a question that gets its passage wrong.
+- **One such fault is already known.** In a glance at 30 pairs, one asked about
+  beef where the passage is about pork. That glance is not the reading by hand,
+  and nothing was changed or removed because of it.

@@ -10,6 +10,7 @@ questions about each: a **full** one, as the self-test tool asks today, and a
     python -m sextant.eval.selftest_settings draw     # free: passages to a file
     python -m sextant.eval.selftest_settings write    # paid: about ₹45, stops at ₹75
     python -m sextant.eval.selftest_settings check    # free: is every question there?
+    python -m sextant.eval.selftest_settings sheet    # free: 100 of them, to read by hand
 
 `draw` needs the kept indexes (`public_sets --store`). `write` needs only the
 drawn passages and a key: it loads no model and opens no index. It saves after
@@ -28,10 +29,12 @@ import gc
 import hashlib
 import json
 import os
+import random
 import socket
 import sys
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from datetime import date
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +81,8 @@ WAITS = (10, 20, 40, 80, 160)  # seconds, when the service has no room
 PASSAGES = Path.home() / ".cache" / "sextant" / "selftest-settings" / "passages.json"
 INDEXES = Path.home() / ".cache" / "sextant" / "beir-index"
 OUT = public_sets.EVAL_DIR / "selftest-settings.json"
+SHEET = PASSAGES.with_name("reading-sheet.html")  # holds passages, so not in the repo
+READ_EACH = 10  # questions read by hand, per writer per set
 
 WRITER_NOTE = (
     "\n\nYou cannot call tools here. Instead of calling kb_selftest_grade, "
@@ -452,6 +457,75 @@ def report(payload: Mapping[str, Any], drawn: Mapping[str, Mapping[str, Any]]) -
     }
 
 
+def reading(payload: Mapping[str, Any], drawn: Mapping[str, Any]) -> list[dict[str, str]]:
+    """The questions read by hand: ten per writer per set, in a mixed order."""
+    pick = random.Random(SEED)
+    chosen = []
+    for name in SETS:
+        texts = {p["passage_id"]: p["text"] for p in drawn[name]["passages"]}
+        for model in WRITERS:
+            pairs = sorted(payload["sets"][name]["writers"][model], key=lambda q: q["passage_id"])
+            for pair in pick.sample(pairs, READ_EACH):
+                chosen.append(
+                    {"set": name, "writer": model, "text": texts[pair["passage_id"]], **pair}
+                )
+    pick.shuffle(chosen)
+    return chosen
+
+
+SHEET_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Reading sheet</title>
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.55 system-ui,sans-serif;max-width:44rem;margin:auto;padding:1.5rem 1rem 6rem}
+article{border-top:1px solid #8886;padding:1.5rem 0}
+h2{font-size:1.15rem;line-height:1.4;margin:0 0 .75rem}
+blockquote{margin:0 0 1rem;padding:.8rem 1rem;background:#8881;border-radius:6px;
+white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:inline-block;padding:.4rem 1rem .4rem 0;cursor:pointer}
+footer{position:fixed;inset:auto 0 0;padding:.8rem 1rem;background:Canvas;
+border-top:1px solid #8886;text-align:center}
+button{font:inherit;padding:.3rem .8rem;margin-left:1rem}
+</style></head><body>
+<h1>Can the passage answer the question?</h1>
+<p>Read the question, then the passage. Mark <b>Good</b> if the passage answers it,
+<b>Not answered</b> if it does not or the question gets it wrong, and <b>Copied</b> if the
+question mostly repeats the passage's own words. Your marks are kept in this browser.
+Which model wrote which question is left out on purpose.</p>
+@ITEMS@
+<footer><span id="count"></span><button id="copy">Copy my marks</button></footer>
+<script>
+const key="sextant-reading-@PRINT@",box=document.querySelectorAll("input");
+let marks={};try{marks=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const show=()=>{const v=Object.values(marks);document.getElementById("count").textContent=
+v.length+" of @TOTAL@ read, "+v.filter(m=>m!=="good").length+" not good"};
+box.forEach(b=>{b.checked=marks[b.name]===b.value;b.onchange=()=>{marks[b.name]=b.value;
+try{localStorage.setItem(key,JSON.stringify(marks))}catch{}show()}});show();
+document.getElementById("copy").onclick=async e=>{const t="@PRINT@ "+JSON.stringify(marks);
+try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}
+catch{prompt("Copy this:",t)}};
+</script></body></html>
+"""
+
+
+def sheet(chosen: Sequence[Mapping[str, str]]) -> str:
+    """A page to mark them on. It does not say who wrote what."""
+    items = []
+    for number, one in enumerate(chosen, 1):
+        marks = "".join(
+            f'<label><input type="radio" name="{number}" value="{value}"> {label}</label>'
+            for value, label in (("good", "Good"), ("no", "Not answered"), ("copied", "Copied"))
+        )
+        items.append(
+            f"<article><h2>{number}. {escape(one['question'])}</h2>"
+            f"<blockquote>{escape(one['text'])}</blockquote>{marks}</article>"
+        )
+    told = "\n".join(f"{one['passage_id']} {one['question']}" for one in chosen)
+    page = SHEET_PAGE.replace("@PRINT@", hashlib.sha256(told.encode()).hexdigest()[:12])
+    # Last, so that nothing inside a passage is taken for a blank to fill.
+    return page.replace("@TOTAL@", str(len(chosen))).replace("@ITEMS@", "\n".join(items))
+
+
 def _print(found: Mapping[str, Any]) -> None:
     print(f"{'set':<9} {'writer':<22} {'pairs':>5} {'copied':>6} {'full':>5} {'short':>5}  words")
     for r in found["rows"]:
@@ -467,11 +541,12 @@ def _print(found: Mapping[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m sextant.eval.selftest_settings")
-    parser.add_argument("step", choices=("draw", "write", "check"))
+    parser.add_argument("step", choices=("draw", "write", "check", "sheet"))
     parser.add_argument("--set", nargs="+", default=list(SETS), choices=SETS, help="draw: which")
     parser.add_argument("--indexes", type=Path, default=INDEXES, help="where kept indexes are")
     parser.add_argument("--passages", type=Path, default=PASSAGES)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--sheet", type=Path, default=SHEET, help="sheet: where to write it")
     parser.add_argument(
         "--full-price",
         action="store_true",
@@ -500,10 +575,15 @@ def main() -> None:
             "instructions": selftest.INSTRUCTIONS + WRITER_NOTE,
         }
     )
-    if args.step == "check":
+    if args.step in ("check", "sheet"):
         found = report({"sets": {}, **payload}, drawn)
-        _print(found)
-        raise SystemExit(1 if found["missing"] else 0)
+        if args.step == "check" or found["missing"]:
+            _print(found)
+            raise SystemExit(1 if found["missing"] else 0)
+        chosen = reading(payload, drawn)
+        args.sheet.write_text(sheet(chosen), encoding="utf-8")
+        print(f"{len(chosen)} questions to read: {args.sheet}")
+        return
 
     if date.today() > PRICES_UNTIL:
         raise SystemExit(f"the prices here ended on {PRICES_UNTIL}; read the price page first")
