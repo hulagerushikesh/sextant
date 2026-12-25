@@ -1,0 +1,119 @@
+name: weekly
+
+# Does what is published still install today?
+#
+# `install` tests the code in this repository when it changes. This one tests
+# what a new user gets when nothing here has changed: the released installer,
+# the package on PyPI, and today's newest version of everything it needs. On
+# 2026-12-15 a new `tokenizers` broke fresh installs and nobody saw it for six
+# days.
+#
+# GitHub emails whoever last edited the schedule when a run fails. It also
+# switches a schedule off after 60 days without a commit, with an email.
+# Every computer job may fail without failing the run; `verdict` decides,
+# because a Mac GitHub could not supply is not a broken install.
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"  # Mondays 05:23 UTC, 10:53 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  # The README's one line, exactly as a person runs it.
+  one-line:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, windows-2025, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      # For the test documents and the check only; sextant comes from PyPI.
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Get the check ready, and make Codex and Cursor look installed
+        run: |
+          python -m pip install --quiet mcp
+          mkdir -p ~/.codex ~/.cursor
+
+      - name: Install (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: curl -LsSf https://github.com/hulagerushikesh/sextant/releases/latest/download/install.sh | sh -s -- --yes --folder "$GITHUB_WORKSPACE/sextant/eval/corpus"
+
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/hulagerushikesh/sextant/releases/latest/download/install.ps1 -OutFile "$env:RUNNER_TEMP\install.ps1"
+          & "$env:RUNNER_TEMP\install.ps1" --yes --folder "$env:GITHUB_WORKSPACE\sextant\eval\corpus"
+
+      - name: Start what Codex was given, and search
+        run: |
+          SEXTANT_COMMAND="$(python .github/installed_command.py)"
+          export SEXTANT_COMMAND
+          python .github/install_check.py sextant/eval/corpus
+
+  # pip, with no version held back: the installer caps one library itself, so
+  # only this job sees what the package's own limits allow.
+  pip:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install from PyPI into a clean environment
+        run: |
+          python -m venv user-env
+          if [ "$RUNNER_OS" = "Windows" ]; then BIN=user-env/Scripts; else BIN=user-env/bin; fi
+          echo "BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN/python" -m pip install --quiet sextant-kb
+          "$BIN/python" -m pip list
+
+      - name: Get ready (sextant-kb --setup)
+        env:
+          SEXTANT_FOLDER: ${{ github.workspace }}/sextant/eval/corpus
+        run: '"$BIN/sextant-kb" --setup'
+
+      - name: Start it as an assistant would, and search
+        run: '"$BIN/python" .github/install_check.py sextant/eval/corpus'
+
+  verdict:
+    needs: [one-line, pip]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read what each computer did
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python3 .github/weekly_verdict.py < jobs.json

@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-25 — January day 5: usage reports off; a weekly install test; Study 3's cut-offs (₹0)
+
+- **Privacy fix.** ONNX Runtime, which runs both search models, reports to Microsoft by default: computer model, chip, system, network type and a lasting device number. No document text was seen in the reports examined. sextant now turns it off before the library loads, with a test that runs a model and finds nothing left behind. **0.14.2 and earlier still send it**, against the install page's "uploads nothing"; setting `ORT_DISABLE_TELEMETRY=1` stops it there.
+- D5 done: every Monday GitHub installs the published version on Linux, Windows and Mac and searches with it. A Mac that GitHub cannot supply is a warning, not a failure.
+- Study 3's practice cases are searched and its cut-offs set ([`not-in-your-documents.md`](../learning/not-in-your-documents.md)). Today's cut-off already catches 93.5% of off-topic questions; no other signal adds more than 1.5 points. Near-misses are nearly always answered. Search is unchanged.
+- Does not prove: Study 3's verdict. The test questions are unused until day 9.
+
 ## 2026-12-25 — January day 4, done: Claude's 250 questions; smaller passages indexed (₹0)
 
 - Claude wrote 50 questions for each of the five libraries, in fresh sessions that never saw Gemini's ([`selftest-settings.md`](../learning/selftest-settings.md)). None copied. They are reported beside the study, not judged by it.

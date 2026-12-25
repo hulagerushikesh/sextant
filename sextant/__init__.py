@@ -6,7 +6,17 @@ anybody else's `site-packages`, where all three names are already taken by
 other distributions on PyPI.
 """
 
+import os
 from importlib.metadata import PackageNotFoundError, version
+
+# ONNX Runtime, which runs both search models, reports to Microsoft by default:
+# the computer's model, chip, system, network type and a lasting device number.
+# It reads this switch once, when it loads, so it is set before anything else in
+# the package can import it. Set outright, not as a default: sextant says it
+# uploads nothing. Chroma's own reporting does nothing in today's version; the
+# second switch covers the older ones the install still accepts.
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+os.environ["ANONYMIZED_TELEMETRY"] = "False"
 
 try:
     __version__ = version("sextant-kb")

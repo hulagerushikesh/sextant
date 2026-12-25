@@ -107,15 +107,6 @@ jobs:
 
       - name: Start what Codex was given, and search
         run: |
-          SEXTANT_COMMAND="$(python - <<'PY'
-
-          import tomllib, pathlib, json
-          home = pathlib.Path.home()
-          codex = tomllib.loads((home / ".codex" / "config.toml").read_text())["mcp_servers"]["sextant"]
-          cursor = json.loads((home / ".cursor" / "mcp.json").read_text())["mcpServers"]["sextant"]
-          assert cursor["command"] == codex["command"], (cursor, codex)
-          print(codex["command"])
-          PY
-          )"
+          SEXTANT_COMMAND="$(python .github/installed_command.py)"
           export SEXTANT_COMMAND
           python .github/install_check.py sextant/eval/corpus
