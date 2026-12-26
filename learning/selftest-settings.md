@@ -191,3 +191,19 @@ with them yet, so the check against committed figures is still to come.
 | All | 100,747 | 166,564 | 215,763 |
 
 That is 30% more passages, 87 minutes of laptop work and ₹0.
+
+## 2026-12-26, before any of the questions is searched
+
+The scoring and the rule are in `sextant.eval.settings_trial`, committed before the
+first run. Three details the rule left open:
+
+- **"Full with 10 reranked" is the shipped search with that one number changed.**
+  It returns those ten passages and no others, so it can show fewer than ten
+  documents. That lowers its score, and it is what a user would get.
+- **A sample of 50 is drawn without repeats** from the 200. The range that decides
+  a switch redraws those 50 with repeats, 1,000 times. A tie keeps the default.
+- **The range on "useful"** comes from the 2,000 samples, each with people's
+  questions redrawn as well.
+
+A rehearsal on eight questions per group of NFCorpus showed that the program
+runs. Its figures were printed, not kept, and changed nothing.
