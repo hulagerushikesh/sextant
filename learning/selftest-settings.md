@@ -207,3 +207,34 @@ first run. Three details the rule left open:
 
 A rehearsal on eight questions per group of NFCorpus showed that the program
 runs. Its figures were printed, not kept, and changed nothing.
+
+## 2026-12-26, today's index is searched: six of the twelve settings
+
+All 6,521 questions, people's and made-up, were searched on today's index in five
+libraries ([`settings-trial.json`](../sextant/eval/settings-trial.json)), in just under two
+hours and for ₹0. All four stages reproduce the committed figures in every library.
+
+**This is not the verdict.** The rule needs all twelve settings, and it has not been
+run on part of them. Below is only a description.
+
+What people's questions say (nDCG@10; the best of the six in bold):
+
+| Library | Keyword | Meaning | Fused | Full (default) | Full, 10 reranked | `rank_mix` |
+| --- | --- | --- | --- | --- | --- | --- |
+| SciFact | 0.667 | 0.675 | 0.718 | 0.699 | 0.698 | **0.722** |
+| NFCorpus | 0.320 | 0.314 | 0.347 | **0.368** | 0.326 | 0.363 |
+| ArguAna | 0.525 | 0.501 | **0.565** | 0.488 | 0.502 | 0.554 |
+| SciDocs | 0.140 | **0.200** | 0.190 | 0.171 | 0.178 | 0.183 |
+| FiQA | 0.232 | 0.373 | 0.358 | 0.376 | 0.369 | **0.381** |
+
+- **On ArguAna the made-up questions point the wrong way.** All five groups of them
+  (both Gemini writers, full and short, and Claude's) score the full search highest.
+  People's questions score it lowest. Trusting them there costs 0.077 against fused.
+- **That is more than the rule's limit of 0.030 for one library.** Unless a setting
+  on the other two indexes changes the choice, the outcome will be "not safe". We
+  guessed "safe, not useful", and named ArguAna as the likeliest to fail.
+- **Elsewhere the top made-up score lost between 0 and 0.043** on full questions
+  from the two Gemini writers, using all 200 at once.
+- `rank_mix` is best or second best on four of the five and third on SciDocs. It was
+  turned down before, and this is not a reason to change that: these are the
+  questions it was already tried on, or they were not drawn to test it.

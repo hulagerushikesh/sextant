@@ -5,6 +5,14 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-26 — release 0.14.3; January day 6, first half (₹0)
+
+- **0.14.3 is on GitHub** with the owner's yes: only the privacy fix, both one-file installs, the ordinary bundle, both installers. The Mac file was searched offline here and left no usage report in an empty home folder. PyPI and the registry wait for the owner's upload, so the one-line install still gives 0.14.2 until then.
+- Study 2: 6,521 questions searched on today's index in five libraries; every stage reproduces ([`selftest-settings.md`](../learning/selftest-settings.md)). On ArguAna all five groups of made-up questions rank the full search first, and people's questions rank it last, 0.077 behind.
+- GitHub had no Apple Mac for two of nine install checks and one bundle build on this commit; the same bundle was built on the release branch.
+- Not done: indexing with the second meaning model (the day's two hours were used). It moves to the next approved run.
+- Does not prove: Study 2's verdict. Six of the twelve settings are scored.
+
 ## 2026-12-25 — January day 5: usage reports off; a weekly install test; Study 3's cut-offs (₹0)
 
 - **Privacy fix.** ONNX Runtime, which runs both search models, reports to Microsoft by default: computer model, chip, system, network type and a lasting device number. No document text was seen in the reports examined. sextant now turns it off before the library loads, with a test that runs a model and finds nothing left behind. **0.14.2 and earlier still send it**, against the install page's "uploads nothing"; setting `ORT_DISABLE_TELEMETRY=1` stops it there.
