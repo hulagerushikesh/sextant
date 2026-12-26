@@ -7,7 +7,7 @@ story is the root README.
 
 ## 2026-12-26 — release 0.14.3; January day 6, first half (₹0)
 
-- **0.14.3 is on GitHub** with the owner's yes: only the privacy fix, both one-file installs, the ordinary bundle, both installers. The Mac file was searched offline here and left no usage report in an empty home folder. PyPI and the registry wait for the owner's upload, so the one-line install still gives 0.14.2 until then.
+- **0.14.3 is on GitHub** with the owner's yes: only the privacy fix, both one-file installs, the ordinary bundle, both installers. The Mac file was searched offline here and left no usage report in an empty home folder. The owner uploaded it to PyPI and the registry on 27 December; a fresh install gets 0.14.3.
 - Study 2: 6,521 questions searched on today's index in five libraries; every stage reproduces ([`selftest-settings.md`](../learning/selftest-settings.md)). On ArguAna all five groups of made-up questions rank the full search first, and people's questions rank it last, 0.077 behind.
 - GitHub had no Apple Mac for two of nine install checks and one bundle build on this commit; the same bundle was built on the release branch.
 - Not done: indexing with the second meaning model (the day's two hours were used). It moves to the next approved run.
