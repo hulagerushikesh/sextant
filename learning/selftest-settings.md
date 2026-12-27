@@ -238,3 +238,11 @@ What people's questions say (nDCG@10; the best of the six in bold):
 - `rank_mix` is best or second best on four of the five and third on SciDocs. It was
   turned down before, and this is not a reason to change that: these are the
   questions it was already tried on, or they were not drawn to test it.
+
+## 2026-12-27, the third index is ready
+
+All five libraries are indexed with the second meaning model, bge-small, in 32
+minutes of laptop work and for ₹0. Each holds exactly the same documents and the
+same passages as today's index, so only the meaning model differs. Nothing has been
+searched or graded with it yet. The indexes for all twelve settings now exist; six
+settings are left to score.

@@ -2,10 +2,10 @@
 
 **Status: APPROVED by the owner 2026-12-23, with the spend, downloads and laptop load in section 7.**
 Fourteen working days at 5 hours, 1 January off, 8–10 January spare, posts on 11–15 January.
-**Done: days 1 to 5 of 14** (23 to 25 December). On day 4 Claude read the 100 questions at
+**Done: days 1 to 6 of 14** (23 to 27 December). On day 4 Claude read the 100 questions at
 the owner's request (4 bad, limit 10). Checkpoint 1 passed. Day 5 also turned off a
-library's usage reports, which was not planned. **Day 6 is half done** (26 December): today's
-index is searched; indexing the second meaning model is left. The rules in the study notes
+library's usage reports, which was not planned. **Day 6 is done** (26 and
+27 December): today's index is searched and the second meaning model's is built. Next, day 7. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 

@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-27 — January day 6, done: the second meaning model's indexes (₹0)
+
+- All five libraries are indexed with bge-small: the same 100,747 documents and 166,564 passages as today's, 32 minutes ([`selftest-settings.md`](../learning/selftest-settings.md)).
+- Search is unchanged.
+- Does not prove: anything about quality. Nothing has been searched with it yet; that is day 7, with the 150-token indexes.
+
 ## 2026-12-26 — release 0.14.3; January day 6, first half (₹0)
 
 - **0.14.3 is on GitHub** with the owner's yes: only the privacy fix, both one-file installs, the ordinary bundle, both installers. The Mac file was searched offline here and left no usage report in an empty home folder. The owner uploaded it to PyPI and the registry on 27 December; a fresh install gets 0.14.3.
