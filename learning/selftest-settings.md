@@ -246,3 +246,28 @@ minutes of laptop work and for ₹0. Each holds exactly the same documents and t
 same passages as today's index, so only the meaning model differs. Nothing has been
 searched or graded with it yet. The indexes for all twelve settings now exist; six
 settings are left to score.
+
+## 2026-12-27, smaller passages are searched: nine of the twelve settings
+
+The same 6,521 questions were searched on the 150-token index in all five libraries
+([`settings-trial.json`](../sextant/eval/settings-trial.json)), in 74 minutes and for
+₹0. **This is still not the verdict**, and the rule has not been run on part of the
+settings. What people's questions say (nDCG@10, and the change from today's index):
+
+| Library | Meaning | Fused | Full |
+| --- | --- | --- | --- |
+| SciFact | 0.680 (+0.005) | 0.713 (-0.005) | 0.694 (-0.005) |
+| NFCorpus | 0.327 (+0.013) | 0.349 (+0.001) | 0.366 (-0.002) |
+| ArguAna | 0.502 (+0.001) | 0.565 (0.000) | 0.502 (+0.014) |
+| SciDocs | 0.204 (+0.004) | 0.190 (0.000) | 0.168 (-0.002) |
+| FiQA | 0.377 (+0.003) | 0.355 (-0.003) | 0.370 (-0.007) |
+
+- **Passage size hardly matters here.** One change of the fifteen is larger than its
+  95% range, meaning search on NFCorpus (+0.003 to +0.025). With fifteen
+  comparisons, one like that can be chance.
+- **Meaning search alone is a little higher in all five libraries, the full search
+  is lower in four.** The full search is the default, so this gives no reason to
+  make passages smaller, which would also cost 30% more passages.
+- **ArguAna still points the wrong way.** All five groups of made-up questions still
+  put today's full search first among the nine, 0.077 behind the best. Only the
+  three bge-small settings can still change that choice.

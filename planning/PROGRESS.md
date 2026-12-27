@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-27 — January day 7, done: smaller passages searched; busy downloads tried again (₹0)
+
+- Study 2: the same 6,521 questions on the 150-token index, 74 minutes ([`selftest-settings.md`](../learning/selftest-settings.md)). One change of fifteen is larger than its error range, so passage size hardly matters and stays at 200. Nine of the twelve settings are scored.
+- **Fix:** the text-recognition file is asked for up to three more times when the server is busy, and not when offline or missing. CI keeps the file between runs; a busy server had failed it on 26 and 27 December. Users get this in the next release.
+- Does not prove: Study 2's verdict. The second meaning model is not searched yet; that is day 8.
+
 ## 2026-12-27 — January day 6, done: the second meaning model's indexes (₹0)
 
 - All five libraries are indexed with bge-small: the same 100,747 documents and 166,564 passages as today's, 32 minutes ([`selftest-settings.md`](../learning/selftest-settings.md)).
