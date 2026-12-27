@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 8, begun: the second meaning model on three of five libraries (₹0)
+
+- Study 2: SciFact, NFCorpus and ArguAna are searched with bge-small, 61 minutes ([`selftest-settings.md`](../learning/selftest-settings.md)). Meaning search alone is better in all three by more than its error range; the full search, the default, is not.
+- On ArguAna the default is 0.125 behind the best setting and the made-up questions do not show it. The rule allows 0.030, so "not safe" is very likely.
+- Search is unchanged.
+- Does not prove: the verdict. SciDocs and FiQA are left, then the rule is run once.
+
 ## 2026-12-27 — January day 7, done: smaller passages searched; busy downloads tried again (₹0)
 
 - Study 2: the same 6,521 questions on the 150-token index, 74 minutes ([`selftest-settings.md`](../learning/selftest-settings.md)). One change of fifteen is larger than its error range, so passage size hardly matters and stays at 200. Nine of the twelve settings are scored.

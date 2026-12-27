@@ -271,3 +271,27 @@ settings. What people's questions say (nDCG@10, and the change from today's inde
 - **ArguAna still points the wrong way.** All five groups of made-up questions still
   put today's full search first among the nine, 0.077 behind the best. Only the
   three bge-small settings can still change that choice.
+
+## 2026-12-28, the second meaning model: three of the five libraries
+
+SciFact, NFCorpus and ArguAna are searched with bge-small in 61 minutes, for ₹0.
+SciDocs and FiQA did not fit in the approved time, so **there is no verdict yet** and
+the rule has not been run. ArguAna took twice as long as expected because other
+programs were using the processor; that changes the time, not the scores.
+What people's questions say (nDCG@10, and the change from today's index):
+
+| Library | Meaning | Fused | Full |
+| --- | --- | --- | --- |
+| SciFact | 0.720 (+0.046) | **0.727** (+0.009) | 0.696 (-0.002) |
+| NFCorpus | 0.346 (+0.032) | 0.363 (+0.016) | **0.377** (+0.008) |
+| ArguAna | **0.613** (+0.112) | 0.609 (+0.044) | 0.483 (-0.005) |
+
+- **Meaning search is better in all three, by more than its 95% range.** Fused search
+  is too on NFCorpus and ArguAna. The full search, which is the default, does not
+  change by more than its range in any of them, perhaps because the
+  reranker sees mostly the same passages; we have not checked. So this is not yet a reason to change the model people get.
+- **The best of the twelve settings uses bge-small in all three** (bold).
+- **ArguAna now has all twelve, and the gap is wider.** The default is 0.125 behind the
+  best. Every group of made-up questions scores a full search highest, and the full
+  searches are far behind on people's questions. The rule allows 0.030 on one library, so
+  "not safe" is now very likely. We guessed "safe, not useful".

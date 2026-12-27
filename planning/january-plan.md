@@ -6,7 +6,7 @@ Fourteen working days at 5 hours, 1 January off, 8–10 January spare, posts on 
 the owner's request (4 bad, limit 10). Checkpoint 1 passed. Day 5 also turned off a
 library's usage reports, which was not planned. **Day 6 is done** (26 and
 27 December): today's index is searched and the second meaning model's is built. **Day 7 is done** (27 December):
-the smaller passages are searched. Next, day 8. The rules in the study notes
+the smaller passages are searched. Day 8 is begun: three of five libraries are searched with the second model. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 
