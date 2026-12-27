@@ -37,6 +37,8 @@ import ssl
 import sys
 import tempfile
 import threading
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -59,6 +61,11 @@ _PINNED = {
     "mar": "0ba3f2d116972e72fe9e176bc84c38e81dfb6670f4ed1f7f6c8e16a27da7cb61",
 }
 _FETCH_TIMEOUT_S = 60
+# GitHub turned the download away for a moment on 2026-12-26 and 27 (503), and
+# asking once left a scan unread until the next start. Only a server that says
+# it is busy is asked again: with no network, waiting would help nobody.
+_BUSY = (429, 500, 502, 503, 504)
+_WAITS_S = (2, 5, 15)
 
 # Where Tesseract installs put the files. A launcher such as Claude Desktop
 # starts the server with a short PATH, so nothing here may depend on finding
@@ -160,6 +167,20 @@ def _tls() -> ssl.SSLContext:
         return ssl.create_default_context()
 
 
+def _download(url: str) -> bytes:
+    """The file at `url`, asked for again when the server is busy."""
+    for wait in (*_WAITS_S, None):
+        try:
+            with urllib.request.urlopen(url, timeout=_FETCH_TIMEOUT_S, context=_tls()) as response:  # noqa: S310
+                return bytes(response.read())
+        except urllib.error.HTTPError as e:
+            if e.code not in _BUSY or wait is None:
+                raise
+            logger.info("the download is busy (%s); asking again in %d s", e, wait)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def _fetch(lang: str, target: Path) -> None:
     """Download one pinned language file into `target`, or raise OcrUnavailable."""
     expected = _PINNED[lang]
@@ -167,8 +188,7 @@ def _fetch(lang: str, target: Path) -> None:
     target.mkdir(parents=True, exist_ok=True)
     logger.info("fetching text-recognition data for %r from %s", lang, url)
     try:
-        with urllib.request.urlopen(url, timeout=_FETCH_TIMEOUT_S, context=_tls()) as response:  # noqa: S310
-            data = response.read()
+        data = _download(url)
     except OSError as e:
         raise OcrUnavailable(
             f"the text-recognition data for '{lang}' could not be downloaded ({e})"

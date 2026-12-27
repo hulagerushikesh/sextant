@@ -39,6 +39,15 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-${{ runner.os }}-minilm-crossencoder-v1
 
+      # About 4 MB from GitHub's raw file server, which was busy (503) on
+      # 2026-12-26 and 27 and failed the scan tests twice. The code checks the
+      # file's hash when it downloads it. The key names the pinned tag.
+      - name: Cache text-recognition data
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/sextant/tessdata
+          key: tessdata-${{ runner.os }}-fast-4.1.0-v1
+
       - name: Install
         run: pip install -e ".[dev]"
 

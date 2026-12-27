@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import urllib.error
+from email.message import Message
 from pathlib import Path
 from typing import Any
 
@@ -203,6 +205,51 @@ class TestFindingTheData:
         assert len(asked) == 1
         status = ocr.status()
         assert status["on"] is False and "did not match" in status["note"]
+
+    @staticmethod
+    def _turned_away(monkeypatch, errors: list[Exception]) -> list[float]:
+        """The network fails with each of `errors` first, then as it did before.
+        Returns the waits, which are not really waited."""
+        answer = ocr.urllib.request.urlopen
+        waits: list[float] = []
+
+        def urlopen(url: str, **kwargs: Any) -> Any:
+            if errors:
+                raise errors.pop(0)
+            return answer(url, **kwargs)
+
+        monkeypatch.setattr(ocr.urllib.request, "urlopen", urlopen)
+        monkeypatch.setattr(ocr.time, "sleep", waits.append)
+        return waits
+
+    @staticmethod
+    def _http(code: int) -> urllib.error.HTTPError:
+        return urllib.error.HTTPError("https://example.test", code, "no", Message(), None)
+
+    def test_a_busy_server_is_asked_again(self, places, monkeypatch):
+        cache, _ = places
+        body = b"pretend model"
+        monkeypatch.setitem(ocr._PINNED, "eng", hashlib.sha256(body).hexdigest())
+        self._network(monkeypatch, body)
+        waits = self._turned_away(monkeypatch, [self._http(503), self._http(429)])
+        assert ocr.reader() == ocr.Reader("eng", str(cache))
+        assert waits == list(ocr._WAITS_S[:2])
+
+    def test_a_server_that_stays_busy_is_given_up_on(self, places, monkeypatch):
+        self._network(monkeypatch, b"")
+        waits = self._turned_away(monkeypatch, [self._http(503) for _ in range(9)])
+        with pytest.raises(ocr.OcrUnavailable, match="could not be downloaded"):
+            ocr.reader()
+        assert waits == list(ocr._WAITS_S)
+
+    @pytest.mark.parametrize("error", [404, "offline"])
+    def test_waiting_is_not_tried_where_it_cannot_help(self, places, monkeypatch, error):
+        self._network(monkeypatch, b"")
+        failed = self._http(error) if isinstance(error, int) else urllib.error.URLError(error)
+        waits = self._turned_away(monkeypatch, [failed])
+        with pytest.raises(ocr.OcrUnavailable, match="could not be downloaded"):
+            ocr.reader()
+        assert waits == []
 
     def test_files_in_two_places_are_gathered_into_one(self, places, monkeypatch):
         """Tesseract takes one data folder."""
