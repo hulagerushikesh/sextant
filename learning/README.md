@@ -57,7 +57,8 @@ found is in [`january-reading.md`](january-reading.md)):
 self-test can choose settings · [`not-in-your-documents.md`](not-in-your-documents.md),
 whether search knows when the answer is absent ·
 [`breaking-our-results.md`](breaking-our-results.md), which of those verdicts survive new
-draws and leaving libraries out (all but one line).
+draws and leaving libraries out (all but one line) · [`january-paper.md`](january-paper.md),
+the draft paper that puts them together.
 
 ---
 

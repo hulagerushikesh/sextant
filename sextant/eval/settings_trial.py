@@ -339,6 +339,20 @@ def trial(
     return found
 
 
+def agreement(one: Trial, who: str) -> float:
+    """Rank agreement (Spearman) between what one group of made-up questions says
+    of the settings and what people's do: 1 the same order, -1 the reverse.
+    Added after the verdict, to describe it; no part of the rule."""
+
+    def places(values: np.ndarray) -> np.ndarray:
+        """Each value's place, equal values sharing the average of theirs."""
+        below = (values[:, None] > values[None, :]).sum(axis=1)
+        same = (values[:, None] == values[None, :]).sum(axis=1)
+        return np.asarray(below + (same - 1) / 2, dtype=float)
+
+    return float(np.corrcoef(places(one.truth), places(one.made[who].mean(axis=0)))[0, 1])
+
+
 def outcome(by_writer: Sequence[Mapping[str, Any]]) -> str:
     """The rule's three outcomes, for the careful way and both writers."""
     if not all(one["careful"]["safe"] for one in by_writer):
@@ -371,6 +385,10 @@ def report(trials: Mapping[str, Trial]) -> str:
                         f"{statistics.fmean(one['kept_default'].values()):.0%}"
                     )
             lines.append(f"{form:<6}{size:>4} {outcome(both).upper()}")
+    lines.append("rank agreement with people's questions (not in the rule)")
+    for who in next(iter(trials.values())).made:
+        cells = "".join(f"{agreement(t, who):>+10.2f}" for t in trials.values())
+        lines.append(f"{who:<30}{cells}")
     return "\n".join(lines)
 
 

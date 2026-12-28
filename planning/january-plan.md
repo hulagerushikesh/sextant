@@ -2,7 +2,7 @@
 
 **Status: APPROVED by the owner 2026-12-23, with the spend, downloads and laptop load in section 7.**
 Fourteen working days at 5 hours, 1 January off, 8–10 January spare, posts on 11–15 January.
-**Done: days 1 to 10 of 14** (23 to 28 December). On day 4 Claude read the 100 questions at
+**Done: days 1 to 11 of 14** (23 to 28 December). On day 4 Claude read the 100 questions at
 the owner's request (4 bad, limit 10). Checkpoint 1 passed. Day 5 also turned off a
 library's usage reports, which was not planned. **Day 6 is done** (26 and
 27 December): today's index is searched and the second meaning model's is built. **Day 7 is done** (27 December):
@@ -11,7 +11,9 @@ the smaller passages are searched. **Day 8 is done** (28 December): Study 2 came
 (28 December): in Study 3 no signal passed, so today's cut-off stays and D4 is dropped.
 Claude read the 100 near-misses at the owner's request. **Day 10 is done** (28 December):
 Studies 2 and 3 hold with every library left out and on new draws, and one line of Study 1 is
-fragile. The owner's 30 questions are still to come. Next, day 11. The rules in the study notes
+fragile. The owner's 30 questions are still to come. **Day 11 is done** (28 December): the
+paper's method and results are drafted ([`january-paper.md`](../learning/january-paper.md)), and
+the full test run passed. Next, day 12. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 

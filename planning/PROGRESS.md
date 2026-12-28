@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 11, done: the paper's method and results are drafted (₹0)
+
+- The draft is [`january-paper.md`](../learning/january-paper.md). A test checks its four results tables against the kept scores; wrong figures planted in each were caught.
+- **New, and only a description:** made-up questions rank the twelve settings the way people's do on NFCorpus, SciFact and FiQA (15 of 15 figures above zero), and the other way on ArguAna and SciDocs (10 of 10 below). `settings_trial judge` now prints this.
+- Full gate passed. Search is unchanged. Not done: charts, the limits section, the owner's rewrite.
+- Does not prove: why the two groups differ; that was seen after the verdict and not tested.
+
 ## 2026-12-28 — January day 10, done: we tried to break our own results (₹0)
 
 - Checks written first, then run on kept scores ([`breaking-our-results.md`](../learning/breaking-our-results.md)). Study 2's "not safe" holds with each library or index left out and in 200 of 200 redraws; a fairer loss is 0.034 and 0.036 (allowed 0.010). Study 3's "no signal passes" holds in 1,000 of 1,000.
