@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 13, started: the paper's commands repeated from an empty folder (₹0)
+
+- A new copy from GitHub, a new environment and an empty home gave the same verdicts in 28 and 96 seconds: Study 2 "not safe" (0.0394 and 0.0411 lost with 50 questions), Study 3 holds.
+- The owner's rewrite is cut to four short parts, with prompts and facts: [`paper-rewrite.md`](paper-rewrite.md).
+- Waiting on the owner: the rewrite, a yes to the heavy repeat, a yes to release 0.15.0.
+- Does not prove: that the scores themselves come out again; those commands read the kept scores. The heavy repeat would test that on one library.
+
 ## 2026-12-28 — January day 12, done: three charts, the limits section, and 0.15.0 built (₹0)
 
 - [`january-paper.md`](../learning/january-paper.md) has its three charts, drawn from the kept scores (`sextant.eval.paper_charts`); a test redraws them, and a planted wrong figure was caught. The limits section is written in full.
