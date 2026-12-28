@@ -70,15 +70,29 @@ class TestTheScoresAreTheRunsTheyClaimToBe:
 class TestTheVerdicts:
     def test_every_decision_is_checked_on_every_set_it_was_made_on(self):
         rows = error_bars.check(PAYLOAD)
-        assert len(rows) == 12
-        assert [(r.set, r.split) for r in rows[-3:]] == PRACTISED
+        assert len(rows) == 14
+        assert [(r.set, r.split) for r in rows[9:12]] == PRACTISED
 
-    def test_the_two_rows_still_to_run_count_against_todays(self, monkeypatch):
-        with_them = [r.corrected for r in error_bars.check(PAYLOAD)]
-        monkeypatch.setattr(error_bars, "WAITING", ())
-        without = [r.corrected for r in error_bars.check(PAYLOAD)]
-        assert all(a >= b for a, b in zip(with_them, without, strict=True))
-        assert with_them != without
+    def test_study_2s_columns_are_matched_question_by_question(self):
+        def study_2(questions: list[str]) -> dict[str, Any]:
+            real = {"questions": questions, "ndcg@10": {"rerank": [0.1, 0.2], "dense": [0.3, 0.4]}}
+            return {"runs": {run: {"real": real} for _, run, *_ in error_bars.FROM_STUDY_2}}
+
+        def ours() -> dict[str, Any]:
+            return {
+                "runs": {
+                    key: {"questions": ["a", "b"], "ndcg@10": {}}
+                    for key, *_ in error_bars.FROM_STUDY_2
+                }
+            }
+
+        payload = ours()
+        error_bars.add_study_2(payload, study_2(["b", "a"]))
+        kept = payload["runs"]
+        assert kept["nfcorpus/test"]["ndcg@10"] == {"chunk_150_rerank": [0.2, 0.1]}
+        assert kept["fiqa/test"]["ndcg@10"] == {"bge_small_dense": [0.4, 0.3]}
+        with pytest.raises(SystemExit, match="different questions"):
+            error_bars.add_study_2(ours(), study_2(["a", "c"]))
 
     def test_the_verdict_uses_the_corrected_chance_and_says_which_way(self):
         def row(mean: float, low: float, high: float, corrected: float) -> error_bars.Checked:

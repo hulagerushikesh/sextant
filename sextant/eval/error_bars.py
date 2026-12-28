@@ -9,6 +9,8 @@ keeps every question's score for both sides of each past decision, in
     python -m sextant.eval.error_bars                               # print the verdicts
     python -m sextant.eval.error_bars --add scores.json             # keep a run's scores
 
+    python -m sextant.eval.error_bars --add-study-2 sextant/eval/settings-trial.json
+
 `--add` takes the file `public_sets --per-question` writes. A set that no past
 decision rests on is kept that way, for the ranges on the results page.
 
@@ -37,7 +39,7 @@ from unittest import mock
 from sextant import settings
 from sextant.eval import public_sets
 from sextant.eval.harness import compact
-from sextant.eval.paired import REAL, SMALL, Difference, compare, holm
+from sextant.eval.paired import REAL, SEED, SMALL, Difference, compare, holm
 
 EVAL_DIR = Path(__file__).resolve().parent
 COMMITTED = EVAL_DIR / "error-bars.json"
@@ -100,13 +102,28 @@ DECISIONS = (
         "jina_tiny",
         tuple(PRACTICE.items()),
     ),
+    Decision(
+        "Smaller passages (150 tokens instead of 200)",
+        "the full search",
+        False,
+        "rerank",
+        "chunk_150_rerank",
+        (("nfcorpus", "test"),),
+    ),
+    Decision(
+        "A newer embedding model (bge-small)",
+        "meaning search alone",
+        False,
+        "dense",
+        "bge_small_dense",
+        (("fiqa", "test"),),
+    ),
 )
-# Rows 5 and 6 of the rule's table need indexes Study 2 builds. Until they are
-# scored they count as p = 1 in Holm's correction, which can only make today's
-# corrected values larger: a "real" given now survives the last two rows.
-WAITING = (
-    "Smaller passages (150 tokens), full search, NFCorpus",
-    "A newer embedding model (bge-small), meaning search, FiQA",
+# The last two were scored by Study 2, on indexes of their own:
+# (split here, Study 2's run and stage, the column's name here).
+FROM_STUDY_2 = (
+    ("nfcorpus/test", "nfcorpus/chunk_150", "rerank", "chunk_150_rerank"),
+    ("fiqa/test", "fiqa/bge_small", "dense", "bge_small_dense"),
 )
 
 
@@ -141,17 +158,20 @@ def average(payload: dict[str, Any], name: str, split: str, stage: str) -> float
     return float(sum(values) / len(values))
 
 
-def check(payload: dict[str, Any]) -> list[Checked]:
-    """Every comparison with its corrected chance and verdict, in table order."""
-    rows = [(d, name, split) for d in DECISIONS for name, split in d.splits]
+def check(payload: dict[str, Any], seed: int = SEED, without: str | None = None) -> list[Checked]:
+    """Every comparison with its corrected chance and verdict, in table order.
+    `seed` and `without` (a set to leave out) are for `robustness`."""
+    rows = [(d, name, split) for d in DECISIONS for name, split in d.splits if name != without]
     found = [
-        compare(column(payload, name, split, d.old), column(payload, name, split, d.new))
+        compare(
+            column(payload, name, split, d.old), column(payload, name, split, d.new), seed=seed
+        )
         for d, name, split in rows
     ]
-    corrected = holm([f.p for f in found] + [1.0] * len(WAITING))
+    corrected = holm([f.p for f in found])
     return [
         Checked(d, name, split, f, p)
-        for (d, name, split), f, p in zip(rows, found, corrected[: len(rows)], strict=True)
+        for (d, name, split), f, p in zip(rows, found, corrected, strict=True)
     ]
 
 
@@ -376,6 +396,18 @@ def add(payload: dict[str, Any], scored: dict[str, Any]) -> str:
     return key
 
 
+def add_study_2(payload: dict[str, Any], trial: dict[str, Any]) -> list[str]:
+    """Copy the two columns only Study 2 scored, matched question by question."""
+    for key, run, stage, name in FROM_STUDY_2:
+        real = trial["runs"][run]["real"]
+        by_question = dict(zip(real["questions"], real["ndcg@10"][stage], strict=True))
+        questions = payload["runs"][key]["questions"]
+        if set(by_question) != set(questions):
+            raise SystemExit(f"{run}: Study 2 answered different questions from {key}")
+        payload["runs"][key]["ndcg@10"][name] = [by_question[q] for q in questions]
+    return [name for *_, name in FROM_STUDY_2]
+
+
 def report(payload: dict[str, Any]) -> str:
     lines = [f"{'set':<9} {'before':>7} {'after':>7} {'change':>8}   95% range, p, corrected p"]
     last = None
@@ -404,7 +436,13 @@ def main() -> None:
     parser.add_argument("--indexes", type=Path, default=INDEXES, help="where kept indexes are")
     parser.add_argument("--file", type=Path, default=COMMITTED, help="the scores file")
     parser.add_argument("--add", type=Path, help="keep the scores a public_sets run wrote")
+    parser.add_argument("--add-study-2", type=Path, help="copy two columns Study 2 scored")
     args = parser.parse_args()
+    if args.add_study_2:
+        payload = load(args.file)
+        print("kept", add_study_2(payload, json.loads(args.add_study_2.read_text())))
+        args.file.write_text(compact(payload))
+        return
     if args.add:
         payload = load(args.file)
         print("kept", add(payload, json.loads(args.add.read_text())))

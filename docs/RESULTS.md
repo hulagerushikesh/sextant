@@ -97,15 +97,19 @@ Every choice about the search used to be settled by comparing two averages. Thes
 | A re-reader trained on broader text (Jina tiny) (not shipped) | the full search | NFCorpus | 0.334 | 0.335 | +0.001 (−0.008 to +0.011) | cannot tell |
 | A re-reader trained on broader text (Jina tiny) (not shipped) | the full search | SciFact | 0.740 | 0.740 | 0.000 (−0.011 to +0.011) | cannot tell |
 | A re-reader trained on broader text (Jina tiny) (not shipped) | the full search | FiQA | 0.380 | 0.366 | −0.014 (−0.028 to −0.001) | cannot tell |
+| Smaller passages (150 tokens instead of 200) (not shipped) | the full search | NFCorpus | 0.368 | 0.366 | −0.002 (−0.011 to +0.006) | cannot tell |
+| A newer embedding model (bge-small) (not shipped) | meaning search alone | FiQA | 0.373 | 0.386 | +0.013 (−0.005 to +0.031) | cannot tell |
 
 **Shipped, and not shown to be a gain:**
 
 - Matching words by their stem, measured on keyword search alone: SciFact and FiQA.
 - Matching words by their stem, measured on the full search: NFCorpus, SciFact and FiQA.
 
-Nothing is withdrawn or brought back because of this table: the questions that raise a doubt cannot also settle it. An idea that was not shipped and reads “cannot tell” may be tried once more, on questions not used before.
+**Too near the line to lean on either way:** Matching words by their stem, measured on keyword search alone, SciFact (corrected chance 0.052, the line is 0.05).
 
-Still to be re-checked: Smaller passages (150 tokens), full search, NFCorpus; A newer embedding model (bge-small), meaning search, FiQA.
+Every verdict was tried again with new random draws and with each library left out ([what held and what did not](../learning/breaking-our-results.md)).
+
+Nothing is withdrawn or brought back because of this table: the questions that raise a doubt cannot also settle it. An idea that was not shipped and reads “cannot tell” may be tried once more, on questions not used before.
 
 The stages themselves, tested the same way: fusing keyword with meaning search is a real gain over meaning search alone on NFCorpus, SciFact and ArguAna; re-reading the fused results is a real gain over the fused search on NFCorpus.
 

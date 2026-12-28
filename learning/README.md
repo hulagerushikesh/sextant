@@ -52,10 +52,12 @@ depends on a number in an earlier one.
 
 **January 2027 studies** (rules first, results underneath as they come; what others
 found is in [`january-reading.md`](january-reading.md)):
-[`error-bars.md`](error-bars.md), how sure past decisions are (of 12 comparisons,
-1 real, 3 too small to matter, 8 cannot tell) · [`selftest-settings.md`](selftest-settings.md), whether the
+[`error-bars.md`](error-bars.md), how sure past decisions are (of 14 comparisons,
+1 real, 3 too small to matter, 10 cannot tell) · [`selftest-settings.md`](selftest-settings.md), whether the
 self-test can choose settings · [`not-in-your-documents.md`](not-in-your-documents.md),
-whether search knows when the answer is absent.
+whether search knows when the answer is absent ·
+[`breaking-our-results.md`](breaking-our-results.md), which of those verdicts survive new
+draws and leaving libraries out (all but one line).
 
 ---
 

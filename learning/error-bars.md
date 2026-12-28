@@ -158,3 +158,22 @@ README said "beats on all three sets"; both now say this instead.
 **What this does not show.** Every question here comes from three public
 collections. A range says how far a score would move with other questions of the
 same kind; it says nothing about other kinds of documents.
+
+## Results, rows 5 and 6 (2026-12-28)
+
+Read from Study 2's kept scores, question by question. Nothing was searched again.
+
+| # | Set | Change | 95% range | Verdict | Corrected p |
+| --- | --- | --- | --- | --- | --- |
+| 5 | NFCorpus | −0.0023 | −0.0111 to +0.0057 | cannot tell | 1.000 |
+| 6 | FiQA | +0.0129 | −0.0051 to +0.0310 | cannot tell | 1.000 |
+
+5 is 150-token passages on the full search, 6 is bge-small on meaning search. Both were
+turned down, and neither rejection is shown to be right or wrong. All 14 comparisons
+are now in: **1 is real, 3 are too small to matter and 10 cannot be told.** No earlier
+verdict changed.
+
+The same day every verdict was tried again with new draws and with each library left out
+([`breaking-our-results.md`](breaking-our-results.md)). 13 of 14 hold. The other is word
+stems on SciFact's keyword search, which sits on the line between "real gain" and
+"cannot tell".

@@ -40,7 +40,15 @@ from typing import Any
 from sextant import settings
 from sextant.eval import error_bars, not_in_documents, public_sets
 from sextant.eval.harness import CORPUS_DIR, REGRESSION_TOLERANCE
-from sextant.eval.paired import REAL, average_range, compare, count_range, holm
+from sextant.eval.paired import (
+    ALPHA,
+    REAL,
+    UNKNOWN,
+    average_range,
+    compare,
+    count_range,
+    holm,
+)
 from sextant.vector_db import selftest
 
 EVAL_DIR = Path(__file__).resolve().parent
@@ -718,14 +726,24 @@ def _choices() -> list[str]:
                 f"- {here[0].decision.name}, measured on {compared}: "
                 f"{_where([r.set for r in here])}."
             )
+    # Not "real", but near enough to the line that another draw may say it is.
+    on_the_line = [r for r in rows if r.verdict == UNKNOWN and r.corrected < 2 * ALPHA]
+    if on_the_line:
+        said = "; ".join(
+            f"{r.decision.name}, measured on {r.decision.compared}, {SET_NAMES[r.set]} "
+            f"(corrected chance {_three(r.corrected)}, the line is {ALPHA})"
+            for r in on_the_line
+        )
+        lines += ["", f"**Too near the line to lean on either way:** {said}."]
     return [
         *lines,
+        "",
+        "Every verdict was tried again with new random draws and with each library left "
+        "out ([what held and what did not](../learning/breaking-our-results.md)).",
         "",
         "Nothing is withdrawn or brought back because of this table: the questions "
         "that raise a doubt cannot also settle it. An idea that was not shipped and "
         "reads “cannot tell” may be tried once more, on questions not used before.",
-        "",
-        "Still to be re-checked: " + "; ".join(error_bars.WAITING) + ".",
         "",
         _steps_said(),
     ]

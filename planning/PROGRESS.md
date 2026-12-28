@@ -5,6 +5,14 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 10, done: we tried to break our own results (₹0)
+
+- Checks written first, then run on kept scores ([`breaking-our-results.md`](../learning/breaking-our-results.md)). Study 2's "not safe" holds with each library or index left out and in 200 of 200 redraws; a fairer loss is 0.034 and 0.036 (allowed 0.010). Study 3's "no signal passes" holds in 1,000 of 1,000.
+- **One line is fragile:** word stems on SciFact's keyword search is "cannot tell", but 4 of 20 seeds call it real. The results page now says it is too near the line.
+- Study 1's last two rows are in: smaller passages and bge-small both "cannot tell". 14 comparisons: 1 real, 3 too small, 10 cannot tell.
+- Search is unchanged. Not done: the owner's 30 questions.
+- Does not prove: anything about other kinds of documents; five libraries are still five.
+
 ## 2026-12-28 — January day 9, done: 100 near-misses read (₹0)
 
 - Of 100 results returned with the marked answer hidden, the top passage answered the question in 14 (95% range 8 to 22), partly in 36, and not in 50 ([`not-in-your-documents.md`](../learning/not-in-your-documents.md)). Study 3 is complete.
