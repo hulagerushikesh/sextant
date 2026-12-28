@@ -209,6 +209,21 @@ def test_no_signal_passed_and_the_shipped_cutoff_stays():
     assert not any(parts["parts 1 and 2"] for parts in verdict.values())
 
 
+def test_the_cases_read_by_hand_are_near_misses_the_search_answered():
+    read = json.loads(study.KEPT.with_name("near-miss-marks.json").read_text())
+    test = study.runs_of(study.load(study.KEPT), "test")
+    answered = {
+        (name, row[1], row[-1])
+        for name, rows in test.items()
+        for row in rows
+        if row[0] == study.NEAR_MISS and row[2] >= study.today()
+    }
+    cases = [tuple(case[:3]) for case in read["cases"]]
+    assert len(set(cases)) == 100 and set(cases) <= answered
+    assert len(answered) == read["pool"]
+    assert {case[3] for case in read["cases"]} == {"yes", "part", "no"}
+
+
 def test_tuning_needs_all_three_libraries(tmp_path, monkeypatch):
     kept = _kept(tmp_path / "k.json", *PRACTICE[:2])
     with pytest.raises(SystemExit, match="fiqa"):

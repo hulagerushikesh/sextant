@@ -160,5 +160,34 @@ How often each stays silent (NFCorpus, SciFact, FiQA):
 also caught `judge` with its default split. It was run with the test split named, which
 changes nothing it computes, and the guard is fixed.
 
-Still to do: the hand check of 100 near-misses. It decides nothing, and says how far the
+The hand check of 100 near-misses follows. It decides nothing, and says how far the
 near-miss figures can be trusted.
+
+## 2026-12-28: the hand check: 14 of 100 were answered after all
+
+**Read by Claude, not by a person.** The rule gives this to the owner, who asked Claude
+to do it because the subjects are medicine, science and finance. It was one reading by a
+language model, so it is weaker than the check planned.
+
+The 100 were drawn at random (seed 29) from the 1,175 near-misses that search answered.
+For each, the top passage was read against the question. The marks were defined before
+reading, with one line added after three cases, because many NFCorpus "questions" are only
+a topic such as "taro". They are kept in
+[`near-miss-marks.json`](../sextant/eval/near-miss-marks.json).
+
+| Library | Read | Answers it | Answers part of it | Does not |
+| --- | --- | --- | --- | --- |
+| NFCorpus | 23 | 3 | 14 | 6 |
+| SciFact | 26 | 2 | 7 | 17 |
+| FiQA | 51 | 9 | 15 | 27 |
+| **All** | **100** | **14** (95% range 8 to 22) | **36** | **50** |
+
+- **The near-miss figures mostly stand.** In half the cases the top passage does not
+  answer, and search returned it anyway. In 14 it was right to.
+- **Another 36 are arguable.** Counting them as answered makes it 50 (40 to 60). So the
+  near-miss figures overstate the failure, by somewhere between a seventh and a half.
+- Only the top passage was read. A lower one may have answered, so 14 is a low count.
+- Typical of the 50: asked about artificial colours, it returned artificial sweeteners;
+  asked for a structured collar in finance, it returned white-collar crime.
+
+This decides nothing, as the rule says. Study 3 is complete.

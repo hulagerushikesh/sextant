@@ -5,6 +5,12 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 9, done: 100 near-misses read (₹0)
+
+- Of 100 results returned with the marked answer hidden, the top passage answered the question in 14 (95% range 8 to 22), partly in 36, and not in 50 ([`not-in-your-documents.md`](../learning/not-in-your-documents.md)). Study 3 is complete.
+- Changed from the plan: Claude read them, at the owner's request.
+- Does not prove: that a person who knows these subjects would agree.
+
 ## 2026-12-28 — January day 9, builds and test run done: today's cut-off stays; the self-test warns (₹0)
 
 - Study 3's test questions were used once, 4,461 searches ([`not-in-your-documents.md`](../learning/not-in-your-documents.md)). No signal passes: the best adds 1.9 points of off-topic questions, the rule asks for 10. D4 is therefore not built.

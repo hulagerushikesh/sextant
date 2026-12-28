@@ -125,7 +125,7 @@ Those sets hold few unanswerable questions, so it was measured again on three pu
 | SciFact | 98.9% of 648 (98% to 100%) | 4.3% of 300 (2% to 7%) | 2.2% of 270 (1% to 5%) |
 | FiQA | 74.2% of 623 (71% to 78%) | 2.3% of 648 (1% to 4%) | 0.0% of 476 (0% to 1%) |
 
-Off-topic questions belong to another subject. A near-miss is a real question with every document marked as its answer hidden: **the search nearly always answers those**, so a result means "this is about your topic", not "this holds your answer". Some near-misses may be answered by a document nobody marked.
+Off-topic questions belong to another subject. A near-miss is a real question with every document marked as its answer hidden: **the search nearly always answers those**, so a result means "this is about your topic", not "this holds your answer". Claude read 100 of those answers: the top passage did answer the question in 14, partly in 36, and not in 50.
 
 Six other signals were tried. The best caught 1.9 points more off-topic questions on average, against the 10 the rule asks for, so the cut-off is unchanged.
 

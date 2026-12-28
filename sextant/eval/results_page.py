@@ -301,6 +301,8 @@ def _not_in_documents() -> list[str]:
         for rule, by in shares.items()
     }
     gain = 100 * (max(average.values()) - average["today"])
+    read = json.loads((EVAL_DIR / "near-miss-marks.json").read_text())
+    marks = [case[-1] for case in read["cases"]]
     names = {"nfcorpus": "NFCorpus", "scifact": "SciFact", "fiqa": "FiQA"}
     rows = []
     for name, cases in test.items():
@@ -324,7 +326,9 @@ def _not_in_documents() -> list[str]:
         "Off-topic questions belong to another subject. A near-miss is a real question "
         "with every document marked as its answer hidden: **the search nearly always "
         "answers those**, so a result means \"this is about your topic\", not \"this holds "
-        "your answer\". Some near-misses may be answered by a document nobody marked.",
+        f"your answer\". Claude read {len(marks)} of those answers: the top passage did "
+        f"answer the question in {marks.count('yes')}, partly in {marks.count('part')}, "
+        f"and not in {marks.count('no')}.",
         "",
         f"Six other signals were tried. The best caught {gain:.1f} points more off-topic "
         f"questions on average, against the {100 * study.LEAST_GAIN:.0f} the rule asks "
