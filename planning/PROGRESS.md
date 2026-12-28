@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 12, done: three charts, the limits section, and 0.15.0 built (₹0)
+
+- [`january-paper.md`](../learning/january-paper.md) has its three charts, drawn from the kept scores (`sextant.eval.paper_charts`); a test redraws them, and a planted wrong figure was caught. The limits section is written in full.
+- 0.15.0 is on branch `release-0.15.0`, **not released**; notes drafted in [`release-0.15.0.md`](release-0.15.0.md). The wheel searched from a fresh environment, the Mac file searched offline here, and GitHub built and searched both the Windows and Mac files.
+- The full test run first failed: the chart code found the repo folder its own way. Fixed; 1,639 passed.
+- Does not prove: that a person can install it on their own computer; no outside user has tried it.
+
 ## 2026-12-28 — January day 11, done: the paper's method and results are drafted (₹0)
 
 - The draft is [`january-paper.md`](../learning/january-paper.md). A test checks its four results tables against the kept scores; wrong figures planted in each were caught.
