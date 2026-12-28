@@ -7,7 +7,8 @@ the owner's request (4 bad, limit 10). Checkpoint 1 passed. Day 5 also turned of
 library's usage reports, which was not planned. **Day 6 is done** (26 and
 27 December): today's index is searched and the second meaning model's is built. **Day 7 is done** (27 December):
 the smaller passages are searched. **Day 8 is done** (28 December): Study 2 came out
-"not safe", so D3 ships only a warning and a steadier score. Next, day 9. The rules in the study notes
+"not safe", so D3 ships only a warning and a steadier score. **Day 9 is done but for the hand check**
+(28 December): in Study 3 no signal passed, so today's cut-off stays and D4 is dropped. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 

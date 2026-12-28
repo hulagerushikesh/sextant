@@ -118,3 +118,47 @@ Limits: hiding a document takes it out of both searches, but the word counts
 behind keyword search still include it, which moves those scores very slightly.
 The cut-offs were measured on the same questions that set them, so expect the
 test figures to be a little worse.
+
+## 2026-12-28: the test questions, used once: today's cut-off stays
+
+4,461 searches in 61 minutes, ₹0. The cut-offs are the ones set on 25 December.
+**No signal passes the rule**, so nothing ships in place of today's cut-off.
+
+| Library | Answerable | Marked document not found | Near-miss | Off-topic |
+| --- | --- | --- | --- | --- |
+| NFCorpus | 250 | 73 | 323 | 648 |
+| SciFact | 270 | 30 | 300 | 648 |
+| FiQA | 476 | 172 | 648 | 623 |
+
+How often each stays silent (NFCorpus, SciFact, FiQA):
+
+| Signal | Answerable (at most 5%) | Off-topic | Off-topic average, against today | Near-miss |
+| --- | --- | --- | --- | --- |
+| **Today** | 5.2%, 2.2%, 0.0% | 99.4%, 98.9%, 74.2% | 90.8% | 21.1%, 4.3%, 2.3% |
+| 1. Top score, re-set | 7.6%, 3.0%, 0.6% | 100%, 99.2%, 78.3% | +1.7 points | 27.9%, 6.0%, 4.0% |
+| 2. Average of the best five | 6.0%, 2.6%, 0.2% | 100%, 99.2%, 78.8% | +1.9 | 24.8%, 5.3%, 3.5% |
+| 3. Spread | 7.2%, 2.6%, 0.4% | 100%, 99.2%, 78.3% | +1.7 | 26.6%, 5.7%, 3.5% |
+| 4. Meaning-search similarity | 7.2%, 0.0%, 0.0% | 94.3%, 88.6%, 36.0% | -17.9 | 18.3%, 0.7%, 0.0% |
+| 5. Shared results | none | none | silences nothing | none |
+| 6. The mix | 10.0%, 2.6%, 0.0% | 100%, 98.9%, 75.6% | +0.7 | 30.3%, 6.0%, 0.8% |
+
+- **Part 1 fails for all six:** the best gain is 1.9 points and the rule asks for 10.
+  There were 9.2 to be had, so no signal could have passed. The practice questions had
+  already shown this. **Part 2 fails too** for every signal that gains anything: each
+  silences more than 5% of answerable questions on NFCorpus. Part 4 fails with each
+  library left out. Part 3 was not run, because it could no longer change the outcome.
+- **Today's own cut-off is a hair over that limit** on NFCorpus: 13 of 250, 5.2%
+  (95% range 3% to 9%). It is kept because nothing beat it, not because it passed.
+- **Near-misses are nearly always answered:** 79% on NFCorpus, 96% on SciFact, 98% on
+  FiQA. We expected this. A result means "this is about your topic", not "this holds
+  your answer".
+- **The weak spot is the same as in practice:** NFCorpus's medical questions asked of the
+  finance forum. 140 of 323 get an answer, against 21 of 300 of SciFact's. Nobody has
+  read them, and some may have a fair answer there.
+
+`judge` first refused to run: the guard that protects the cut-offs once test cases exist
+also caught `judge` with its default split. It was run with the test split named, which
+changes nothing it computes, and the guard is fixed.
+
+Still to do: the hand check of 100 near-misses. It decides nothing, and says how far the
+near-miss figures can be trusted.

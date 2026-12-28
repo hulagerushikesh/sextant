@@ -117,6 +117,18 @@ documents cannot. The last stage's score is what lets the system decline.
 - Small set: it declines **8 of 10** questions the documents cannot answer (95% range 44% to 97%), and wrongly declines 3 of 55 that they can (1% to 15%).
 - Large set: it declines **5 of 5** questions the documents cannot answer (95% range 48% to 100%), and wrongly declines 1 of 34 that they can (0% to 15%).
 
+Those sets hold few unanswerable questions, so it was measured again on three public libraries, with a rule written first ([the note](../learning/not-in-your-documents.md)). How often the search stays silent, with the 95% range:
+
+| Library | Off-topic questions (should be silent) | Near-misses (should be silent) | Answerable questions (should answer) |
+| --- | --- | --- | --- |
+| NFCorpus | 99.4% of 648 (98% to 100%) | 21.1% of 323 (17% to 26%) | 5.2% of 250 (3% to 9%) |
+| SciFact | 98.9% of 648 (98% to 100%) | 4.3% of 300 (2% to 7%) | 2.2% of 270 (1% to 5%) |
+| FiQA | 74.2% of 623 (71% to 78%) | 2.3% of 648 (1% to 4%) | 0.0% of 476 (0% to 1%) |
+
+Off-topic questions belong to another subject. A near-miss is a real question with every document marked as its answer hidden: **the search nearly always answers those**, so a result means "this is about your topic", not "this holds your answer". Some near-misses may be answered by a document nobody marked.
+
+Six other signals were tried. The best caught 1.9 points more off-topic questions on average, against the 10 the rule asks for, so the cut-off is unchanged.
+
 ## What was tried and rejected (9 ideas)
 
 Each had a pass rule written before it ran. None is argued again without a

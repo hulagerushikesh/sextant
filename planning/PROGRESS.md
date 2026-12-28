@@ -5,6 +5,14 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 9, builds and test run done: today's cut-off stays; the self-test warns (₹0)
+
+- Study 3's test questions were used once, 4,461 searches ([`not-in-your-documents.md`](../learning/not-in-your-documents.md)). No signal passes: the best adds 1.9 points of off-topic questions, the rule asks for 10. D4 is therefore not built.
+- Today's cut-off stays silent on 90.8% of off-topic questions, but answers 79% to 98% of near-misses, and silences 5.2% of answerable ones on NFCorpus. The results page now carries these larger numbers.
+- **Self-test 2 (D3):** every report and the tool's description say not to choose settings by it, and 50 questions are suggested instead of 20. In the next release.
+- Not done: the hand check of 100 near-misses.
+- Does not prove: anything about people's own files; a hidden document is not always the only answer.
+
 ## 2026-12-28 — January day 8, done: Study 2's verdict is "not safe" (₹0)
 
 - All twelve settings are scored in five libraries and the rule was run once ([`selftest-settings.md`](../learning/selftest-settings.md)). Choosing settings with the self-test loses 0.039 and 0.041 on average (allowed 0.010) and 0.125 at worst (allowed 0.030). It gains nothing over keeping the default, and 100 questions do no better than 10. Our guess, "safe, not useful", was wrong.

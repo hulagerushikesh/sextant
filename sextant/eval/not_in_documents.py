@@ -344,7 +344,7 @@ def refuse_early_or_late(payload: Mapping[str, Any], step: str, split: str = "te
     tested = any(key.endswith("/test") for key in payload["runs"])
     if step == "collect" and split == "test" and "tuned" not in payload:
         raise SystemExit("set the cut-offs first (tune): test questions are used once")
-    if tested and (step == "tune" or split == "practice"):
+    if tested and (step == "tune" or (step == "collect" and split == "practice")):
         raise SystemExit("test cases exist already: the cut-offs can no longer change")
 
 

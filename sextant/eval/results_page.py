@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Any
 
 from sextant import settings
-from sextant.eval import error_bars, public_sets
+from sextant.eval import error_bars, not_in_documents, public_sets
 from sextant.eval.harness import CORPUS_DIR, REGRESSION_TOLERANCE
 from sextant.eval.paired import REAL, average_range, compare, count_range, holm
 from sextant.vector_db import selftest
@@ -286,6 +286,50 @@ def _abstention(baseline: dict[str, Any], golden: str) -> str:
         f"(95% range {_pct_range(blocked, unanswerable)}), and wrongly declines {lost} of "
         f"{answerable} that they can ({_pct_range(lost, answerable)})"
     )
+
+
+def _not_in_documents() -> list[str]:
+    """Study 3 on its test questions: the shipped cut-off, and why it stays."""
+    study = not_in_documents
+    kept = study.load(study.KEPT)
+    practice, test = study.runs_of(kept, "practice"), study.runs_of(kept, "test")
+    if any(all(parts.values()) for parts in study.judge(practice, test).values()):
+        raise StaleSource("a signal passes Study 3's rule, and the page says none does")
+    shares = study.table(test, kept["tuned"])
+    average = {
+        rule: sum(found[study.OFF_TOPIC] for found in by.values()) / len(by)
+        for rule, by in shares.items()
+    }
+    gain = 100 * (max(average.values()) - average["today"])
+    names = {"nfcorpus": "NFCorpus", "scifact": "SciFact", "fiqa": "FiQA"}
+    rows = []
+    for name, cases in test.items():
+        cells = []
+        for kind in (study.OFF_TOPIC, study.NEAR_MISS, study.ANSWERABLE):
+            total = sum(row[0] == kind for row in cases)
+            hits = round(shares["today"][name][kind] * total)
+            cells.append(f"{hits / total:.1%} of {total} ({_pct_range(hits, total)})")
+        rows.append(f"| {names[name]} | " + " | ".join(cells) + " |")
+    return [
+        "Those sets hold few unanswerable questions, so it was measured again on three "
+        "public libraries, with a rule written first "
+        "([the note](../learning/not-in-your-documents.md)). How often the search stays "
+        "silent, with the 95% range:",
+        "",
+        "| Library | Off-topic questions (should be silent) | Near-misses (should be silent) "
+        "| Answerable questions (should answer) |",
+        "| --- | --- | --- | --- |",
+        *rows,
+        "",
+        "Off-topic questions belong to another subject. A near-miss is a real question "
+        "with every document marked as its answer hidden: **the search nearly always "
+        "answers those**, so a result means \"this is about your topic\", not \"this holds "
+        "your answer\". Some near-misses may be answered by a document nobody marked.",
+        "",
+        f"Six other signals were tried. The best caught {gain:.1f} points more off-topic "
+        f"questions on average, against the {100 * study.LEAST_GAIN:.0f} the rule asks "
+        "for, so the cut-off is unchanged.",
+    ]
 
 
 def _pct_range(hits: int, total: int) -> str:
@@ -852,6 +896,8 @@ def render() -> str:
         "",
         f"- Small set: it {_abstention(small, 'golden.jsonl')}.",
         f"- Large set: it {_abstention(large, 'golden-large.jsonl')}.",
+        "",
+        *_not_in_documents(),
         "",
         f"## What was tried and rejected ({len(REJECTED)} ideas)",
         "",

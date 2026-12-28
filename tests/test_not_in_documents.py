@@ -194,6 +194,21 @@ def test_the_cutoffs_cannot_move_once_a_test_case_exists(tmp_path, monkeypatch):
     assert kept.read_text() == before
 
 
+def test_judging_is_still_allowed_once_the_test_cases_exist():
+    # `judge` used to be refused here, with the default split, on the day it was needed.
+    payload: dict[str, Any] = {"tuned": {}, "runs": {"fiqa/test": []}}
+    study.refuse_early_or_late(payload, "judge", "practice")
+    with pytest.raises(SystemExit, match="can no longer change"):
+        study.refuse_early_or_late(payload, "collect", "practice")
+
+
+def test_no_signal_passed_and_the_shipped_cutoff_stays():
+    kept = study.load(study.KEPT)
+    practice, test = study.runs_of(kept, "practice"), study.runs_of(kept, "test")
+    verdict = study.judge(practice, test)
+    assert not any(parts["parts 1 and 2"] for parts in verdict.values())
+
+
 def test_tuning_needs_all_three_libraries(tmp_path, monkeypatch):
     kept = _kept(tmp_path / "k.json", *PRACTICE[:2])
     with pytest.raises(SystemExit, match="fiqa"):
