@@ -253,7 +253,7 @@ uvx --python '>=3.11,<3.15' --from 'sextant-kb>=0.14.0' sextant-kb --doctor
 | `kb_ingest` | Adds documents; re-using an id replaces the old version |
 | `kb_stats` | Library size, search model, where it is stored |
 | `kb_ann_benchmark`, `kb_ann_compare` | Compare index types on your own library |
-| `kb_selftest_sample`, `kb_selftest_grade` | A self-test: your assistant writes a question for a sample of passages and sextant checks whether search finds each one. Ask *"how well does search work on my documents?"*. It answers with a short report: one score with how far chance could move it, the questions it missed, the files search cannot use (scanned, empty or copies), and at most one thing to fix first, backed by a number. A rough guide: on public test sets it followed true quality only roughly |
+| `kb_selftest_sample`, `kb_selftest_grade` | A self-test: your assistant writes a question for a sample of passages and sextant checks whether search finds each one. Ask *"how well does search work on my documents?"*. It answers with a short report: one score with how far chance could move it, the questions it missed, the files search cannot use (scanned, empty or copies), and at most one thing to fix first, backed by a number. A rough guide: on public test sets it followed true quality only roughly, and it [must not be used to choose search settings](learning/selftest-settings.md) |
 
 ### What is hidden
 

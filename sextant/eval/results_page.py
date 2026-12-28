@@ -41,6 +41,7 @@ from sextant import settings
 from sextant.eval import error_bars, public_sets
 from sextant.eval.harness import CORPUS_DIR, REGRESSION_TOLERANCE
 from sextant.eval.paired import REAL, average_range, compare, count_range, holm
+from sextant.vector_db import selftest
 
 EVAL_DIR = Path(__file__).resolve().parent
 PAGE = Path("docs") / "RESULTS.md"
@@ -783,9 +784,15 @@ def _selftest() -> list[str]:
         "The level depends on who wrote the questions: on FiQA under the full search, "
         f"{a}'s questions found their passage in the first five {_pct(fiqa[a])} of the "
         f"time, {b}'s {_pct(fiqa[b])}. Compare a library's score with itself, written by "
-        "the same assistant, not with another library's. From the default 20 questions "
+        "the same assistant, not with another library's. From 20 questions "
         f"a score also moves by chance, across a range {min(widths):.2f} to "
-        f"{max(widths):.2f} wide (5th to 95th percentile).",
+        f"{max(widths):.2f} wide (5th to 95th percentile). The tool now suggests "
+        f"{selftest.DEFAULT_SIZE}.",
+        "",
+        "**It must not be used to choose search settings.** That was tried on five public "
+        "libraries and twelve settings, with a rule written first, and came out \"not "
+        "safe\": it missed settings that were much better, and more questions did not help "
+        "([the note](../learning/selftest-settings.md)).",
     ]
 
 

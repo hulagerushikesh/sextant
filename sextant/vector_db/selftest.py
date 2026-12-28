@@ -15,6 +15,7 @@ The questions are written by whatever model the user runs, so the score is a
 property of the library *and* of that model's question-writing. Whether it
 tracks the true score at all is item 2's job, on the public sets, where the
 true answers are known; until that passes, this is a rough guide and says so.
+It was also tried for choosing search settings and failed, and says that too.
 
 The grade ends in a report a person can read in one screen (item 3): one
 score with how far chance alone could move it, the questions whose passage
@@ -45,7 +46,9 @@ from typing import Any
 
 from sextant.vector_db.summaries import SUMMARY_KIND
 
-DEFAULT_SIZE = 20
+# As many as are allowed: from 20 the score moves about half as far again by chance.
+# More questions make it steadier, not fit for choosing settings (below).
+DEFAULT_SIZE = 50
 MAX_SIZE = 50
 # A passage this short rarely holds a fact worth asking about: a heading, a
 # page number, the tail of a table. Counted in words, as a reader would.
@@ -80,6 +83,14 @@ ROUGH_GUIDE = (
     "sets, this score followed true search quality only roughly, and it "
     "depends on who writes the questions: compare it only with earlier scores "
     "from this same assistant."
+)
+
+# Study 2 (`learning/selftest-settings.md`): on five public libraries, choosing
+# between twelve settings by this score came out "not safe", at every sample size.
+NOT_FOR_SETTINGS = (
+    "Do not use it to choose between search settings: tested on five public "
+    "libraries, it missed settings that were much better, however many questions "
+    "were asked."
 )
 
 INSTRUCTIONS = (
@@ -438,7 +449,7 @@ def report(graded: Mapping[str, Any], unusable: Sequence[Mapping[str, str]], fol
                 )
             )
         sections.append(" ".join(lines))
-        caveat = ROUGH_GUIDE
+        caveat = f"{ROUGH_GUIDE} {NOT_FOR_SETTINGS}"
         if graded["copied_wording"]:
             caveat += (
                 f" {graded['copied_wording']} of the questions copied the passage's "
@@ -589,7 +600,7 @@ def grade(
             "the questions whose passage was not in the first five. A rough guide, "
             "not a measurement: the score depends on how the questions were written, "
             "and questions that copied the passage's wording (copied_wording) make "
-            "it look better than it is."
+            f"it look better than it is. {NOT_FOR_SETTINGS}"
         ),
     }
     copies = duplicates(corpus)

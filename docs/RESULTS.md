@@ -163,7 +163,9 @@ Your assistant can test the search on your own library: it writes a question for
 
 **It is a rough guide**, and says so: gemini-3.1-flash-lite's rank correlation is 0.58, under the 0.6. Each correlation rests on 12 setups and carries no error range: the run kept each setup's score, not each question's.
 
-The level depends on who wrote the questions: on FiQA under the full search, gemini-3.1-flash-lite's questions found their passage in the first five 22% of the time, gemini-3.7-flash's 64%. Compare a library's score with itself, written by the same assistant, not with another library's. From the default 20 questions a score also moves by chance, across a range 0.10 to 0.35 wide (5th to 95th percentile).
+The level depends on who wrote the questions: on FiQA under the full search, gemini-3.1-flash-lite's questions found their passage in the first five 22% of the time, gemini-3.7-flash's 64%. Compare a library's score with itself, written by the same assistant, not with another library's. From 20 questions a score also moves by chance, across a range 0.10 to 0.35 wide (5th to 95th percentile). The tool now suggests 50.
+
+**It must not be used to choose search settings.** That was tried on five public libraries and twelve settings, with a rule written first, and came out "not safe": it missed settings that were much better, and more questions did not help ([the note](../learning/selftest-settings.md)).
 
 ## Check it yourself
 

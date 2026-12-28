@@ -470,7 +470,8 @@ async def kb_selftest_sample(
         "score with how far chance could move it, the questions it missed, and "
         "the documents search cannot use (scanned, empty, unreadable or copies). "
         "Show the user the 'report' field exactly as it is; it already says the "
-        "score is a rough guide."
+        "score is a rough guide. Never use the score to choose between search "
+        "settings: tested, it missed much better ones."
     )
 )
 @_routed

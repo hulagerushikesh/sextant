@@ -56,8 +56,9 @@ PRICES = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.7-flash": (0.75, 3.75
 # A hard stop: no model call is made once the run has spent this (about ₹17).
 BUDGET_USD = 0.20
 
-# How far a score from the tool's default 20 questions moves by chance.
-SPREAD_QUESTIONS = selftest.DEFAULT_SIZE
+# How far a score from 20 questions moves by chance: the tool's default when this
+# was run (it is 50 since Study 2).
+SPREAD_QUESTIONS = 20
 SPREAD_DRAWS = 2000
 
 OUT = public_sets.EVAL_DIR / "selftest-honesty.json"

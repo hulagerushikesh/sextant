@@ -63,6 +63,10 @@ class TestTheSample:
         assert "kb_selftest_grade" in got["instructions"]
         assert "rough guide" in got["instructions"]
 
+    def test_fifty_are_suggested(self):
+        got = selftest.sample(_corpus({"a": 40, "b": 40}), seed=1)
+        assert len(got["passages"]) == 50
+
     @pytest.mark.parametrize("size", [0, selftest.MAX_SIZE + 1])
     def test_a_size_out_of_range_is_refused(self, size):
         with pytest.raises(ValueError, match="size"):
@@ -248,6 +252,9 @@ class TestTheReport:
         assert "**15 of 20 questions (75%)**" in report
         assert f"from {round(100 * low)}% to {round(100 * high)}%" in report
         assert selftest.ROUGH_GUIDE in report
+        # Study 2's verdict travels with every score, for the person and the assistant.
+        assert selftest.NOT_FOR_SETTINGS in report
+        assert selftest.NOT_FOR_SETTINGS in got["how_to_read"]
 
     def test_the_missed_questions_are_named_and_bounded(self):
         report = self._grade(10, 8)["report"]
