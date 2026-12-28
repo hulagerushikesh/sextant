@@ -5,6 +5,14 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-28 — January day 8, done: Study 2's verdict is "not safe" (₹0)
+
+- All twelve settings are scored in five libraries and the rule was run once ([`selftest-settings.md`](../learning/selftest-settings.md)). Choosing settings with the self-test loses 0.039 and 0.041 on average (allowed 0.010) and 0.125 at worst (allowed 0.030). It gains nothing over keeping the default, and 100 questions do no better than 10. Our guess, "safe, not useful", was wrong.
+- Self-test 2 is designed from it: a warning, 50 questions instead of 20, no comparison of settings.
+- `docs/nine-ideas.md` no longer says the self-test is good for comparing without that limit.
+- Search is unchanged; the second meaning model does not change the full search by more than its range in any library.
+- Does not prove: that this holds for people's own files, or for other models writing the questions.
+
 ## 2026-12-28 — January day 8, begun: the second meaning model on three of five libraries (₹0)
 
 - Study 2: SciFact, NFCorpus and ArguAna are searched with bge-small, 61 minutes ([`selftest-settings.md`](../learning/selftest-settings.md)). Meaning search alone is better in all three by more than its error range; the full search, the default, is not.

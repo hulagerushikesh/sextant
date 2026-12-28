@@ -117,8 +117,10 @@ Is that count honest? I checked it on the public sets, where the true answers
 are known, with a rule written first: across 12 setups, it had to rank them the
 way the true score does (rank correlation at least 0.6). One question writer
 scored 0.65 and passed; the other scored 0.58 and failed. So it ships labelled
-**a rough guide**: good for comparing your library with itself, not with
-someone else's.
+**a rough guide**: good for watching your own library over time, not for
+comparing it with someone else's, and not for choosing search settings. I tested
+that last use on five public libraries, and it
+[failed](../learning/selftest-settings.md).
 
 ## Where the first people to try it got stuck
 

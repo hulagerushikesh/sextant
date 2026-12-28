@@ -295,3 +295,63 @@ What people's questions say (nDCG@10, and the change from today's index):
   best. Every group of made-up questions scores a full search highest, and the full
   searches are far behind on people's questions. The rule allows 0.030 on one library, so
   "not safe" is now very likely. We guessed "safe, not useful".
+
+## 2026-12-28, the verdict: not safe
+
+All twelve settings are scored in all five libraries: 6,521 questions on three
+indexes, for ₹0. The rule was run once, unchanged. **Outcome: not safe**, for both
+Gemini writers. By the rule, sextant must warn that its self-test is not to be used to
+choose settings.
+
+What 50 full questions cost, choosing the careful way (nDCG@10 lost against the best
+of the twelve):
+
+| | gemini-3.1-flash-lite | gemini-3.8-flash | Allowed |
+| --- | --- | --- | --- |
+| Average of five libraries | 0.039 | 0.041 | 0.010 |
+| Worst library (ArguAna) | 0.121 | 0.125 | 0.030 |
+| Gain over always keeping the default | +0.002 (-0.003 to +0.023) | 0.000 (-0.004 to +0.004) | above zero |
+
+- **It is not useful either.** The careful way keeps the default 87% and 93% of the
+  time, and gains nothing we can measure when it switches.
+- **More questions do not help.** 10, 20, 50 and 100 all come out "not safe", and the
+  loss hardly moves. The trouble is what the questions measure, not how many there are.
+- **Short questions fail too**, so the repeat on a fresh sample is not needed.
+- **Taking the top score is no way out.** It loses 0.027 and 0.042 on average, also "not
+  safe". With the first writer it gains 0.014, but the range includes zero.
+- **It is not only ArguAna.** SciDocs is over the 0.030 limit as well (0.033 and 0.034),
+  and the other four average 0.019 and 0.020 lost.
+
+**What "not safe" does and does not mean.** Always keeping the default loses 0.041 and
+would fail the same rule. So the careful way does not make search worse; it fails to
+notice when another setting is much better. The self-test counts how often a question
+finds the passage it was written from. That favours the reranker, while on ArguAna
+people want the counter-argument, not the passage most like the question. That last
+sentence is our explanation, not something this study tested.
+
+**Our guess was wrong.** We expected "safe, not useful".
+
+### The rest of the second meaning model
+
+| Library | Meaning | Fused | Full |
+| --- | --- | --- | --- |
+| SciDocs | 0.185 (-0.015) | 0.181 (-0.010) | 0.168 (-0.002) |
+| FiQA | 0.386 (+0.013) | 0.352 (-0.006) | 0.374 (-0.002) |
+
+On SciDocs bge-small is worse for meaning and fused search, by more than its range; on
+FiQA nothing changes by more than its range. The full search changes by more than its
+range in none of the five, so the model people get stays.
+
+**Seen, not tested:** over the five libraries, bge-small's meaning search alone has the
+highest average (0.450, against 0.421 for the default). Most of that is ArguAna;
+without it the two are 0.409 and 0.404. It is the best of twelve looked at afterwards,
+so it needs a trial of its own on unused questions before it can change anything.
+
+### What ships (self-test 2, designed from this)
+
+1. **A warning in the report and in the tool's description:** the score says whether
+   search finds your passages; do not use it to choose between settings.
+2. **No comparison of settings.** It was planned and is dropped.
+3. **50 questions suggested instead of 20,** because the score moves less by chance. The
+   report keeps its chance range, and says that more questions make the score steadier,
+   not more right about settings.
