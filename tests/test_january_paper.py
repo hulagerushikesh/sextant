@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from sextant.eval import not_in_documents as absent
+from sextant.eval import paper_charts
 from sextant.eval import settings_trial as study
 from sextant.eval.selftest_settings import SETS, WRITERS
 
@@ -110,3 +111,10 @@ def test_it_is_marked_a_draft_and_links_only_to_files_that_exist():
     for link in re.findall(r"\]\(([^)#]+)\)", PAPER):
         if not link.startswith("http"):
             assert (here / link).exists(), link
+
+
+def test_the_charts_are_drawn_from_the_kept_scores():
+    for name, svg in paper_charts.draw().items():
+        kept = (paper_charts.media() / name).read_text(encoding="utf-8")
+        assert kept == svg, f"{name}: run python -m sextant.eval.paper_charts --write"
+        assert f"../docs/media/{name}" in PAPER, name

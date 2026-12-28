@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" role="img" aria-label="Share of questions met with silence: NFCorpus 99% off-topic, 21% near-miss; SciFact 99% off-topic, 4% near-miss; FiQA 74% off-topic, 2% near-miss" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="720" height="370" rx="8" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" font-weight="600">It notices the wrong subject, not the missing answer</text>
+<text x="24.0" y="55.0" font-size="13" fill="#666666">Share of questions where search returned nothing</text>
+<rect x="24.0" y="74.0" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="84.0" font-size="13" fill="#666666">another subject</text>
+<rect x="174.0" y="74.0" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="192.0" y="84.0" font-size="13" fill="#666666">right subject, marked answers hidden</text>
+<line x1="64.0" y1="330.0" x2="696.0" y2="330.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="56.0" y="334.0" font-size="12" fill="#666666" text-anchor="end">0%</text>
+<line x1="64.0" y1="277.0" x2="696.0" y2="277.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="281.0" font-size="12" fill="#666666" text-anchor="end">25%</text>
+<line x1="64.0" y1="224.0" x2="696.0" y2="224.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="228.0" font-size="12" fill="#666666" text-anchor="end">50%</text>
+<line x1="64.0" y1="171.0" x2="696.0" y2="171.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="175.0" font-size="12" fill="#666666" text-anchor="end">75%</text>
+<line x1="64.0" y1="118.0" x2="696.0" y2="118.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="122.0" font-size="12" fill="#666666" text-anchor="end">100%</text>
+<path d="M144.3 330.0V123.3q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0V330.0Z" fill="#257de0"/>
+<path d="M170.3 330.0V289.4q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0V330.0Z" fill="#f47230"/>
+<text x="169.3" y="350.0" font-size="13" fill="#191919" text-anchor="middle">NFCorpus</text>
+<path d="M355.0 330.0V124.3q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0V330.0Z" fill="#257de0"/>
+<path d="M381.0 330.0V324.8q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0V330.0Z" fill="#f47230"/>
+<text x="380.0" y="350.0" font-size="13" fill="#191919" text-anchor="middle">SciFact</text>
+<path d="M565.7 330.0V176.8q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0V330.0Z" fill="#257de0"/>
+<path d="M591.7 330.0V329.1q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0V330.0Z" fill="#f47230"/>
+<text x="590.7" y="350.0" font-size="13" fill="#191919" text-anchor="middle">FiQA</text>
+<text x="168.3" y="113.3" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">99%</text>
+<text x="170.3" y="279.4" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">21%</text>
+<text x="379.0" y="114.3" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">99%</text>
+<text x="381.0" y="314.8" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4%</text>
+<text x="589.7" y="166.8" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">74%</text>
+<text x="591.7" y="319.1" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2%</text>
+</svg>

@@ -2,9 +2,9 @@
 
 *A test on five public libraries, with the rules written first.*
 
-**Draft of 28 December 2026: method and results.** Charts, the full limits section and
-the owner's rewrite are still to come. This draft was written by Claude from the study
-notes and their kept scores; a test checks the results tables against those scores.
+**Draft of 28 December 2026.** The owner's rewrite is still to come. This draft was written
+by Claude from the study notes and their kept scores; a test checks the results tables and
+the three charts against those scores.
 
 ## Summary
 
@@ -151,6 +151,10 @@ questions. The first three figures are for `gemini-3.1-flash-lite`, the last thr
 | greedy | 0.027 | 0.068 | +0.014 (−0.008 to +0.038) | 0.042 | 0.119 | −0.001 (−0.014 to +0.019) |
 | always the default | 0.041 | 0.125 | | 0.041 | 0.125 | |
 
+The careful way, library by library:
+
+![Bar chart of search quality lost in each library with 50 made-up questions. NFCorpus and FiQA lose about 0.01, SciFact 0.025 and 0.027, SciDocs 0.033 and 0.034, and ArguAna 0.121 and 0.125, against a limit of 0.030.](../docs/media/january-lost.svg)
+
 - **The verdict is "not safe", and not useful either.** We had guessed "safe, not
   useful".
 - **More questions did not help.** The careful way lost 0.039 with 10 questions and 0.040
@@ -176,6 +180,8 @@ settings with the order people's questions give. 1 is the same order, 0 is no re
 | ArguAna | −0.22 | −0.26 | −0.29 | −0.35 | −0.46 |
 | SciDocs | −0.27 | −0.64 | −0.73 | −0.82 | −0.08 |
 
+![Dot chart of the same figures. Every dot for NFCorpus, SciFact and FiQA is right of zero, and every dot for ArguAna and SciDocs is left of it.](../docs/media/january-order.svg)
+
 All fifteen figures are above zero in the first three libraries and all ten are below it
 in the last two. Many are weak, and with only twelve settings, several of them close
 relatives, a single figure means little. The pattern across writers is the finding.
@@ -200,6 +206,8 @@ wrong in the first column and right in the second.
 | NFCorpus | 5.2% of 250 | 99.4% of 648 | 21.1% of 323 |
 | SciFact | 2.2% of 270 | 98.9% of 648 | 4.3% of 300 |
 | FiQA | 0.0% of 476 | 74.2% of 623 | 2.3% of 648 |
+
+![Bar chart of how often search returned nothing. For questions on another subject: 99%, 99% and 74%. For the right subject with the marked answers hidden: 21%, 4% and 2%.](../docs/media/january-silence.svg)
 
 - **No other signal passed.** The best caught 1.9 points more off-topic questions. Only
   9.2 were left to catch, so our bar of 10 could not have been reached. That was a flaw in
@@ -251,10 +259,40 @@ from ArguAna, so it needs its own trial on new questions.
 
 ## 6 · Limits
 
-*To be written in full on day 12.* The main ones: five public libraries are not
-anyone's own files; the judged questions come from two models of one family; the ranges
-cover which questions were drawn, not which libraries; the reason given in section 3 is
-an explanation, not a result; and people did not mark every right document.
+What would most change our minds comes first.
+
+- **Five public libraries are not anyone's own files.** They are research collections in
+  English, on health, science, finance and debate. We have not tested a folder of
+  contracts, notes or manuals, and no outside user took part. The error ranges say what
+  other questions *of the same kind* would do. They say nothing about other libraries.
+- **The size of the loss rests on two libraries.** ArguAna and SciDocs carry most of it. We
+  added them because we expected the best setting to differ there, so they are not a
+  typical pair. Without either one the verdict is still "not safe", but the average loss
+  would be smaller in a mix with fewer libraries like them.
+- **The reason we give is an explanation, not a result.** We saw the split between the
+  libraries after the verdict. Testing it needs new libraries, sorted into the two kinds
+  before anyone looks at the scores.
+- **The question writers are few.** Both judged writers are Gemini models. Claude's 50
+  questions per library point the same way, but were not part of the rule. A better
+  writer, or one told how people really search a library, might do better. All of these
+  models may have seen these public libraries in training; we did not check.
+- **We tested one way of scoring.** A question counted as answered when its own *document*
+  came back, since passages differ between settings. The tool's report counts the
+  *passage* in the first five. Heavier methods, such as a model judging every result, were
+  not tried, and LARMOR's full method did better than its simplest step.
+- **Twelve settings of one search tool.** Several are close relatives. Another tool, or
+  settings further apart, could be easier or harder to choose between.
+- **"True quality" is not perfect.** People did not mark every right document, and the best
+  of twelve is partly best by luck. Allowing for that luck lowers the loss to 0.034 and
+  0.036, still over the limit.
+- **The missing-answer cases are made by hiding documents,** and unmarked ones may still
+  hold the answer. In our reading of 100, 14 did. That part covers three libraries, and
+  its rule asked for more than was possible.
+- **An AI did the reading by hand,** and the checks in "Trying to break it" were written
+  after we had seen the main results.
+
+What we would still say with all this in mind: do not let made-up questions choose your
+search settings unless you know that people search your library the way the questions do.
 
 ## Repeat it
 
