@@ -304,3 +304,17 @@ anything; each reads the kept scores and takes about two minutes or less:
 python -m sextant.eval.settings_trial judge
 python -m sextant.eval.robustness
 ```
+
+**We also rebuilt one library from nothing.** On 29 December we took a new copy of the
+code and a new download of ArguAna, the library that costs the most, then indexed and
+searched it again with today's meaning model (six of the twelve settings, 30 minutes on a
+laptop). All 3,000 scores on people's questions were identical. Of the 8,750 scores
+compared, 9 differed, all on made-up questions from one writer. With the new scores in
+place the losses in the results table are unchanged to three decimals, and every verdict is still "not
+safe". We did not look for the cause of the nine. This was the same laptop, with search
+models it already had, and the other four libraries were not rebuilt.
+
+```bash
+python -m sextant.eval.public_sets --set arguana --modes lexical --store ~/.cache/sextant/beir-index/arguana
+python -m sextant.eval.settings_trial score --set arguana --file new-scores.json
+```

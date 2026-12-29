@@ -5,6 +5,13 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-29 — January day 13: ArguAna rebuilt from its original files, same verdict (₹0)
+
+- New folder, new code copy, new download: indexed in 6 minutes, searched in 24. People's questions gave 3,000 of 3,000 identical scores; 9 of all 8,750 differed, all on made-up questions. Every verdict is still "not safe" ([the paper](../learning/january-paper.md), "Repeat it").
+- Heat stayed at 0 or 1 and the run never had to pause.
+- **Correction:** the weekly install test did start by itself on Monday 28 December, about nine hours after its set time. 5 of 6 computers passed; GitHub had no newer Mac free.
+- Does not prove: that another computer gives the same scores, or that the other four libraries do. The cause of the nine is not known.
+
 ## 2026-12-28 — January day 13, started: the paper's commands repeated from an empty folder (₹0)
 
 - A new copy from GitHub, a new environment and an empty home gave the same verdicts in 28 and 96 seconds: Study 2 "not safe" (0.0394 and 0.0411 lost with 50 questions), Study 3 holds.

@@ -14,7 +14,9 @@ Studies 2 and 3 hold with every library left out and on new draws, and one line 
 fragile. The owner's 30 questions are still to come. **Day 11 is done** (28 December): the
 paper's method and results are drafted ([`january-paper.md`](../learning/january-paper.md)), and
 the full test run passed. **Day 12 is done** (28 December): the paper has its three charts and its
-limits section, and 0.15.0 is built and checked, not released. Next, day 13. The rules in the study notes
+limits section, and 0.15.0 is built and checked, not released. **Day 13 is
+part done** (29 December): ArguAna rebuilt from its original files gives the same verdict. It
+still needs the owner's rewrite and a yes to release 0.15.0. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 
