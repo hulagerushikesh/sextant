@@ -16,8 +16,8 @@ paper's method and results are drafted ([`january-paper.md`](../learning/january
 the full test run passed. **Day 12 is done** (28 December): the paper has its three charts and its
 limits section, and 0.15.0 is built and checked, not released. **Day 13 is
 part done** (29 December): ArguAna rebuilt from its original files gives the same verdict. It
-still needs the owner's rewrite. 0.15.0 is released on GitHub (29 December); PyPI and the
-registry are the owner's commands. The rules in the study notes
+still needs the owner's rewrite. 0.15.0 is fully released (29 December): GitHub, PyPI and
+the registry. The rules in the study notes
 ([1](../learning/error-bars.md), [2](../learning/selftest-settings.md),
 [3](../learning/not-in-your-documents.md)) win over the summaries below.
 
