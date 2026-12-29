@@ -6,8 +6,8 @@ Search your own documents from Claude Code, Claude Desktop, Codex, VS Code or Cu
 
 **Claude desktop app, no terminal:** download one file below and double-click it.
 
-- **Mac with Apple silicon (M1 or later): `sextant-0.15.0-macos-arm64.mcpb`** (337 MB). Carries its own Python, libraries and search models; downloads nothing.
-- **Windows (64-bit): `sextant-0.15.0-windows-x64.mcpb`** (327 MB). Carries its own Python, libraries and search models; downloads nothing.
+- **Mac with Apple silicon (M1 or later): `sextant-0.15.0-macos-arm64.mcpb`** (338 MB). Carries its own Python, libraries and search models; downloads nothing.
+- **Windows (64-bit): `sextant-0.15.0-windows-x64.mcpb`** (329 MB). Carries its own Python, libraries and search models; downloads nothing.
 - **Any other computer: `sextant-0.15.0.mcpb`** (842 KB). Needs Python 3.11 to 3.14, and downloads the search models (about 180 MB) on its first start.
 
 **Every AI tool, one line:**

@@ -5,6 +5,11 @@ product or a number; the commit message is the detail. Phases 0–14 are
 summarised at the bottom — they were built in one rebuild week and their
 story is the root README.
 
+## 2026-12-29 — 0.15.0 is released on GitHub (₹0)
+
+- [The release](https://github.com/hulagerushikesh/sextant/releases/tag/v0.15.0) has five files; GitHub's hashes match the ones built and checked. The final Mac file searched offline here, and GitHub searched the Windows and Mac files before release.
+- Not done: PyPI and the MCP registry, which are the owner's commands. Until PyPI has it, the one-line installers still give 0.14.3.
+
 ## 2026-12-29 — January day 13: ArguAna rebuilt from its original files, same verdict (₹0)
 
 - New folder, new code copy, new download: indexed in 6 minutes, searched in 24. People's questions gave 3,000 of 3,000 identical scores; 9 of all 8,750 differed, all on made-up questions. Every verdict is still "not safe" ([the paper](../learning/january-paper.md), "Repeat it").
